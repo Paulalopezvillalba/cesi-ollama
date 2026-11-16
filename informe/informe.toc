@@ -1,0 +1,25 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Introducción y Fundamentos Teóricos}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Contexto y Objetivo del Estudio}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Inferencia en la Nube frente a Inferencia Local}{2}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Tokens y Velocidad de Generación}{2}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Motores de Inferencia: Ollama y llama.cpp}{2}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Arquitectura y Configuración del Sistema}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Especificaciones del Hardware}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Software y Parámetros de Ejecución}{2}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Modelos y Cuantización}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Modelos Seleccionados}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Fundamentos de la Cuantización (Q4, Q5, Q8)}{2}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Diseño del Benchmark y Experimentación}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Variables Independientes y Diseño Experimental}{2}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Carga de Trabajo y Protocolo de Muestreo}{3}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Resultados y Análisis Estadístico}{3}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Velocidad de Generación (Tokens/s) y Latencia Inicial (TTFT)}{3}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Consumo de Memoria (RAM/VRAM) y Uso de Procesador}{3}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Discusión}{3}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Evaluación del Compromiso Rendimiento-Precisión}{3}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Cuellos de Botella del Hardware y Hallazgos}{3}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Conclusiones y Bibliografía}{3}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Conclusiones y Configuración Recomendada}{3}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Limitaciones y Trabajos Futuros}{3}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Bibliografía y Declaración de Uso de IA}{3}{subsection.7.3}%

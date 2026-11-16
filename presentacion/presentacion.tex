@@ -1,0 +1,278 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% --- Tema Moderno (Metropolis) ---
+\usetheme[progressbar=frametitle, numbering=fraction, block=fill]{metropolis}
+
+% --- Codificación e Idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% --- Paleta Moderna (Pizarra oscuro + Cian/Esmeralda técnico) ---
+\definecolor{DarkSlate}{HTML}{1E293B}     % Fondo oscuro elegante
+\definecolor{TealAccent}{HTML}{0D9488}    % Acento principal moderno
+\definecolor{AmberHighlight}{HTML}{D97706}% Acento secundario para alertas
+\definecolor{SoftBg}{HTML}{F8FAFC}        % Fondo claro limpio
+
+\setbeamercolor{normal text}{fg=DarkSlate, bg=SoftBg}
+\setbeamercolor{frametitle}{bg=DarkSlate, fg=white}
+\setbeamercolor{progress bar}{fg=TealAccent, bg=DarkSlate!30}
+\setbeamercolor{title separator}{fg=TealAccent}
+\setbeamercolor{block title}{bg=DarkSlate, fg=white}
+\setbeamercolor{block body}{bg=DarkSlate!6, fg=DarkSlate}
+\setbeamercolor{block title alerted}{bg=AmberHighlight, fg=white}
+\setbeamercolor{block body alerted}{bg=AmberHighlight!10, fg=DarkSlate}
+
+% --- Paquetes Adicionales ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{tikz}
+
+% --- Metadatos de la Presentación ---
+\title{Rendimiento de Modelos de IA en Local}
+\subtitle{Impacto del tamaño del modelo, nivel de cuantización y hardware en la inferencia}
+\author{Integrante 1 \and Integrante 2 \and Integrante 3 \and Integrante 4}
+\institute{Asignatura CESI -- Curso 2026}
+\date{Diciembre 2026}
+
+\begin{document}
+
+% --- DIAPOSITIVA 1: Portada ---
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% --- DIAPOSITIVA 1b: Objetivo Central ---
+\begin{frame}{Pregunta Central de Investigación}
+    \begin{block}{Hipótesis y Objetivo}
+        \large\textit{¿Hasta qué punto influyen el modelo de IA, su nivel de cuantización y el hardware del equipo en la velocidad y eficiencia de la inferencia local?}
+    \end{block}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Enfoque experimental frente a meramente descriptivo.
+        \item Medición rigurosa de latencia, velocidad de generación y huella de memoria.
+    \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% BLOQUE DE INTERVENCIÓN 1: PERSONA 1 (4 min)
+% ==============================================================================
+
+\begin{frame}{1. ¿Qué es la inferencia de IA en local?}
+    \framesubtitle{Bloque 1: Fundamentos teóricos}
+    
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Inferencia en la Nube vs. Local}
+                \begin{itemize}
+                    \item \textbf{Nube:} Procesamiento remoto vía API. Latencia de red y dependencia de conexión.
+                    \item \textbf{Local:} Ejecución en hardware propio. Privacidad total, control y coste cero por token.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Conceptos Clave}
+                \begin{itemize}
+                    \item \textbf{Token:} Unidad mínima de texto ($\approx 3/4$ de palabra).
+                    \item \textbf{Prefill vs. Decode:} Lectura del \textit{prompt} frente a generación secuencial.
+                    \item \textbf{Tokens/s:} Fluidez real de generación.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{2. Ecosistema: LLM, Ollama y llama.cpp}
+    \framesubtitle{Bloque 1: Motores de inferencia}
+    
+    \begin{itemize}
+        \item \textbf{Modelos de Lenguaje (LLM):} Redes \textit{Transformer} limitadas por el ancho de banda de memoria.
+        \item \textbf{llama.cpp:} Motor en C/C++ optimizado para modelos \textbf{GGUF} (AVX2/AVX-512, CUDA, Metal).
+        \item \textbf{Ollama:} Servicio local sobre \texttt{llama.cpp} que simplifica el despliegue y la automatización vía API REST.
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \begin{alertblock}{Decisión Metodológica}
+        Empleamos \textbf{Ollama} como motor unificado para aislar el efecto real del tamaño, la cuantización y el hardware.
+    \end{alertblock}
+\end{frame}
+
+% ==============================================================================
+% BLOQUE DE INTERVENCIÓN 2: PERSONA 2 (4 min)
+% ==============================================================================
+
+\begin{frame}{3. Arquitectura del Sistema y Reproducibilidad}
+    \framesubtitle{Bloque 2: Configuración técnica}
+    
+    \begin{table}
+        \centering
+        \begin{tabular}{ll}
+            \toprule
+            \textbf{Componente} & \textbf{Especificación Utilizada} \\
+            \midrule
+            \textbf{CPU} & \texttt{[Ej. AMD Ryzen 7 / Intel Core i7 -- Núcleos / AVX2]} \\
+            \textbf{Memoria RAM} & \texttt{[Ej. 16 GB / 32 GB DDR4/DDR5]} \\
+            \textbf{GPU / VRAM} & \texttt{[Ej. NVIDIA RTX 3060 (12 GB) / Sin GPU dedicada]} \\
+            \textbf{Sistema Operativo} & \texttt{[Ej. Ubuntu 24.04 LTS / Windows 11]} \\
+            \textbf{Motor} & \texttt{Ollama v[X.X.X] (Backend llama.cpp)} \\
+            \textbf{Parámetros Fijos} & \texttt{temperature=0, num\_ctx=2048, seed=42} \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{4. Modelos y Niveles de Cuantización}
+    \framesubtitle{Bloque 2: Variables independientes}
+    
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Modelos Seleccionados}
+                \begin{itemize}
+                    \item \textbf{Pequeño ($\sim$4B):} \texttt{Qwen} (4B) -- Equipos modestos.
+                    \item \textbf{Mediano ($\sim$8B):} \texttt{Llama} (8B) -- Estándar de referencia.
+                    \item \textbf{Alternativa ($\sim$9B):} \texttt{Gemma} -- Comparativa entre familias.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Cuantización (GGUF)}
+                Compresión de pesos de FP16 a enteros:
+                \begin{itemize}
+                    \item \textbf{Q4:} Mínima memoria, máxima velocidad.
+                    \item \textbf{Q5:} Compromiso tamaño / precisión.
+                    \item \textbf{Q8:} Máxima fidelidad, mayor consumo.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==============================================================================
+% BLOQUE DE INTERVENCIÓN 3: PERSONA 3 (5 min)
+% ==============================================================================
+
+\begin{frame}{5. Diseño del Benchmark y Experimentos}
+    \framesubtitle{Bloque 3: Carga de trabajo}
+    
+    \begin{itemize}
+        \item \textbf{Experimento A (Modelo):} Distintos tamaños bajo cuantización fija (Q4).
+        \item \textbf{Experimento B (Cuantización):} Mismo modelo (8B) en \textbf{Q4, Q5 y Q8}.
+        \item \textbf{Experimento C (Hardware):} Ejecución en \textbf{Solo CPU} vs. \textbf{GPU / Híbrida}.
+    \end{itemize}
+    
+    \begin{block}{Automatización y Control}
+        Batería fija de \textit{prompts} ejecutada automáticamente contra la API local de Ollama, volcando todos los registros brutos a \textbf{CSV}.
+    \end{block}
+\end{frame}
+
+\begin{frame}{6. Métricas y Rigor Estadístico}
+    \framesubtitle{Bloque 3: Metodología de medición}
+    
+    \begin{table}
+        \centering
+        \begin{tabular}{ll}
+            \toprule
+            \textbf{Métrica} & \textbf{Qué mide} \\
+            \midrule
+            \textbf{Tokens/s (Decode)} & Velocidad sostenida de generación de respuesta. \\
+            \textbf{TTFT (ms)} & \textit{Time To First Token}: latencia inicial (\textit{prefill}). \\
+            \textbf{RAM / VRAM (GB)} & Memoria consumida durante la ejecución. \\
+            \textbf{Uso CPU / GPU (\%)} & Saturación de cómputo complementaria. \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    
+    \vspace{0.2cm}
+    \begin{alertblock}{Protocolo de Muestreo}
+        1 ejecución de calentamiento (\textit{warm-up}) + \textbf{10 repeticiones válidas} por caso. Cálculo de \textbf{media, mediana y desviación típica ($\sigma$)}.
+    \end{alertblock}
+\end{frame}
+
+% ==============================================================================
+% BLOQUE DE INTERVENCIÓN 4: PERSONA 4 (5 min)
+% ==============================================================================
+
+\begin{frame}{7. Resultados Experimentales}
+    \framesubtitle{Bloque 4: Resumen estadístico}
+    
+    \begin{table}
+        \centering
+        \small
+        \begin{tabular}{lcccc}
+            \toprule
+            \textbf{Configuración} & \textbf{Tokens/s (Media $\pm \sigma$)} & \textbf{Mediana} & \textbf{TTFT (ms)} & \textbf{RAM/VRAM} \\
+            \midrule
+            Modelo 4B (Q4) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
+            Modelo 8B (Q4) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
+            Modelo 8B (Q5) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
+            Modelo 8B (Q8) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
+            Modelo 8B (Q4) -- GPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{8. Comparativa Gráfica}
+    \framesubtitle{Bloque 4: Velocidad según nivel de cuantización}
+    
+    \begin{columns}[c]
+        \begin{column}{0.55\textwidth}
+            \begin{tikzpicture}[scale=0.85]
+                \draw[->, thick, DarkSlate] (0,0) -- (6.5,0) node[right] {\small Cuantización};
+                \draw[->, thick, DarkSlate] (0,0) -- (0,4.2) node[above] {\small Tokens/s};
+                
+                \fill[TealAccent] (0.8,0) rectangle (1.8,3.4);
+                \node[above] at (1.3,3.4) {\small \texttt{[XX]}};
+                \node[below] at (1.3,0) {\small Q4};
+                
+                \fill[DarkSlate] (2.6,0) rectangle (3.6,2.7);
+                \node[above] at (3.1,2.7) {\small \texttt{[XX]}};
+                \node[below] at (3.1,0) {\small Q5};
+                
+                \fill[AmberHighlight] (4.4,0) rectangle (5.4,1.8);
+                \node[above] at (4.9,1.8) {\small \texttt{[XX]}};
+                \node[below] at (4.9,0) {\small Q8};
+            \end{tikzpicture}
+        \end{column}
+        
+        \begin{column}{0.42\textwidth}
+            \begin{block}{Lectura de Datos}
+                \begin{itemize}
+                    \item La inferencia está limitada por el \textbf{ancho de banda de memoria}.
+                    \item Menor precisión (Q4) reduce bytes transferidos por token y acelera la generación.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{9. Discusión y Limitaciones}
+    \framesubtitle{Bloque 4: Análisis crítico}
+    
+    \begin{itemize}
+        \item \textbf{¿Compensa Q8 frente a Q4?} Q4/Q5 ofrecen el mejor equilibrio entre velocidad y coherencia en modelos de 8B.
+        \item \textbf{Cuello de botella:} Superar la VRAM disponible provoca \textit{offloading} a RAM y una caída drástica en tokens/s.
+        \item \textbf{Limitaciones:} Evaluación cualitativa de calidad semántica y ventana de contexto fijada en 2048 tokens.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{10. Conclusiones y Recomendaciones}
+    \framesubtitle{Bloque 4: Síntesis práctica}
+    
+    \begin{block}{Configuración Recomendada por Hardware}
+        \begin{itemize}
+            \item \textbf{16 GB RAM (sin GPU dedicada):} Modelo \textbf{4B--8B en Q4\_K\_M} ($>15$ tok/s sin saturar el sistema).
+            \item \textbf{GPU dedicada (8--12 GB VRAM):} Modelo \textbf{8B en Q5/Q8} alojado íntegramente en VRAM.
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \centering
+    \Large\textbf{¿Preguntas?}\\
+    \small\textit{A continuación: Demostración práctica en vivo}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,213 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Márgenes y Geometría ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% --- Tipografía e Idioma ---
+\usepackage{fontspec}
+\usepackage[spanish, english]{babel}
+\babelfont{rm}{Noto Sans}
+
+% --- Colores y Diseño Moderno ---
+\usepackage{xcolor}
+\definecolor{PrimarySlate}{HTML}{1E293B}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{LightGray}{HTML}{F8FAFC}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+
+% --- Encabezados, Pies de Página y Tablas ---
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=PrimarySlate,
+    urlcolor=AccentTeal,
+    citecolor=AccentTeal
+}
+
+% Estilo de títulos de sección
+\titleformat{\section}
+  {\Large\bfseries\color{PrimarySlate}}
+  {\color{AccentTeal}\thesection.}{0.6em}{}[\vspace{2pt}\color{AccentTeal}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{PrimarySlate}}
+  {\thesubsection}{0.6em}{}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Estudio Experimental de Rendimiento de IA en Local}
+\fancyhead[R]{\small\color{gray}CESI 2026}
+\fancyfoot[C]{\small\color{gray}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA DEL INFORME
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\small\bfseries\color{AccentTeal} MEMORIA TÉCNICA Y EXPERIMENTAL \par}
+    \vspace{0.5cm}
+    {\Huge\bfseries\color{PrimarySlate} Estudio Experimental del Rendimiento de Modelos de Inteligencia Artificial Ejecutados en Local \par}
+    \vspace{0.6cm}
+    {\large\color{gray} Análisis comparativo del impacto del tamaño del modelo, nivel de cuantización y arquitectura hardware en la inferencia \par}
+    \vspace{1.2cm}
+    \rule{\textwidth}{1pt}
+    \vspace{0.8cm}
+    
+    \begin{flushleft}
+        \textbf{Pregunta Central de Investigación:}\\
+        \textit{¿Hasta qué punto influyen el modelo de IA, su nivel de cuantización y el hardware del equipo en la velocidad y eficiencia de la inferencia local?}
+    \end{flushleft}
+    
+    \vspace{0.8cm}
+    \rule{\textwidth}{1pt}
+    \vfill
+    
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Asignatura:} & CESI -- Curso Académico 2026 \\
+        \textbf{Autores:} & Integrante 1, Integrante 2, Integrante 3, Integrante 4 \\
+        \textbf{Fecha de entrega:} & 30 de noviembre de 2026 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{1cm}
+\end{titlepage}
+
+% --- ÍNDICE AUTOMÁTICO ---
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% BLOQUE 1: INTRODUCCIÓN Y FUNDAMENTOS TEÓRICOS
+% ==============================================================================
+\section{Introducción y Fundamentos Teóricos}
+
+\subsection{Contexto y Objetivo del Estudio}
+El despliegue de Modelos de Lenguaje de Gran Escala (LLM) tradicionalmente ha dependido de infraestructuras en la nube. Este trabajo aborda desde un enfoque estrictamente experimental qué factores determinan la viabilidad, velocidad y eficiencia de ejecutar modelos de IA directamente en equipos locales convencionales.
+
+\subsection{Inferencia en la Nube frente a Inferencia Local}
+% Explicar ventajas (privacidad, latencia de red cero, sin coste por uso) e inconvenientes (limitación de VRAM/RAM, consumo energético local).
+
+\subsection{Tokens y Velocidad de Generación}
+% Definir qué es un token y distinguir entre procesamiento del prompt (prefill) y generación autoregresiva (decode), medida en tokens por segundo (tokens/s).
+
+\subsection{Motores de Inferencia: Ollama y llama.cpp}
+% Explicar el funcionamiento de llama.cpp (formato GGUF, optimizaciones SIMD/AVX y aceleración GPU) y el papel de Ollama como servicio gestor construido sobre dicho motor.
+
+% ==============================================================================
+% BLOQUE 2: ARQUITECTURA Y CONFIGURACIÓN DEL SISTEMA
+% ==============================================================================
+\section{Arquitectura y Configuración del Sistema}
+
+\subsection{Especificaciones del Hardware}
+Para garantizar la total reproducibilidad de las pruebas, el banco de ensayos se ha ejecutado sobre la siguiente configuración física:
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Componente} & \textbf{Detalle Técnico (Completar)} \\
+        \midrule
+        Procesador (CPU) & \texttt{[Modelo exacto, núcleos/hilos, soporte AVX2/AVX-512]} \\
+        Memoria Principal (RAM) & \texttt{[Capacidad en GB, tipo DDR4/DDR5, frecuencia]} \\
+        Tarjeta Gráfica (GPU) & \texttt{[Modelo exacto, capacidad VRAM, ancho de banda]} \\
+        Almacenamiento & \texttt{[Tipo NVMe/SSD y velocidad de lectura]} \\
+        Sistema Operativo & \texttt{[Distribución Linux / versión de Windows y kernel]} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Especificaciones del entorno hardware empleado en los experimentos.}
+\end{table}
+
+\subsection{Software y Parámetros de Ejecución}
+% Detallar versión de Ollama, drivers (CUDA/ROCm), y los parámetros fijos usados en todas las llamadas (temperature=0, num_ctx=2048, seed=42).
+
+% ==============================================================================
+% BLOQUE 3: MODELOS Y CUANTIZACIÓN
+% ==============================================================================
+\section{Modelos y Cuantización}
+
+\subsection{Modelos Seleccionados}
+% Describir las familias y tamaños elegidos: Qwen (~4B), Llama (~8B) y Gemma (~9B). Justificar por qué se comparan distintos tamaños.
+
+\subsection{Fundamentos de la Cuantización (Q4, Q5, Q8)}
+% Explicar la reducción de precisión de pesos (FP16 a enteros de 4, 5 y 8 bits) y su efecto teórico sobre memoria, ancho de banda y perplejidad.
+
+% ==============================================================================
+% BLOQUE 4: DISEÑO DEL BENCHMARK Y EXPERIMENTACIÓN
+% ==============================================================================
+\section{Diseño del Benchmark y Experimentación}
+
+\subsection{Variables Independientes y Diseño Experimental}
+\begin{itemize}
+    \item \textbf{Experimento A (Impacto del tamaño del modelo):} Comparación entre modelos de 4B, 8B y 9B bajo cuantización Q4.
+    \item \textbf{Experimento B (Impacto de la cuantización):} Comparación de un mismo modelo (8B) en variantes Q4, Q5 y Q8.
+    \item \textbf{Experimento C (Impacto del hardware):} Ejecución en modo exclusivo CPU frente a aceleración GPU e híbrida.
+\end{itemize}
+
+\subsection{Carga de Trabajo y Protocolo de Muestreo}
+% Describir los prompts idénticos empleados, la ejecución inicial de calentamiento (warm-up) descartada, las 10 repeticiones válidas por configuración, herramientas de monitorización y exportación a CSV.
+
+% ==============================================================================
+% BLOQUE 5: RESULTADOS Y ANÁLISIS
+% ==============================================================================
+\section{Resultados y Análisis Estadístico}
+
+\subsection{Velocidad de Generación (Tokens/s) y Latencia Inicial (TTFT)}
+% Insertar tabla resumen con media, mediana y desviación típica.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Configuración} & \textbf{Tokens/s (Media $\pm \sigma$)} & \textbf{Mediana (tok/s)} & \textbf{TTFT (ms)} & \textbf{Memoria (GB)} \\
+        \midrule
+        Modelo 4B (Q4) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X]} \\
+        Modelo 8B (Q4) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X]} \\
+        Modelo 8B (Q5) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X]} \\
+        Modelo 8B (Q8) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X]} \\
+        Modelo 8B (Q4) -- GPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X]} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resultados estadísticos obtenidos tras 10 repeticiones por configuración.}
+\end{table}
+
+\subsection{Consumo de Memoria (RAM/VRAM) y Uso de Procesador}
+% Analizar el consumo de recursos y adjuntar gráficas generadas (usando \includegraphics).
+
+% ==============================================================================
+% BLOQUE 6: DISCUSIÓN
+% ==============================================================================
+\section{Discusión}
+
+\subsection{Evaluación del Compromiso Rendimiento-Precisión}
+% Responder: ¿Qué configuración ofrece mejor rendimiento? ¿Compensa usar Q8 frente a Q4?
+
+\subsection{Cuellos de Botella del Hardware y Hallazgos}
+% Analizar las limitaciones de ancho de banda de memoria, el impacto de exceder la VRAM dedicada y resultados inesperados.
+
+% ==============================================================================
+% BLOQUE 7: CONCLUSIONES Y BIBLIOGRAFÍA
+% ==============================================================================
+\section{Conclusiones y Bibliografía}
+
+\subsection{Conclusiones y Configuración Recomendada}
+% Responder a la pregunta central y recomendar qué modelo y cuantización elegir según el hardware disponible (ej. equipo con 16 GB RAM sin GPU dedicada vs. equipo con GPU).
+
+\subsection{Limitaciones y Trabajos Futuros}
+% Indicar restricciones del estudio (longitud de contexto, evaluación cualitativa) y posibles ampliaciones.
+
+\subsection{Bibliografía y Declaración de Uso de IA}
+% Listar referencias técnicas (documentación de Ollama, llama.cpp, artículos de cuantización) e incluir la declaración transparente del uso de herramientas de IA durante la elaboración del trabajo, adjuntando referencia al anexo con los datos en bruto (CSV).
+
+\end{document}
