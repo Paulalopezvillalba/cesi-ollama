@@ -55,7 +55,11 @@
 % ==============================================================================
 \begin{titlepage}
     \centering
-    \vspace*{1.5cm}
+    \vspace*{0.6cm}
+    \includegraphics[height=3cm,keepaspectratio]{epsc.jpg}
+    \hspace{1cm}
+    \includegraphics[height=3cm,keepaspectratio]{uco.jpg}\par
+    \vspace{0.4cm}
     {\small\bfseries\color{AccentTeal} MEMORIA TÉCNICA Y EXPERIMENTAL \par}
     \vspace{0.5cm}
     {\Huge\bfseries\color{PrimarySlate} Estudio Experimental del Rendimiento de  IA en local: inferencia con llama.cpp u Ollama; tokens/s según modelo, cuantización y hardware. \par}
@@ -150,19 +154,77 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
     \caption{Especificaciones del entorno hardware Arquitectura PC-B}
 \end{table}
 
+
+% ==============================================================================
+% BLOQUE 2: ARQUITECTURA Y SOFTWARE
+% ==============================================================================
+
 \subsection{Software y Parámetros de Ejecución}
-% Detallar versión de Ollama, drivers (CUDA/ROCm), y los parámetros fijos usados en todas las llamadas (temperature=0, num_ctx=2048, seed=42).
+
+Para realizar los experimentos se utilizará Ollama como herramienta de ejecución de modelos de lenguaje de gran tamaño (LLM) en local. Esta plataforma permite descargar, gestionar y ejecutar diferentes modelos sin depender de servicios externos de inferencia.
+
+El equipo utilizado para las pruebas será el PC-A, equipado con un procesador Intel Core i7-1255U, 16 GB de memoria RAM y una GPU integrada Intel Iris Xe. El sistema operativo es Windows 11 de 64 bits.
+
+La versión de Ollama instalada inicialmente es la 0.40.16. Antes de comenzar las mediciones se comprobará si es necesario actualizarla para garantizar la compatibilidad con los modelos seleccionados y disponer de un entorno de ejecución estable.
+
+Debido a que el equipo dispone de una GPU integrada Intel Iris Xe, no se presupone que la aceleración gráfica esté disponible. Se comprobará durante las pruebas si Ollama utiliza la GPU o realiza la inferencia principalmente mediante la CPU. No se utilizarán CUDA ni ROCm, ya que estas tecnologías están orientadas a plataformas gráficas NVIDIA y AMD, respectivamente.
+
+Para garantizar que las distintas ejecuciones sean comparables, se mantendrán constantes los parámetros de generación siempre que sea posible:
+
+\begin{itemize}
+    \item Temperatura (\texttt{temperature}): 0, para reducir la variabilidad de las respuestas.
+    \item Longitud del contexto (\texttt{num\_ctx}): 2048 tokens.
+    \item Semilla (\texttt{seed}): 42, con el objetivo de favorecer la reproducibilidad.
+    \item Número máximo de tokens generados (\texttt{num\_predict}): 200.
+\end{itemize}
+
+Estos parámetros se aplicarán de forma uniforme a los modelos evaluados. Aunque fijar la temperatura y la semilla ayuda a reducir las diferencias entre ejecuciones, no garantiza resultados completamente deterministas, ya que también pueden influir el hardware y el backend de ejecución.
 
 % ==============================================================================
 % BLOQUE 3: MODELOS Y CUANTIZACIÓN
 % ==============================================================================
+
 \section{Modelos y Cuantización}
 
 \subsection{Modelos Seleccionados}
-% Describir las familias y tamaños elegidos: Qwen (~4B), Llama (~8B) y Gemma (~9B). Justificar por qué se comparan distintos tamaños.
 
-\subsection{Fundamentos de la Cuantización (Q4, Q5, Q8)}
-% Explicar la reducción de precisión de pesos (FP16 a enteros de 4, 5 y 8 bits) y su efecto teórico sobre memoria, ancho de banda y perplejidad.
+Para el experimento se han seleccionado tres modelos de distintas familias y tamaños: Qwen 2.5 3B, Llama 3.1 8B y Gemma 2 9B. La elección busca comparar el comportamiento de modelos pequeños y medianos en un equipo con recursos limitados, así como estudiar las diferencias de rendimiento entre distintas familias de modelos.
+
+Los modelos seleccionados son:
+
+\begin{itemize}
+    \item \textbf{Qwen 2.5 3B:} modelo de aproximadamente 3.1 mil millones de parámetros. Se utilizará como referencia de menor tamaño, ya que permite estudiar el rendimiento de un modelo relativamente ligero en el equipo de pruebas.
+
+    \item \textbf{Llama 3.1 8B:} modelo de 8 mil millones de parámetros. Su tamaño permite analizar cómo aumenta el consumo de recursos y cómo cambia la velocidad de generación al utilizar un modelo de mayor capacidad.
+
+    \item \textbf{Gemma 2 9B:} modelo de aproximadamente 9 mil millones de parámetros. Se incorpora para comparar una familia diferente con un número de parámetros similar al de Llama 3.1 8B.
+\end{itemize}
+
+En una primera fase, los tres modelos se evaluarán utilizando cuantización Q4. De esta manera, se mantendrá un nivel de cuantización común y se podrá estudiar principalmente la influencia del tamaño y de la arquitectura del modelo sobre el rendimiento.
+
+La selección también tiene en cuenta las limitaciones del equipo, que dispone de 16 GB de RAM y una GPU integrada. Por ello, se priorizan modelos que permitan realizar pruebas de inferencia local sin exigir recursos excesivos.
+
+\subsection{Fundamentos de la Cuantización (Q4, Q5 y Q8)}
+
+La cuantización es una técnica que permite reducir la memoria necesaria para almacenar y ejecutar un modelo de inteligencia artificial mediante la representación de sus pesos con un menor número de bits.
+
+En un modelo convencional, los parámetros pueden almacenarse utilizando representaciones numéricas de precisión relativamente alta. La cuantización reduce dicha precisión, lo que permite disminuir el tamaño del modelo y, en muchos casos, facilitar su ejecución en equipos con recursos limitados.
+
+En este experimento se estudiarán tres niveles de cuantización:
+
+\begin{itemize}
+    \item \textbf{Q4:} utiliza aproximadamente 4 bits por peso. Reduce considerablemente el tamaño del modelo y sus necesidades de memoria. Es una opción adecuada para equipos con recursos limitados, aunque puede introducir una mayor pérdida de precisión.
+
+    \item \textbf{Q5:} utiliza aproximadamente 5 bits por peso. Representa una alternativa intermedia entre el consumo de memoria y la conservación de la calidad del modelo.
+
+    \item \textbf{Q8:} utiliza aproximadamente 8 bits por peso. Requiere más memoria que Q4 y Q5, pero generalmente conserva mejor la información de los pesos originales.
+\end{itemize}
+
+Para analizar el efecto de la cuantización sin introducir demasiadas variables, se seleccionará Llama 3.1 8B como modelo de referencia. Se comparará su rendimiento utilizando las variantes Q4, Q5 y Q8, manteniendo constantes el resto de parámetros de ejecución.
+
+Se medirán especialmente la velocidad de generación, el tiempo hasta el primer token y el consumo de memoria. De esta forma, se podrá estudiar el compromiso entre eficiencia y consumo de recursos que supone cada nivel de cuantización.
+
+Es importante señalar que una cuantización con menos bits no implica necesariamente una mayor velocidad de generación en todos los equipos. El rendimiento también depende del procesador, la memoria disponible, el sistema de ejecución y la implementación concreta de cada modelo.
 
 % ==============================================================================
 % BLOQUE 4: DISEÑO DEL BENCHMARK Y EXPERIMENTACIÓN
@@ -176,13 +238,124 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
     \item \textbf{Experimento C (Impacto del hardware):} Ejecución en modo exclusivo CPU frente a aceleración GPU e híbrida.
 \end{itemize}
 
+
 \subsection{Carga de Trabajo y Protocolo de Muestreo}
-% Describir los prompts idénticos empleados, la ejecución inicial de calentamiento (warm-up) descartada, las 10 repeticiones válidas por configuración, herramientas de monitorización y exportación a CSV.
+
+Antes de comenzar el benchmark comparativo completo, se ha realizado una primera prueba de funcionamiento con el objetivo de verificar la correcta instalación del entorno de inferencia local y obtener una medición inicial del rendimiento del equipo PC-A.
+
+La prueba preliminar se ha llevado a cabo utilizando Ollama en su versión 0.40.16 y el modelo Qwen 2.5 3B (\texttt{qwen2.5:3b}), descargado previamente en el equipo. El tamaño del modelo indicado por Ollama es de aproximadamente 1,9 GB.
+
+En primer lugar, se ha comprobado que el modelo estuviera correctamente instalado mediante el comando:
+
+\begin{verbatim}
+ollama list
+\end{verbatim}
+
+Posteriormente, se ha verificado la configuración del hardware mediante PowerShell, obteniendo los siguientes datos: 15,68 GB de memoria RAM, una GPU integrada Intel Iris Xe Graphics y el controlador gráfico 32.0.101.5542.
+
+Para comprobar el modo de ejecución del modelo se ha utilizado el comando:
+
+\begin{verbatim}
+ollama ps
+\end{verbatim}
+
+El resultado ha mostrado que Qwen 2.5 3B se ejecutaba utilizando el 100\% de la CPU, sin descarga de operaciones de inferencia a la GPU. El modelo aparecía ocupando aproximadamente 2,2 GB de memoria durante su ejecución, con un contexto de 4096 tokens y el runner \texttt{llamacpp}.
+
+Una vez comprobado el funcionamiento del entorno, se ha realizado una prueba de generación de texto mediante el siguiente prompt:
+
+\begin{quote}
+Escribe un texto de aproximadamente 300 palabras explicando las ventajas y desventajas de utilizar inteligencia artificial en la educación.
+\end{quote}
+
+Para obtener las métricas de rendimiento se ha activado el modo de estadísticas detalladas de Ollama mediante:
+
+\begin{verbatim}
+/set verbose
+\end{verbatim}
+
+Al finalizar la generación, Ollama ha proporcionado información sobre la duración total, el procesamiento del prompt y la velocidad de generación de tokens.
+
+Esta primera ejecución tiene carácter preliminar y constituye la línea base del experimento. Se realizarán ejecuciones adicionales con el mismo procedimiento para obtener posteriormente una muestra estadística más representativa.
+
+Se distinguirán las siguientes métricas:
+
+\begin{itemize}
+    \item \textbf{Duración total:} tiempo transcurrido durante la operación completa.
+    \item \textbf{Tiempo de carga:} tiempo empleado en cargar el modelo.
+    \item \textbf{Prompt evaluation rate:} velocidad de procesamiento de los tokens de entrada.
+    \item \textbf{Evaluation rate:} velocidad de generación de nuevos tokens.
+    \item \textbf{Consumo de memoria:} memoria ocupada durante la ejecución.
+\end{itemize}
 
 % ==============================================================================
 % BLOQUE 5: RESULTADOS Y ANÁLISIS
 % ==============================================================================
 \section{Resultados y Análisis Estadístico}
+
+\subsection{PRUEBA PRELIMINAAR DE EXPERIMENTO A.1. - Ejecución de Qwen 2.5 3B en CPU}
+
+Como primera aproximación al rendimiento del equipo PC-A, se ha ejecutado el modelo Qwen 2.5 3B utilizando Ollama 0.40.16. El objetivo de esta prueba ha sido comprobar el funcionamiento de la inferencia local y obtener una primera referencia de velocidad de generación.
+
+La ejecución se ha realizado mediante el comando:
+
+\begin{verbatim}
+ollama run qwen2.5:3b
+\end{verbatim}
+
+Se ha utilizado un prompt que solicita generar un texto de aproximadamente 300 palabras sobre las ventajas y desventajas de la inteligencia artificial en la educación.
+
+Los resultados proporcionados por Ollama han sido los siguientes:
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Métrica} & \textbf{Resultado} \\
+        \midrule
+        Duración total & 54,09138 s \\
+        Tiempo de carga & 18,5715 ms \\
+        Tokens de entrada & 59 \\
+        Tokens de entrada procesados & 42,01 tokens/s \\
+        Tokens de entrada en caché & 24 \\
+        Tiempo de evaluación del prompt & 833,071 ms \\
+        Tokens generados & 648 \\
+        Tiempo de generación & 53,212428 s \\
+        Velocidad de generación & 12,18 tokens/s \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resultados de la primera ejecución de Qwen 2.5 3B en el PC-A.}
+\end{table}
+
+El resultado más relevante es una velocidad de generación de 12,18 tokens por segundo. Esto significa que el equipo es capaz de generar aproximadamente doce tokens cada segundo durante la fase de generación autoregresiva.
+
+Por otro lado, el procesamiento de entrada alcanza los 42,01 tokens por segundo. Esta diferencia respecto a la velocidad de generación se debe a que ambas operaciones corresponden a fases diferentes del proceso de inferencia.
+
+El tiempo total registrado ha sido de 54,09 segundos, de los cuales aproximadamente 53,21 segundos corresponden a la generación de los 648 tokens de salida.
+
+El tiempo de carga del modelo ha sido de tan solo 18,57 milisegundos en esta ejecución. Este valor corresponde a la carga registrada por Ollama y no debe confundirse con el tiempo total necesario para iniciar el proceso de inferencia.
+
+\subsubsection{Análisis del uso del hardware}
+
+Para identificar los recursos utilizados durante la inferencia se ha consultado el estado del modelo mediante \texttt{ollama ps}. El resultado obtenido ha sido:
+
+\begin{verbatim}
+NAME          SIZE    PROCESSOR    CONTEXT
+qwen2.5:3b    2.2 GB  100% CPU     4096
+\end{verbatim}
+
+Este resultado confirma que Ollama ha ejecutado el modelo utilizando exclusivamente la CPU, sin descargar capas del modelo a la GPU.
+
+Aunque el equipo dispone de una GPU integrada Intel Iris Xe Graphics, esta no ha participado en la aceleración de la inferencia según la información proporcionada por Ollama.
+
+Por tanto, los 12,18 tokens/s obtenidos constituyen una primera referencia del rendimiento de Qwen 2.5 3B en ejecución mediante CPU.
+
+\subsubsection{Valoración preliminar}
+
+La prueba confirma que el equipo PC-A puede ejecutar correctamente un modelo de lenguaje de 3 mil millones de parámetros en local, utilizando aproximadamente 2,2 GB durante la ejecución del modelo según Ollama.
+
+La velocidad obtenida permite establecer una referencia inicial para las siguientes pruebas. Sin embargo, al tratarse de una única ejecución, no es posible calcular todavía una media estadística, una desviación típica ni establecer conclusiones definitivas sobre la estabilidad del rendimiento.
+
+En las siguientes fases se repetirán las mediciones y se estudiará el comportamiento de modelos de mayor tamaño y diferentes niveles de cuantización.
 
 \subsection{Velocidad de Generación (Tokens/s) y Latencia Inicial (TTFT)}
 % Insertar tabla resumen con media, mediana y desviación típica.
@@ -202,6 +375,160 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
     \end{tabular}
     \caption{Resultados estadísticos obtenidos tras 10 repeticiones por configuración.}
 \end{table}
+
+% ==============================================================================
+% EXPERIMENTO A.2: SEGUNDA SERIE DE MEDICIONES Y ESTABILIDAD
+% ==============================================================================
+
+\subsection{EXPERIMENTO A.1. - Segunda serie de mediciones y estabilidad de Qwen 2.5 3B}
+
+Tras la primera prueba preliminar, se ha realizado una serie experimental compuesta por diez iteraciones consecutivas con el objetivo de estudiar la estabilidad del rendimiento de Qwen 2.5 3B en el equipo PC-A.
+
+En esta segunda prueba se ha buscado reducir la influencia del contexto acumulado de ejecuciones anteriores, utilizando el comando \texttt{/clear} para limpiar el contexto de la conversación antes de iniciar las pruebas.
+
+El objetivo principal ha sido comprobar si la velocidad de generación se mantiene estable entre distintas iteraciones y si existen diferencias significativas en el procesamiento del prompt.
+
+\subsubsection{Resultados de las diez iteraciones}
+
+Los resultados obtenidos mediante las estadísticas detalladas de Ollama son los siguientes:
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabular}{cccc}
+        \toprule
+        \textbf{Iteración} &
+        \textbf{Prompt eval count} &
+        \textbf{Eval count} &
+        \textbf{Eval rate (tokens/s)} \\
+        \midrule
+        1  & 299 & 200 & 12,34 \\
+        2  & 59  & 200 & 13,07 \\
+        3  & 59  & 200 & 14,30 \\
+        4  & 59  & 200 & 12,57 \\
+        5  & 59  & 200 & 13,97 \\
+        6  & 59  & 200 & 14,25 \\
+        7  & 59  & 200 & 14,44 \\
+        8  & 59  & 200 & 13,71 \\
+        9  & 59  & 200 & 12,83 \\
+        10 & 59  & 200 & 14,20 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Resultados de las diez iteraciones de la segunda serie experimental de Qwen 2.5 3B.}
+\end{table}
+
+Se observa que las diez iteraciones han generado exactamente 200 tokens de salida. Sin embargo, existe una diferencia en el número de tokens procesados del prompt durante la primera ejecución.
+
+La primera iteración registra 299 tokens, mientras que las nueve restantes mantienen un valor constante de 59 tokens.
+
+Esta diferencia indica que la primera ejecución no presenta exactamente las mismas condiciones de entrada que las posteriores. Por este motivo, para el análisis de estabilidad se considerarán principalmente las iteraciones 2 a 10.
+
+\subsubsection{Análisis estadístico de la velocidad de generación}
+
+La velocidad de generación, expresada en tokens por segundo, constituye uno de los indicadores fundamentales para evaluar el rendimiento de un modelo de lenguaje durante la fase de inferencia autoregresiva.
+
+Para evitar que la primera iteración distorsione el análisis, se han calculado las estadísticas utilizando exclusivamente las nueve ejecuciones restantes.
+
+Los resultados son los siguientes:
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Estadística} & \textbf{Resultado} \\
+        \midrule
+        Número de iteraciones analizadas & 9 \\
+        Velocidad media & 13,70 tokens/s \\
+        Velocidad máxima & 14,44 tokens/s \\
+        Velocidad mínima & 12,57 tokens/s \\
+        Mediana & 13,97 tokens/s \\
+        Desviación típica muestral & 0,70 tokens/s \\
+        \bottomrule
+    \end{tabular}
+    \caption{Estadísticas de velocidad de generación correspondientes a las iteraciones 2-10.}
+\end{table}
+
+La velocidad media obtenida es de 13,70 tokens por segundo, mientras que la mediana alcanza los 13,97 tokens por segundo.
+
+La diferencia entre ambos valores es reducida, lo que indica que los resultados no están dominados por una única medición extrema.
+
+La desviación típica muestral es aproximadamente 0,70 tokens por segundo. En relación con la velocidad media, representa una variabilidad relativamente pequeña.
+
+Por tanto, las mediciones muestran un comportamiento bastante consistente durante las nueve iteraciones analizadas.
+
+No se aprecia una disminución progresiva de la velocidad de generación conforme avanzan las ejecuciones.
+
+\subsubsection{Evolución de la velocidad entre iteraciones}
+
+La siguiente figura representa la velocidad de generación registrada en cada una de las diez ejecuciones.
+
+\begin{figure}[h!]
+    \centering
+   % \includegraphics[width=0.90\textwidth]{grafica_segunda_serie.png}
+    \caption{Evolución de la velocidad de generación de Qwen 2.5 3B durante las diez iteraciones de la segunda serie experimental.}
+    %\label{fig:segunda_serie_velocidad}
+\end{figure}
+
+Como puede observarse en los datos, la velocidad oscila entre 12,34 y 14,44 tokens por segundo durante el conjunto de las diez iteraciones.
+
+En las iteraciones 2-10, el intervalo se reduce a valores comprendidos entre 12,57 y 14,44 tokens por segundo.
+
+No se identifica una tendencia descendente sostenida, por lo que no existen indicios de una degradación progresiva del rendimiento durante esta prueba.
+
+\subsubsection{Análisis de los tiempos de ejecución}
+
+Además de la velocidad de generación, se han analizado los tiempos de ejecución registrados durante las iteraciones 2-10.
+
+Los resultados medios obtenidos son:
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Métrica} & \textbf{Resultado} \\
+        \midrule
+        Tiempo medio total & 14,76 s \\
+        Tiempo medio de generación & 14,63 s \\
+        Tiempo total más rápido & 13,96 s (iteración 7) \\
+        Tiempo total más lento & 16,04 s (iteración 4) \\
+        \bottomrule
+    \end{tabular}
+    \caption{Tiempos de ejecución de las iteraciones 2-10.}
+\end{table}
+
+La diferencia entre el tiempo medio total y el tiempo medio de generación es reducida, lo que indica que la mayor parte del tiempo de ejecución corresponde a la generación de los tokens de salida.
+
+La variación temporal observada resulta coherente con las diferencias de velocidad registradas entre las distintas iteraciones.
+
+\subsubsection{Consideraciones sobre el contexto y la caché}
+
+Es importante tener en cuenta que el valor \texttt{prompt eval count} representa el número de tokens procesados durante la evaluación del prompt, pero no demuestra por sí solo que todo el contexto anterior haya desaparecido.
+
+Asimismo, la métrica \texttt{prompt eval cached} permite identificar la reutilización de tokens previamente procesados mediante los mecanismos de caché de Ollama.
+
+Por tanto, aunque se haya utilizado \texttt{/clear} para limpiar el contexto de conversación, no debe interpretarse automáticamente que todas las condiciones internas de procesamiento hayan sido idénticas.
+
+Para garantizar la reproducibilidad de las pruebas, se conservarán los resultados originales y se documentará el procedimiento de limpieza del contexto empleado en cada ejecución.
+
+\subsubsection{Conclusiones de la segunda serie experimental}
+
+A partir de los resultados obtenidos se pueden extraer las siguientes conclusiones:
+
+\begin{enumerate}
+    \item Las diez iteraciones han generado exactamente 200 tokens de salida, manteniendo constante la longitud de generación.
+
+    \item Las iteraciones 2-10 presentan un valor constante de 59 tokens procesados del prompt, frente a los 299 registrados en la primera ejecución.
+
+    \item La velocidad media de generación de las nueve iteraciones comparables es de 13,70 tokens por segundo, con una desviación típica muestral de aproximadamente 0,70 tokens por segundo.
+
+    \item No se observa una pérdida progresiva de rendimiento a medida que avanzan las iteraciones, lo que apunta a un comportamiento estable del modelo durante esta prueba.
+\end{enumerate}
+
+En conjunto, esta segunda serie experimental proporciona una referencia de rendimiento más consistente que una única ejecución aislada.
+
+Se recomienda conservar estos resultados como una segunda prueba independiente y utilizar las iteraciones 2-10 como referencia para futuras comparaciones, sin descartar la primera iteración, cuya diferencia en el procesamiento del prompt debe investigarse.
+
+No se considera necesario repetir inmediatamente las diez mediciones. Antes conviene comprobar si la diferencia de la primera ejecución está relacionada con la inicialización del entorno, el estado de la caché o la configuración de la sesión.
 
 \subsection{Consumo de Memoria (RAM/VRAM) y Uso de Procesador}
 % Analizar el consumo de recursos y adjuntar gráficas generadas (usando \includegraphics).

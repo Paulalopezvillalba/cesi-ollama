@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  16 NOV 2026 09:01
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  16 NOV 2026 10:57
  restricted system commands enabled.
 **informe.tex
 (./informe.tex
@@ -621,21 +621,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 \Hy@SectionHShift=\skip72
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 32.
- (./informe.aux
-
-Package babel Info: The following font families will use the default
-(babel)             settings for all or some languages:
-(babel)             * \sffamily = lmss
-(babel)               [lmsans10-regular]:+tlig; at 10.95pt
-(babel)             * \ttfamily = lmtt
-(babel)               [lmmono10-regular]: at 10.95pt
-(babel)             There is nothing intrinsically wrong with it, but
-(babel)             'babel' will no set Script and Language, which could
-(babel)             be relevant in some languages. If your document uses
-(babel)             these families, consider redefining them with \babelfont.
-(babel)             Reported on input line 3.
-
-)
+ (./informe.aux)
 \openout1 = informe.aux
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 51.
@@ -754,6 +740,19 @@ LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 51.
 
+Package babel Info: The following font families will use the default
+(babel)             settings for all or some languages:
+(babel)             * \sffamily = lmss
+(babel)               [lmsans10-regular]:+tlig; at 10.95pt
+(babel)             * \ttfamily = lmtt
+(babel)               [lmmono10-regular]: at 10.95pt
+(babel)             There is nothing intrinsically wrong with it, but
+(babel)             'babel' will no set Script and Language, which could
+(babel)             be relevant in some languages. If your document uses
+(babel)             these families, consider redefining them with \babelfont.
+(babel)             Reported on input line 51.
+
+
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -780,41 +779,83 @@ fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package hyperref Info: Link coloring ON on input line 51.
- (./informe.out) (./informe.out)
 \@outlinefile=\write3
 
 \openout3 = informe.out
+<epsc.jpg, id=3, 770.88pt x 770.88pt>
+File: epsc.jpg Graphic file (type jpg)
+<use epsc.jpg>
+Package luatex.def Info: epsc.jpg  used on input line 59.
+(luatex.def)             Requested size: 85.3499pt x 85.35826pt.
+<uco.jpg, id=4, 770.88pt x 770.88pt>
+File: uco.jpg Graphic file (type jpg)
+<use uco.jpg>
+Package luatex.def Info: uco.jpg  used on input line 61.
+(luatex.def)             Requested size: 85.3499pt x 85.35826pt.
 
 
 LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/n' undefined
-(Font)              using `TU/NotoSans(0)/m/n' instead on input line 59.
+(Font)              using `TU/NotoSans(0)/m/n' instead on input line 63.
 
 [1
 
-{C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
-(./informe.toc)
+{C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./epsc.jpg><./
+uco.jpg>]
+No file informe.toc.
 \tf@toc=\write4
 
 \openout4 = informe.toc
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 [1]
-Overfull \hbox (0.96564pt too wide) in paragraph at lines 97--98
+Overfull \hbox (0.96564pt too wide) in paragraph at lines 101--102
 \TU/NotoSans(0)/b/n/10.95 ex-per-i-men-tal qué fac-tores de-ter-mi-nan la vi-a-
 bil-i-dad, ve-loci-dad y efi-cien-cia de eje-cu-tar mod-
  []
 
 
-Overfull \hbox (29.17049pt too wide) in paragraph at lines 118--132
+Overfull \hbox (29.17049pt too wide) in paragraph at lines 122--136
  [][] 
  []
 
-[2]
-Overfull \hbox (22.35681pt too wide) in paragraph at lines 192--203
+[2] [3] [4] [5] [6]
+Overfull \hbox (20.82361pt too wide) in paragraph at lines 350--351
+[]\TU/NotoSans(0)/b/n/10.95 Por tanto, los 12,18 to-kens/s obtenidos con-sti-tuy
+en una primera ref-er-en-cia del rendimiento
+ []
+
+
+Overfull \hbox (13.16663pt too wide) in paragraph at lines 354--355
+\TU/NotoSans(0)/b/n/10.95 La prueba con-firma que el equipo PC-A puede eje-cu-ta
+r cor-rec-ta-mente un mod-elo de lenguaje
+ []
+
+
+Overfull \hbox (22.35681pt too wide) in paragraph at lines 365--376
  [][] 
  []
 
-[3] (./informe.aux)
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[7]
+Overfull \hbox (5.81238pt too wide) in paragraph at lines 455--456
+[]\TU/NotoSans(0)/b/n/10.95 La desviación típica mues-tral es aprox-i-mada-men
+te 0,70 to-kens por se-gundo. En relación
+ []
+
+[8] [9]
+Overfull \hbox (9.39711pt too wide) in paragraph at lines 520--521
+[]\TU/NotoSans(0)/b/n/10.95 Las it-era-ciones 2-10 pre-sen-tan un valor con-stan
+te de 59 to-kens proce-sa-dos del prompt,
+ []
+
+
+Overfull \hbox (12.24615pt too wide) in paragraph at lines 527--528
+[]\TU/NotoSans(0)/b/n/10.95 En con-junto, esta se-gunda se-rie ex-per-i-men-tal pro-por-ciona una ref-er-en-cia de rendimiento
+ []
+
+[10] (./informe.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -823,29 +864,35 @@ L3 programming layer <2025-12-24>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package rerunfilecheck Info: File `informe.out' has not changed.
-(rerunfilecheck)             Checksum: BDC98DD92645C41504D86FE2B68E846C;6045.
+
+Package rerunfilecheck Warning: File `informe.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `informe.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  2BF8EA5F2E58C8C7A9F7583C4B0EBAAC;9168.
 )
 
 Here is how much of LuaTeX's memory you used:
- 15231 strings out of 476081
+ 15249 strings out of 476081
  100000,794899 words of node,token memory allocated
- 552 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 10 attribute, 59 glue_spec
-, 7 attribute_list, 1 write nodes
-   avail lists: 2:1486,3:476,4:206,5:286,6:86,7:4228,8:2,9:466,10:21,11:340
- 37373 multiletter control sequences out of 65536+600000
- 44 fonts using 11931991 bytes
- 73i,13n,98p,423b,501s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 558 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 12 attribute, 59 glue_spec
+, 8 attribute_list, 1 write nodes
+   avail lists: 2:1159,3:300,4:120,5:292,6:57,7:7174,8:2,9:428,10:20,11:631
+ 37376 multiletter control sequences out of 65536+600000
+ 58 fonts using 14119567 bytes
+ 73i,13n,98p,410b,469s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
 regular.otf><C:/Users/Paula/AppData/Local/Microsoft/Windows/Fonts/notosans-itali
 c-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local/Microsoft/Windows/Fon
 ts/notosans-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local/Programs/Mi
 KTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Paula/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on informe.pdf (4 pages, 79130 bytes).
+Output written on informe.pdf (11 pages, 191653 bytes).
 
-PDF statistics: 176 PDF objects out of 1000 (max. 8388607)
- 31 named destinations out of 1000 (max. 1048576)
- 193 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 131 PDF objects out of 1000 (max. 8388607)
+ 57 named destinations out of 1000 (max. 1048576)
+ 1 words of extra memory for PDF output out of 10000 (max. 100000000)
 
