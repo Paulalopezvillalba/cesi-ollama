@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  16 NOV 2026 08:09
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  16 NOV 2026 09:01
  restricted system commands enabled.
 **informe.tex
 (./informe.tex
@@ -275,8 +275,6 @@ Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 ))
 luaotfload | cache : Lookup cache loaded from C:/Users/Paula/AppData/Local/MiKTe
 X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
-luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "Noto Sa
-ns" not found.
 
 Package fontspec Info: 
 (fontspec)             Language 'English' not explicitly supported within font
@@ -806,8 +804,13 @@ Overfull \hbox (0.96564pt too wide) in paragraph at lines 97--98
 bil-i-dad, ve-loci-dad y efi-cien-cia de eje-cu-tar mod-
  []
 
+
+Overfull \hbox (29.17049pt too wide) in paragraph at lines 118--132
+ [][] 
+ []
+
 [2]
-Overfull \hbox (22.35681pt too wide) in paragraph at lines 171--182
+Overfull \hbox (22.35681pt too wide) in paragraph at lines 192--203
  [][] 
  []
 
@@ -820,35 +823,29 @@ L3 programming layer <2025-12-24>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-Package rerunfilecheck Warning: File `informe.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `informe.out':
-(rerunfilecheck)             Before: C8EBF44119317AD2FCA771346E8C0B56;2870
-(rerunfilecheck)             After:  BDC98DD92645C41504D86FE2B68E846C;6045.
+Package rerunfilecheck Info: File `informe.out' has not changed.
+(rerunfilecheck)             Checksum: BDC98DD92645C41504D86FE2B68E846C;6045.
 )
 
 Here is how much of LuaTeX's memory you used:
- 15219 strings out of 476081
+ 15231 strings out of 476081
  100000,794899 words of node,token memory allocated
  552 words of node memory still in use:
    7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 10 attribute, 59 glue_spec
 , 7 attribute_list, 1 write nodes
-   avail lists: 2:1147,3:397,4:177,5:195,6:51,7:4597,8:2,9:403,10:20,11:394
- 37362 multiletter control sequences out of 65536+600000
+   avail lists: 2:1486,3:476,4:206,5:286,6:86,7:4228,8:2,9:466,10:21,11:340
+ 37373 multiletter control sequences out of 65536+600000
  44 fonts using 11931991 bytes
- 73i,13n,98p,354b,499s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,13n,98p,423b,501s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
 regular.otf><C:/Users/Paula/AppData/Local/Microsoft/Windows/Fonts/notosans-itali
 c-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local/Microsoft/Windows/Fon
 ts/notosans-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local/Programs/Mi
 KTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Paula/AppData/Local/Pro
 grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on informe.pdf (4 pages, 66472 bytes).
+Output written on informe.pdf (4 pages, 79130 bytes).
 
-PDF statistics: 114 PDF objects out of 1000 (max. 8388607)
- 30 named destinations out of 1000 (max. 1048576)
- 97 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 176 PDF objects out of 1000 (max. 8388607)
+ 31 named destinations out of 1000 (max. 1048576)
+ 193 words of extra memory for PDF output out of 10000 (max. 100000000)
 

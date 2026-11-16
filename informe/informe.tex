@@ -43,7 +43,7 @@
 % Encabezado y pie de página
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{gray}Estudio Experimental de Rendimiento de IA en Local}
+\fancyhead[L]{\small\color{gray}Estudio Experimental de Rendimiento de IA en Local (Ollama)}
 \fancyhead[R]{\small\color{gray}CESI 2026}
 \fancyfoot[C]{\small\color{gray}Página \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -58,7 +58,7 @@
     \vspace*{1.5cm}
     {\small\bfseries\color{AccentTeal} MEMORIA TÉCNICA Y EXPERIMENTAL \par}
     \vspace{0.5cm}
-    {\Huge\bfseries\color{PrimarySlate} Estudio Experimental del Rendimiento de Modelos de Inteligencia Artificial Ejecutados en Local \par}
+    {\Huge\bfseries\color{PrimarySlate} Estudio Experimental del Rendimiento de  IA en local: inferencia con llama.cpp u Ollama; tokens/s según modelo, cuantización y hardware. \par}
     \vspace{0.6cm}
     {\large\color{gray} Análisis comparativo del impacto del tamaño del modelo, nivel de cuantización y arquitectura hardware en la inferencia \par}
     \vspace{1.2cm}
@@ -111,22 +111,43 @@ El despliegue de Modelos de Lenguaje de Gran Escala (LLM) tradicionalmente ha de
 \section{Arquitectura y Configuración del Sistema}
 
 \subsection{Especificaciones del Hardware}
-Para garantizar la total reproducibilidad de las pruebas, el banco de ensayos se ha ejecutado sobre la siguiente configuración física:
+Para garantizar la total reproducibilidad de las pruebas, estas son las especificaciones técnicas del hardware utilizado en las distintas arquitecturas probadas:
 
 \begin{table}[h!]
     \centering
     \begin{tabular}{ll}
         \toprule
-        \textbf{Componente} & \textbf{Detalle Técnico (Completar)} \\
+        \textbf{Componente} & \textbf{PC-A} \\
         \midrule
-        Procesador (CPU) & \texttt{[Modelo exacto, núcleos/hilos, soporte AVX2/AVX-512]} \\
-        Memoria Principal (RAM) & \texttt{[Capacidad en GB, tipo DDR4/DDR5, frecuencia]} \\
-        Tarjeta Gráfica (GPU) & \texttt{[Modelo exacto, capacidad VRAM, ancho de banda]} \\
-        Almacenamiento & \texttt{[Tipo NVMe/SSD y velocidad de lectura]} \\
-        Sistema Operativo & \texttt{[Distribución Linux / versión de Windows y kernel]} \\
+        Equipo & \texttt{HP Laptop 15s-fq5xxx} \\
+        Procesador (CPU) & \texttt{Intel Core i7-1255U, 12.ª generación, 1,70 GHz} \\
+        Núcleos/Hilos & \texttt{10 núcleos/ 12 hilos} \\
+        Memoria Principal (RAM) & \texttt{16GB (15,7 utilizables)} \\
+        Tarjeta Gráfica (GPU) & \texttt{Intel Iris Xe Graphics integrada} \\
+        Memoria Gráfica & \texttt{128 MB dedicados indicados; utiliza memoria RAM compartida}\\
+        Almacenamiento (SSD) & \texttt{954 GB totales} \\
+        Sistema Operativo & \texttt{Windows 11 Home, 64 bits} \\
         \bottomrule
     \end{tabular}
-    \caption{Especificaciones del entorno hardware empleado en los experimentos.}
+    \caption{Especificaciones del entorno hardware de la Arquitectura del PC-A.}
+\end{table}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Componente} & \textbf{PC-B} \\
+        \midrule
+        Equipo & \texttt{-} \\
+        Procesador (CPU) & \texttt{-} \\
+        Núcleos/Hilos & \texttt{-} \\
+        Memoria Principal (RAM) & \texttt{-} \\
+        Tarjeta Gráfica (GPU) & \texttt{-} \\
+        Memoria Gráfica & \texttt{-}\\
+        Almacenamiento (-) & \texttt{-} \\
+        Sistema Operativo & \texttt{-} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Especificaciones del entorno hardware Arquitectura PC-B}
 \end{table}
 
 \subsection{Software y Parámetros de Ejecución}
