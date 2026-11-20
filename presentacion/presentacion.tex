@@ -32,7 +32,7 @@
 % --- Metadatos de la Presentación ---
 \title{Rendimiento de Modelos de IA en Local}
 \subtitle{Impacto del tamaño del modelo, nivel de cuantización y hardware en la inferencia}
-\author{Integrante 1 \and Integrante 2 \and Integrante 3 \and Integrante 4}
+\author{Javier Rey Vigara \and Paula López Villalba \and Esther Salinas Sánchez \and Pedro Molina Borrego}
 \institute{Asignatura CESI -- Curso 2026}
 \date{Diciembre 2026}
 
@@ -155,39 +155,130 @@
 % ==============================================================================
 
 \begin{frame}{5. Diseño del Benchmark y Experimentos}
-    \framesubtitle{Bloque 3: Carga de trabajo}
-    
-    \begin{itemize}
-        \item \textbf{Experimento A (Modelo):} Distintos tamaños bajo cuantización fija (Q4).
-        \item \textbf{Experimento B (Cuantización):} Mismo modelo (8B) en \textbf{Q4, Q5 y Q8}.
-        \item \textbf{Experimento C (Hardware):} Ejecución en \textbf{Solo CPU} vs. \textbf{GPU / Híbrida}.
-    \end{itemize}
-    
-    \begin{block}{Automatización y Control}
-        Batería fija de \textit{prompts} ejecutada automáticamente contra la API local de Ollama, volcando todos los registros brutos a \textbf{CSV}.
-    \end{block}
+    \framesubtitle{Bloque 3: Configuraciones evaluadas}
+
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \begin{itemize}
+                \item \textbf{Exp. A (Modelo):} Qwen 2.5 3B, Llama 3.1 8B y Gemma 2 9B en \textbf{Q4\_K\_M}.
+                \item \textbf{Exp. B (Cuantización):} Llama 3.1 8B en \textbf{Q4, Q5 y Q8}.
+                \item \textbf{Exp. C (Hardware):} Llama 3.1 8B Q4 en \textbf{CPU}, \textbf{híbrido} y \textbf{GPU}.
+            \end{itemize}
+            \vspace{0.1cm}
+            \small Llama 3.1 8B Q4 es común a los tres experimentos: sirve de \textbf{referencia}.
+        \end{column}
+
+        \begin{column}{0.40\textwidth}
+            \begin{block}{Dos equipos}
+                \small
+                \textbf{PC-A:} i7-1255U, 16 GB, sin GPU útil $\rightarrow$ \textbf{5 configs} en CPU.\\[0.2cm]
+                \textbf{PC-B:} RTX 3060 12 GB $\rightarrow$ \textbf{5 configs} en GPU + CPU + híbrido = \textbf{7 configs}.
+            \end{block}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.05cm}
+    \begin{alertblock}{Control del modo de ejecución}
+        \small Parámetro \texttt{num\_gpu} de Ollama: \texttt{0} = solo CPU, \texttt{16} = híbrido ($\sim$50\% de capas), \texttt{999} = todo en GPU. Verificado en cada configuración con \texttt{ollama ps}.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{5. Carga de Trabajo: Batería de Prompts}
+    \framesubtitle{Bloque 3: Selección de prompts}
+
+    \begin{table}
+        \centering
+        \small
+        \begin{tabular}{llc}
+            \toprule
+            \textbf{Prompt} & \textbf{Tarea} & \textbf{Entrada} \\
+            \midrule
+            P1 corto & Redacción: IA en la educación (prueba preliminar) & $\sim$60 tokens \\
+            P2 medio & Análisis de 6 líneas de log de un servidor web & $\sim$300 tokens \\
+            P3 largo & Análisis de 25 líneas de log de un servidor web & $\sim$1\,200 tokens \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Salida fija, entrada variable}
+                \small
+                \texttt{num\_predict = 200}: generación comparable.\\
+                Distinta entrada: efecto sobre el \textbf{TTFT}.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Problema detectado: caché}
+                \small
+                En el exp. A.1, \textbf{58 de 59 tokens} venían de caché.\\
+                Solución: \textbf{ID único} al inicio de cada prompt.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{6. Automatización del Benchmark}
+    \framesubtitle{Bloque 3: Script \texttt{benchmark\_ollama.py}}
+
+    \centering
+    \begin{tikzpicture}[
+        caja/.style={draw=DarkSlate, fill=white, rounded corners=3pt, line width=0.8pt,
+                     minimum width=2.6cm, minimum height=1.1cm, align=center, font=\small},
+        flecha/.style={->, thick, TealAccent}]
+        \node[caja, fill=DarkSlate!8] (script) at (0,0) {\textbf{Script Python}\\{\scriptsize por configuración:}\\{\scriptsize 1 calent. + 30 ejec.}};
+        \node[caja] (api) at (5.2,0) {\textbf{API Ollama}\\{\scriptsize \texttt{/api/generate}}};
+        \node[caja] (mon) at (5.2,-1.8) {\textbf{Monitor}\\{\scriptsize RAM, VRAM, CPU, GPU}};
+        \node[caja, fill=TealAccent!12] (csv) at (10.2,-0.9) {\textbf{Datos en bruto}\\{\scriptsize CSV + XLSX + JSON}};
+        \draw[flecha] (script) -- node[above=2pt, font=\scriptsize, DarkSlate] {streaming} (api);
+        \draw[flecha] (script) |- (mon);
+        \draw[flecha] (api) -| (csv);
+        \draw[flecha] (mon) -| (csv);
+    \end{tikzpicture}
+
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \small
+            \begin{itemize}
+                \item Descarga los modelos que falten.
+                \item Modelo descargado de memoria entre configuraciones.
+                \item Prompts en \textbf{orden aleatorio}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \small
+            \begin{itemize}
+                \item Cada fila se guarda al instante.
+                \item Impide la suspensión del portátil.
+                \item Un comando por equipo: \texttt{-{}-equipo PC-A}.
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \begin{frame}{6. Métricas y Rigor Estadístico}
     \framesubtitle{Bloque 3: Metodología de medición}
-    
+
     \begin{table}
         \centering
-        \begin{tabular}{ll}
+        \small
+        \begin{tabular}{lll}
             \toprule
-            \textbf{Métrica} & \textbf{Qué mide} \\
+            \textbf{Métrica} & \textbf{Cómo se mide} & \textbf{Qué indica} \\
             \midrule
-            \textbf{Tokens/s (Decode)} & Velocidad sostenida de generación de respuesta. \\
-            \textbf{TTFT (ms)} & \textit{Time To First Token}: latencia inicial (\textit{prefill}). \\
-            \textbf{RAM / VRAM (GB)} & Memoria consumida durante la ejecución. \\
-            \textbf{Uso CPU / GPU (\%)} & Saturación de cómputo complementaria. \\
+            \textbf{Tokens/s} & \texttt{eval\_count / eval\_duration} & Fluidez de generación \\
+            \textbf{TTFT (ms)} & Cronómetro en el cliente (streaming) & Latencia inicial (\textit{prefill}) \\
+            \textbf{RAM / VRAM} & \texttt{psutil}, \texttt{nvidia-smi}, \texttt{ollama ps} & Viabilidad en el equipo \\
+            \textbf{Uso CPU / GPU} & Muestreo cada 250 ms & Saturación (complementaria) \\
             \bottomrule
         \end{tabular}
     \end{table}
-    
-    \vspace{0.2cm}
+
+    \vspace{0.1cm}
     \begin{alertblock}{Protocolo de Muestreo}
-        1 ejecución de calentamiento (\textit{warm-up}) + \textbf{10 repeticiones válidas} por caso. Cálculo de \textbf{media, mediana y desviación típica ($\sigma$)}.
+        1 calentamiento + \textbf{10 repeticiones por prompt} = \textbf{30 muestras por configuración}.\\
+        PC-A: 150 + PC-B: 210 = \textbf{360 ejecuciones}, clasificadas como \textit{válida / inválida / sin resultado}.
     \end{alertblock}
 \end{frame}
 
