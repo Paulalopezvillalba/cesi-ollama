@@ -101,19 +101,94 @@
 El despliegue de Modelos de Lenguaje de Gran Escala (LLM) tradicionalmente ha dependido de infraestructuras en la nube. Este trabajo aborda desde un enfoque estrictamente experimental qué factores determinan la viabilidad, velocidad y eficiencia de ejecutar modelos de IA directamente en equipos locales convencionales.
 
 \subsection{Inferencia en la Nube frente a Inferencia Local}
-% Explicar ventajas (privacidad, latencia de red cero, sin coste por uso) e inconvenientes (limitación de VRAM/RAM, consumo energético local).
+
+La \textbf{inferencia en la nube} consiste en enviar el \textit{prompt} a un servidor remoto, normalmente mediante una API, que ejecuta el modelo y devuelve la respuesta. La \textbf{inferencia local} ejecuta el modelo en el propio equipo del usuario, sin que los datos salgan de él. Ambas opciones son válidas y responden a necesidades distintas, como resume la Tabla.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lXX}
+        \toprule
+        \textbf{Criterio} & \textbf{Inferencia local} & \textbf{Inferencia en la nube} \\
+        \midrule
+        Privacidad & Los datos no salen del equipo. & Los datos se procesan en servidores de terceros. \\
+        Coste & Hardware propio; sin coste por token. & Pago por token o suscripción. \\
+        Latencia & Sin red; depende solo del hardware. & Depende de la red y de la carga del servicio. \\
+        Disponibilidad & Funciona sin conexión. & Requiere conexión. \\
+        Escalabilidad & Limitada por la memoria y el ancho de banda locales. & Elástica; acceso a modelos de gran tamaño. \\
+        Control & Control total de versión y parámetros. & Depende del proveedor. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Comparativa entre inferencia local y en la nube.}
+    \label{tab:local-nube}
+\end{table}
+
+La principal limitación de la opción local es que el modelo debe caber en la memoria disponible (VRAM o RAM) y que la velocidad de generación queda condicionada por el ancho de banda de esa memoria. A ello se suma el consumo energético y la carga de trabajo que asume el propio equipo. Estas restricciones motivan el resto del estudio.
 
 \subsection{Tokens y Velocidad de Generación}
-% Definir qué es un token y distinguir entre procesamiento del prompt (prefill) y generación autoregresiva (decode), medida en tokens por segundo (tokens/s).
+
+Un \textbf{token} es la unidad mínima de texto que procesa un modelo: puede ser una palabra, parte de una palabra o un signo. Como orden de magnitud, en inglés un token equivale a unas tres cuartas partes de una palabra; en español suele haber más tokens por palabra.
+
+La inferencia de un LLM se divide en dos fases:
+
+\begin{itemize}
+    \item \textbf{Prefill (procesamiento del prompt):} el modelo procesa todos los tokens de entrada a la vez. Es una fase limitada por la capacidad de cálculo. Su duración determina el \textbf{TTFT} (\textit{Time To First Token}).
+    \item \textbf{Decode (generación autoregresiva):} el modelo genera un token en cada iteración y lo reutiliza como entrada de la siguiente. Su velocidad se mide en \textbf{tokens por segundo} (tokens/s).
+\end{itemize}
+
+En este trabajo el TTFT se aproxima como la suma de \texttt{load\_duration} y \texttt{prompt\_eval\_duration}, campos que devuelve la API de Ollama.
+
+\subsection{Funcionamiento Básico de un LLM y Factores de Rendimiento}
+
+Los LLM actuales son redes \textit{Transformer} de tipo \textit{decoder}, formadas por una pila de capas con mecanismos de atención y redes de alimentación directa. Durante la fase de decode, para generar cada token hay que leer \textbf{todos los pesos del modelo} desde memoria. Por ello esta fase está limitada por el ancho de banda de memoria y no por la potencia de cálculo, lo que da lugar a una cota superior sencilla:
+
+\begin{equation}
+    \text{tokens/s}_{\max} \approx \frac{\text{Ancho de banda de memoria}}{\text{Tamaño del modelo en memoria}}
+    \label{eq:cota}
+\end{equation}
+
+En la práctica se alcanza una fracción de esta cota, ya que intervienen también el cálculo, la lectura de la KV cache y el sistema operativo.
+
+Además de los pesos, el modelo almacena la \textbf{KV cache}, que guarda las claves y valores de los tokens ya procesados para no recalcularlos. Su tamaño crece linealmente con la ventana de contexto:
+
+\begin{equation}
+    \text{KV} = 2 \cdot L \cdot n_{kv} \cdot d_{h} \cdot n_{ctx} \cdot b
+    \label{eq:kv}
+\end{equation}
+
+donde $L$ es el número de capas, $n_{kv}$ el número de cabezas de clave/valor, $d_h$ la dimensión de cada cabeza, $n_{ctx}$ la longitud del contexto y $b$ los bytes por elemento (2 en FP16). Los modelos con \textit{Grouped-Query Attention}, como los tres utilizados, reducen $n_{kv}$ y, con ello, la KV cache.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lXX}
+        \toprule
+        \textbf{Factor} & \textbf{Efecto principal} & \textbf{Métrica afectada} \\
+        \midrule
+        Número de parámetros & Determina el tamaño del modelo en memoria. & tokens/s, memoria \\
+        Ancho de banda de memoria & Fija la cota de velocidad de generación. & tokens/s \\
+        Ventana de contexto & Aumenta la KV cache y el coste del prefill. & TTFT, memoria \\
+        Cuantización & Reduce los bytes leídos por token. & tokens/s, memoria, calidad \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Factores que determinan el rendimiento de la inferencia.}
+\end{table}
+
+\paragraph{Ejemplo con los datos del estudio.} Como se detalla en la sección de resultados, Qwen 2.5 3B (aprox. 1,9 GB) alcanzó 13,7 tokens/s de media en el PC-A. Aplicando la ecuación a la inversa, el ancho de banda efectivo es del orden de $13{,}7 \times 1{,}9 \approx 26$~GB/s. Este valor debe contrastarse con el ancho de banda teórico de la RAM del equipo (25,6 GB/s en un canal o 51,2 GB/s en dual channel con DDR4-3200), dato que depende de la configuración real de los módulos.
 
 \subsection{Motores de Inferencia: Ollama y llama.cpp}
-% Explicar el funcionamiento de llama.cpp (formato GGUF, optimizaciones SIMD/AVX y aceleración GPU) y el papel de Ollama como servicio gestor construido sobre dicho motor.
 
-% ==============================================================================
-% BLOQUE 2: ARQUITECTURA Y CONFIGURACIÓN DEL SISTEMA
-% ==============================================================================
-\section{Arquitectura y Configuración del Sistema}
+\textbf{llama.cpp} es un motor de inferencia escrito en C/C++ que ejecuta modelos en formato \textbf{GGUF}. Sus principales características son:
 
+\begin{itemize}
+    \item \textbf{Formato GGUF:} fichero único con cabecera, metadatos (arquitectura, \textit{tokenizer}) y tensores ya cuantizados, cargable mediante proyección en memoria (\texttt{mmap}).
+    \item \textbf{Optimizaciones en CPU:} uso de instrucciones vectoriales SIMD (AVX2, AVX-512 en x86; NEON en ARM) para acelerar las operaciones sobre los pesos cuantizados.
+    \item \textbf{Aceleración por GPU:} soporte de varios \textit{backends} (CUDA para NVIDIA, Metal para Apple, Vulkan, entre otros) y posibilidad de repartir capas entre GPU y CPU cuando el modelo no cabe entero en VRAM.
+\end{itemize}
+
+\textbf{Ollama:} es un servicio local que gestiona el ciclo de vida de los modelos (descarga, almacenamiento y carga en memoria) y expone una API REST sencilla. La inferencia propiamente dicha se delega en un \textit{runner}; en las pruebas de este trabajo, \texttt{ollama ps} indicó que el \textit{runner} utilizado era \texttt{llamacpp}. Ollama decide automáticamente cuántas capas se descargan a la GPU según la memoria disponible, y devuelve en cada respuesta métricas de duración y número de tokens que se emplean como fuente de datos del benchmark.
+
+Por simplicidad y reproducibilidad, el estudio se centra en Ollama como motor de inferencia, dejando llama.cpp directo como comparativa secundaria.
 \subsection{Especificaciones del Hardware}
 Para garantizar la total reproducibilidad de las pruebas, estas son las especificaciones técnicas del hardware utilizado en las distintas arquitecturas probadas:
 
@@ -141,17 +216,17 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
         \toprule
         \textbf{Componente} & \textbf{PC-B} \\
         \midrule
-        Equipo & \texttt{-} \\
-        Procesador (CPU) & \texttt{-} \\
-        Núcleos/Hilos & \texttt{-} \\
-        Memoria Principal (RAM) & \texttt{-} \\
-        Tarjeta Gráfica (GPU) & \texttt{-} \\
-        Memoria Gráfica & \texttt{-}\\
-        Almacenamiento (-) & \texttt{-} \\
-        Sistema Operativo & \texttt{-} \\
+        Equipo & \texttt{PC de sobremesa (montaje propio), placa base ASUS} \\
+        Procesador (CPU) & \texttt{11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz   2.59 GHz} \\
+        Núcleos/Hilos & \texttt{6 núcleos, 12 hilos} \\
+        Memoria Principal (RAM) & \texttt{16,0 GB (15,8 GB usable)} \\
+        Tarjeta Gráfica (GPU) & \texttt{NVIDIA GeForce RTX 3060 dedicada} \\
+        Memoria Gráfica & \texttt{12 GB GDDR6 dedicados}\\
+        Almacenamiento (-) & \texttt{2,73 TB totales} \\
+        Sistema Operativo & \texttt{Windows 10 Pro, 64 bits} \\
         \bottomrule
     \end{tabular}
-    \caption{Especificaciones del entorno hardware Arquitectura PC-B}
+    \caption{Especificaciones del entorno hardware de la  Arquitectura PC-B.}
 \end{table}
 
 
