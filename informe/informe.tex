@@ -288,6 +288,240 @@ Se distinguirán las siguientes métricas:
 \end{itemize}
 
 % ==============================================================================
+% ESTHER - BENCHMARK Y EXPERIMENTACIÓN
+% ==============================================================================
+
+\subsection{Matriz de Configuraciones y Equipos de Prueba}
+\label{sec:matriz}
+
+Para dar respuesta a los tres experimentos planteados con un único procedimiento de medida, se define una \textbf{configuración} como la combinación de un equipo, un modelo, un nivel de cuantización y un modo de ejecución (CPU, GPU o híbrido). Las pruebas se realizan en los dos equipos descritos en la sección de arquitectura: el \textbf{PC-A}, sin GPU dedicada compatible con Ollama, y el \textbf{PC-B}, equipado con una GPU NVIDIA GeForce RTX 3060 de 12~GB. La Tabla~\ref{tab:configuraciones} recoge las doce configuraciones evaluadas.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabular}{llllll}
+        \toprule
+        \textbf{Config.} & \textbf{Equipo} & \textbf{Modelo (etiqueta Ollama)} & \textbf{Cuant.} & \textbf{Modo} & \textbf{Exp.} \\
+        \midrule
+        A1 & PC-A & \texttt{qwen2.5:3b}                  & Q4\_K\_M & CPU     & A \\
+        A2 & PC-A & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & CPU     & A, B, C \\
+        A3 & PC-A & \texttt{gemma2:9b-instruct-q4\_K\_M}   & Q4\_K\_M & CPU     & A \\
+        B2 & PC-A & \texttt{llama3.1:8b-instruct-q5\_K\_M} & Q5\_K\_M & CPU     & B \\
+        B3 & PC-A & \texttt{llama3.1:8b-instruct-q8\_0}    & Q8\_0    & CPU     & B \\
+        \midrule
+        A1 & PC-B & \texttt{qwen2.5:3b}                  & Q4\_K\_M & GPU     & A \\
+        A2 & PC-B & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & GPU     & A, B, C \\
+        A3 & PC-B & \texttt{gemma2:9b-instruct-q4\_K\_M}   & Q4\_K\_M & GPU     & A \\
+        B2 & PC-B & \texttt{llama3.1:8b-instruct-q5\_K\_M} & Q5\_K\_M & GPU     & B \\
+        B3 & PC-B & \texttt{llama3.1:8b-instruct-q8\_0}    & Q8\_0    & GPU     & B \\
+        C1 & PC-B & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & CPU     & C \\
+        C2 & PC-B & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & Híbrido & C \\
+        \bottomrule
+    \end{tabular}
+    \caption{Configuraciones evaluadas en cada equipo y experimento al que contribuyen.}
+    \label{tab:configuraciones}
+\end{table}
+
+Cada experimento se obtiene comparando un subconjunto de estas configuraciones:
+
+\begin{itemize}
+    \item \textbf{Experimento A (tamaño del modelo):} A1, A2 y A3 dentro de cada equipo, todas con cuantización de 4 bits (Q4\_K\_M).
+    \item \textbf{Experimento B (cuantización):} comparación de A2, B2 y B3 en ambos equipos: el mismo modelo, Llama 3.1 8B, con cuantización Q4\_K\_M, Q5\_K\_M y Q8\_0.
+    \item \textbf{Experimento C (hardware):} en el PC-B, el mismo modelo (Llama 3.1 8B Q4\_K\_M) ejecutado solo en CPU (C1), en modo híbrido CPU+GPU (C2) y totalmente en GPU (A2). La configuración A2 del PC-A añade la comparación con un procesador distinto sin aceleración gráfica.
+\end{itemize}
+
+La configuración Llama 3.1 8B en Q4\_K\_M es común a los tres experimentos, lo que permite reutilizar sus medidas como punto de referencia y reducir el tiempo total de experimentación.
+
+El modo de ejecución se controla mediante el parámetro \texttt{num\_gpu} de Ollama, que indica cuántas capas del modelo se cargan en la GPU: \texttt{0} fuerza la ejecución exclusiva en CPU, \texttt{999} carga todas las capas en la GPU y \texttt{16} reparte el modelo aproximadamente a la mitad entre GPU y CPU (Llama 3.1 8B tiene 33 capas). En el PC-A se fija \texttt{num\_gpu = 0} en todas las configuraciones, en coherencia con la prueba preliminar, en la que \texttt{ollama ps} mostró un uso del 100\% de la CPU. Tras cargar cada configuración se consulta automáticamente el estado del modelo (equivalente a \texttt{ollama ps}) y se registra el porcentaje del modelo alojado en la GPU, de modo que puede verificarse que cada configuración se ha ejecutado realmente en el modo previsto.
+
+\subsection{Selección de Prompts y Carga de Trabajo}
+\label{sec:prompts}
+
+La carga de trabajo consiste en una batería fija de tres \textit{prompts} de tamaño creciente, resumida en la Tabla~\ref{tab:prompts}. Todos se ejecutan con los mismos parámetros de generación descritos en la sección de software (\texttt{temperature = 0}, \texttt{num\_ctx = 2048}, \texttt{seed = 42} y \texttt{num\_predict = 200}).
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{p{1.7cm}p{4.3cm}p{2.3cm}X}
+        \toprule
+        \textbf{Prompt} & \textbf{Tarea} & \textbf{Entrada aprox.} & \textbf{Finalidad} \\
+        \midrule
+        P1 (corto) & Redacción sobre la IA en la educación & $\sim$60 tokens & Mismo \textit{prompt} de la prueba preliminar; garantiza la continuidad con las medidas ya realizadas. \\
+        P2 (medio) & Análisis de 6 líneas de registro de un servidor web & $\sim$300 tokens & Carga de entrada intermedia. \\
+        P3 (largo) & Análisis de 25 líneas de registro de un servidor web & $\sim$1\,000--1\,400 tokens & Carga de entrada elevada, sin superar la ventana de contexto. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Batería de \textit{prompts} que compone la carga de trabajo.}
+    \label{tab:prompts}
+\end{table}
+
+El diseño de la batería responde a los siguientes criterios:
+
+\begin{itemize}
+    \item \textbf{Salida de longitud fija.} Con \texttt{num\_predict = 200}, todas las ejecuciones generan como máximo 200 tokens. Los tres \textit{prompts} piden textos más largos, por lo que la generación se detiene siempre en ese límite y la fase de generación (\textit{decode}) es comparable entre configuraciones.
+    \item \textbf{Entrada de longitud variable.} El tamaño del \textit{prompt} determina el coste de la fase de procesamiento de la entrada (\textit{prefill}) y, por tanto, el tiempo hasta el primer token (TTFT). Disponer de tres tamaños permite estudiar cómo crece el TTFT con la entrada en cada equipo.
+    \item \textbf{Tarea realista y reproducible.} P2 y P3 reproducen una tarea habitual de administración de sistemas: analizar registros de un servidor web. Los registros son sintéticos y se generan siempre con la misma semilla, de forma que el texto es idéntico en todas las ejecuciones y en ambos equipos.
+    \item \textbf{Compatibilidad con la ventana de contexto.} Los modelos Qwen y Gemma representan cada dígito como un token independiente, por lo que los registros (ricos en fechas, direcciones IP y tiempos) generan muchos tokens. El tamaño de P3 se ha limitado para que la entrada más los 200 tokens de salida no superen los 2048 tokens del contexto.
+\end{itemize}
+
+Un aspecto crítico del diseño es la \textbf{caché de procesamiento del prompt}. En la segunda serie del experimento A.1 se observó que Ollama reutilizaba 58 de los 59 tokens del \textit{prompt} (\texttt{prompt eval cached}) al repetir la misma petición, de modo que la fase de \textit{prefill} prácticamente no se ejecutaba y el TTFT medido no era representativo. Para evitarlo, a cada \textit{prompt} se le antepone un identificador aleatorio único (por ejemplo, \texttt{[Solicitud 3f9a1c2b]}). Como la caché solo reutiliza prefijos idénticos, el cambio en el primer token obliga a procesar la entrada completa en cada repetición, sin alterar la tarea solicitada.
+
+\subsection{Protocolo de Ejecución y Control de Variables}
+\label{sec:protocolo}
+
+Para cada configuración se sigue el mismo protocolo:
+
+\begin{enumerate}
+    \item Se descarga de memoria cualquier modelo cargado previamente, de forma que cada configuración parte del mismo estado inicial.
+    \item Se realiza una \textbf{ejecución de calentamiento} con el \textit{prompt} P1. Su función es cargar el modelo en memoria con las opciones de la configuración; se almacena por separado y no se incluye en el análisis.
+    \item Se verifica el porcentaje del modelo alojado en la GPU.
+    \item Se realizan \textbf{10 repeticiones de cada \textit{prompt}} en orden aleatorio (semilla fija 2026), con una pausa de 2~s entre ejecuciones. El orden aleatorio evita que un efecto que varíe con el tiempo, como el calentamiento térmico del portátil, afecte siempre al mismo \textit{prompt}.
+\end{enumerate}
+
+El número total de ejecuciones medidas es:
+\begin{equation}
+    N = N_{\text{config}} \times N_{\text{prompts}} \times N_{\text{rep}}
+\end{equation}
+lo que supone $5 \times 3 \times 10 = 150$ ejecuciones en el PC-A y $7 \times 3 \times 10 = 210$ en el PC-B, es decir, \textbf{360 ejecuciones medidas} en total, más 12 de calentamiento. Cada configuración reúne 30 muestras y cada combinación de configuración y \textit{prompt}, 10.
+
+Además de los parámetros de generación, durante las mediciones se controlan las siguientes condiciones del entorno:
+
+\begin{itemize}
+    \item Portátil conectado a la corriente y en el modo de energía de máximo rendimiento.
+    \item Resto de aplicaciones cerradas y equipo sin uso mientras dura la prueba.
+    \item Suspensión automática del sistema desactivada por el propio script durante la ejecución.
+    \item Misma versión de Ollama durante todas las mediciones de cada equipo (se registra automáticamente).
+\end{itemize}
+
+\subsection{Automatización de las Ejecuciones}
+\label{sec:automatizacion}
+
+Las ejecuciones manuales mediante \texttt{ollama run} y \texttt{/set verbose}, empleadas en la prueba preliminar, no son adecuadas para el benchmark completo: requieren copiar los resultados a mano, no miden el TTFT real ni la memoria y no escalan a 360 ejecuciones. Por ello se ha desarrollado un script en Python, \texttt{benchmark\_ollama.py}, que se comunica con la API REST local de Ollama (\texttt{http://localhost:11434}) y automatiza el proceso completo. Su funcionamiento es el siguiente:
+
+\begin{enumerate}
+    \item Comprueba que el servicio de Ollama está activo y descarga los modelos que falten (\texttt{/api/pull}).
+    \item Registra la descripción del sistema: procesador, núcleos, RAM, GPU y versión del controlador, versión de Ollama y parámetros del experimento.
+    \item Para cada configuración aplica el protocolo de la Sección~\ref{sec:protocolo}, enviando las peticiones a \texttt{/api/generate} en modo \textit{streaming}, es decir, recibiendo la respuesta token a token.
+    \item Durante cada ejecución, un hilo de monitorización muestrea cada 250~ms la memoria de los procesos de Ollama, el uso de CPU y, si existe, la memoria y el uso de la GPU NVIDIA.
+    \item Clasifica el resultado de la ejecución (Sección~\ref{sec:clasificacion}) y escribe inmediatamente una fila en el fichero de datos en bruto, de forma que no se pierden datos si la prueba se interrumpe.
+    \item Al finalizar, genera una copia de los datos en formato de hoja de cálculo y muestra un resumen por pantalla.
+\end{enumerate}
+
+El script se ejecuta una vez en cada equipo, indicando su identificador:
+
+\begin{verbatim}
+python benchmark_ollama.py --equipo PC-A --prueba   (prueba rápida)
+python benchmark_ollama.py --equipo PC-A            (experimento completo)
+python benchmark_ollama.py --equipo PC-B
+\end{verbatim}
+
+La opción \texttt{-{}-prueba} ejecuta únicamente Qwen 2.5 3B con una repetición por \textit{prompt} y sirve para verificar el entorno antes de lanzar la prueba completa. La opción \texttt{-{}-configs} permite repetir solo algunas configuraciones si alguna ejecución falla.
+
+\subsection{Recopilación de Métricas}
+\label{sec:metricas}
+
+Se han seleccionado tres métricas principales de rendimiento, complementadas con otras auxiliares que ayudan a interpretar los resultados (Tabla~\ref{tab:metricas}).
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lXll}
+        \toprule
+        \textbf{Métrica} & \textbf{Definición y obtención} & \textbf{Fuente} & \textbf{Unidad} \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Métricas principales}} \\
+        Velocidad de generación & Tokens generados entre el tiempo de generación (Ec.~\ref{eq:tps}). & Ollama & tokens/s \\
+        TTFT & Tiempo desde el envío de la petición hasta la recepción del primer fragmento de texto (Ec.~\ref{eq:ttft}). & Cliente & ms \\
+        Memoria & Pico de RAM de los procesos de Ollama, pico de VRAM y memoria total del modelo cargado. & \texttt{psutil}, \texttt{nvidia-smi}, \texttt{/api/ps} & MiB / GB \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Métricas complementarias}} \\
+        Velocidad de \textit{prefill} & Tokens del \textit{prompt} entre el tiempo de procesamiento del \textit{prompt}. & Ollama & tokens/s \\
+        Uso de CPU / GPU & Media del porcentaje de uso durante la ejecución. & \texttt{psutil}, \texttt{nvidia-smi} & \% \\
+        Temperatura de GPU & Máximo durante la ejecución (solo PC-B). & \texttt{nvidia-smi} & °C \\
+        Modelo en GPU & Porcentaje del modelo alojado en VRAM. & \texttt{/api/ps} & \% \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Métricas registradas en cada ejecución.}
+    \label{tab:metricas}
+\end{table}
+
+La velocidad de generación se calcula a partir de los contadores internos que devuelve Ollama al terminar cada petición:
+\begin{equation}
+    \text{tokens/s} = \frac{\texttt{eval\_count}}{\texttt{eval\_duration}}
+    \label{eq:tps}
+\end{equation}
+
+El TTFT se mide desde el propio script, ya que es la latencia que percibe realmente el usuario:
+\begin{equation}
+    \text{TTFT} = t_{\text{primer token}} - t_{\text{envío}}
+    \label{eq:ttft}
+\end{equation}
+Este valor incluye el procesamiento completo del \textit{prompt} y la generación del primer token. Como el cliente y el servidor se ejecutan en el mismo equipo, el retardo de red es despreciable. Gracias a la ejecución de calentamiento, el modelo ya está cargado y el TTFT no incluye el tiempo de carga desde disco, que se registra aparte (\texttt{load\_duration}).
+
+La elección de estas tres métricas se justifica porque cubren aspectos distintos y complementarios del rendimiento:
+
+\begin{itemize}
+    \item La \textbf{velocidad de generación} refleja la fluidez con la que se produce la respuesta. Está limitada principalmente por el ancho de banda de memoria, por lo que debe ser sensible al tamaño del modelo, a la cuantización y al hardware.
+    \item El \textbf{TTFT} mide la capacidad de respuesta inicial del sistema. Depende sobre todo de la potencia de cálculo durante el \textit{prefill} y de la longitud del \textit{prompt}.
+    \item La \textbf{memoria} determina la viabilidad de una configuración: indica si el modelo cabe en la VRAM o en la RAM disponible y cuánto margen deja al resto del sistema.
+\end{itemize}
+
+\subsection{Clasificación de los Resultados de cada Ejecución}
+\label{sec:clasificacion}
+
+Un sistema puede producir un resultado válido, un resultado inválido o no producir ningún resultado. Cada ejecución se clasifica automáticamente según los criterios de la Tabla~\ref{tab:clasificacion}, y la tasa de cada tipo se calcula por configuración. Solo las ejecuciones válidas se emplean en el cálculo de las métricas de rendimiento.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+        \textbf{Resultado} & \textbf{Criterio} \\
+        \midrule
+        Válido & La respuesta se completa, contiene texto y al menos un token generado, y el \textit{prompt} cabe en la ventana de contexto. \\
+        Inválido & Ollama responde, pero la respuesta está vacía, se interrumpe antes de terminar o el \textit{prompt} excede la ventana de contexto (y por tanto se habría truncado). \\
+        Sin resultado & Error del servidor, error de conexión o ausencia de respuesta en 15 minutos (\textit{timeout}). \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Criterios de clasificación del resultado de cada ejecución.}
+    \label{tab:clasificacion}
+\end{table}
+
+\subsection{Almacenamiento de los Datos en Bruto}
+\label{sec:datos}
+
+Cada ejecución del script crea una carpeta propia, identificada por el equipo y la fecha, con la siguiente estructura:
+
+\begin{verbatim}
+resultados/
+  PC-A_20261122_101500/
+    datos_brutos.csv      una fila por ejecución medida
+    datos_brutos.xlsx     misma información en hoja de cálculo
+    calentamientos.csv    ejecuciones de calentamiento (descartadas)
+    sistema.json          hardware, software y parámetros del experimento
+\end{verbatim}
+
+El fichero \texttt{datos\_brutos.csv} contiene una fila por ejecución con tres grupos de columnas (Tabla~\ref{tab:columnas}). Se utiliza el formato CSV porque es texto plano, lo puede leer cualquier herramienta de análisis y es fácil de versionar. Cada fila se escribe en disco nada más terminar la ejecución. Filtrando por equipo y configuración se obtiene directamente la tabla de ejecuciones y métricas por arquitectura que se pide en el enunciado del trabajo.
+
+\begin{table}[h!]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+        \textbf{Grupo} & \textbf{Columnas} \\
+        \midrule
+        Identificación & \texttt{id\_ejecucion}, \texttt{fecha\_hora}, \texttt{equipo}, \texttt{config}, \texttt{experimentos}, \texttt{modelo}, \texttt{cuantizacion}, \texttt{modo}, \texttt{num\_gpu}, \texttt{prompt}, \texttt{repeticion}, \texttt{resultado}, \texttt{detalle} \\
+        Métricas principales & \texttt{tokens\_s}, \texttt{ttft\_ms}, \texttt{ram\_ollama\_pico\_mib}, \texttt{vram\_pico\_mib}, \texttt{memoria\_modelo\_gb} \\
+        Complementarias & \texttt{memoria\_modelo\_gpu\_gb}, \texttt{pct\_modelo\_en\_gpu}, \texttt{cpu\_uso\_medio\_pct}, \texttt{gpu\_uso\_medio\_pct}, \texttt{gpu\_temp\_max\_c}, \texttt{tokens\_prompt}, \texttt{tokens\_generados}, \texttt{prompt\_tokens\_s}, \texttt{load\_duration\_s}, \texttt{prompt\_eval\_duration\_s}, \texttt{eval\_duration\_s}, \texttt{total\_duration\_s}, \texttt{tiempo\_total\_cliente\_s}, \texttt{done\_reason}, \texttt{longitud\_respuesta\_chars} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Estructura del fichero de datos en bruto.}
+    \label{tab:columnas}
+\end{table}
+
+Los ficheros de ambos equipos, junto con el script \texttt{benchmark\_ollama.py}, se incluyen en el fichero comprimido de anexos de la entrega. Estos datos en bruto son el punto de partida del procesamiento y el análisis estadístico de la sección de resultados.
+
+% ==============================================================================
 % BLOQUE 5: RESULTADOS Y ANÁLISIS
 % ==============================================================================
 \section{Resultados y Análisis Estadístico}
