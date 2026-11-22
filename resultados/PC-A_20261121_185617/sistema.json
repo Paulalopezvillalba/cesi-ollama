@@ -1,0 +1,21 @@
+{
+  "equipo": "PC-A",
+  "fecha_inicio": "2026-11-21T18:56:18.217339",
+  "sistema_operativo": "Windows 11 (10.0.26300)",
+  "arquitectura": "AMD64",
+  "procesador": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "nucleos_fisicos": 10,
+  "hilos_logicos": 12,
+  "ram_total_gb": 15.68,
+  "gpu_nombre": "Intel(R) Iris(R) Xe Graphics",
+  "gpu_driver": "32.0.101.5542",
+  "version_ollama": "0.40.16",
+  "parametros_generacion": {
+    "temperature": 0,
+    "num_ctx": 2048,
+    "seed": 42,
+    "num_predict": 200
+  },
+  "modo_prueba_rapida": false,
+  "repeticiones_por_prompt": 10
+}
