@@ -22,6 +22,8 @@
 \usepackage{tabularx}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage{hyperref}
 
 \hypersetup{
@@ -734,13 +736,59 @@ Dado que el TTFT depende directamente del tamaño de la entrada, la Tabla~\ref{t
     \label{tab:desglose_prompts_pca}
 \end{table}
 
-De los datos del PC-A se desprenden tres patrones cuantitativos claros:
-
-\begin{enumerate}
-    \item \textbf{Efecto del tamaño del modelo (Experimento A):} Con cuantización fija Q4\_K\_M, pasar de \texttt{qwen2.5:3b} ($1{,}95\text{ GB}$) a \texttt{llama3.1:8b} ($4{,}95\text{ GB}$, un incremento de memoria de $\times 2{,}54$) provoca una caída del \textbf{59,4\%} en la velocidad media de generación ($10{,}61 \rightarrow 4{,}31\text{ tok/s}$). Al escalar hasta \texttt{gemma2:9b} ($5{,}81\text{ GB}$), el rendimiento desciende hasta $3{,}28\text{ tok/s}$ ($-69{,}1\%$ respecto a Qwen 2.5 3B).
-    \item \textbf{Efecto de la cuantización (Experimento B):} Sobre \texttt{llama3.1:8b}, incrementar la precisión de Q4\_K\_M ($4{,}95\text{ GB}$) a Q5\_K\_M ($5{,}71\text{ GB}$, $+15{,}4\%$ de memoria) reduce la velocidad de generación un \textbf{12,1\%} ($4{,}31 \rightarrow 3{,}79\text{ tok/s}$). El salto a Q8\_0 ($8{,}32\text{ GB}$, $+68{,}1\%$ de memoria respecto a Q4\_K\_M) penaliza la generación en un \textbf{28,5\%} ($4{,}31 \rightarrow 3{,}08\text{ tok/s}$) y eleva el TTFT medio en el \textit{prompt} largo (P3) hasta los $249\,138{,}9\text{ ms}$ (más de cuatro minutos de espera antes de emitir el primer token).
-    \item \textbf{Degradación del \textit{decode} con la longitud del contexto:} Dentro de una misma configuración, la velocidad de generación disminuye sistemáticamente de P1 a P3 (por ejemplo, de $4{,}83$ a $3{,}67\text{ tok/s}$ en A2, y de $3{,}30$ a $2{,}82\text{ tok/s}$ en B3), ya que en cada paso autoregresivo el procesador debe leer una \textit{KV cache} progresivamente más extensa.
-\end{enumerate}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=0.94\textwidth,
+            height=6.5cm,
+            bar width=28pt,
+            ylabel={\small\textbf{\color{PrimarySlate}Velocidad media (tokens/s)}},
+            symbolic x coords={A1, A2, B2, A3, B3},
+            xticklabels={{A1\\[-2pt]\scriptsize Qwen 3B (Q4)}, {A2\\[-2pt]\scriptsize Llama 8B (Q4)}, {B2\\[-2pt]\scriptsize Llama 8B (Q5)}, {A3\\[-2pt]\scriptsize Gemma 9B (Q4)}, {B3\\[-2pt]\scriptsize Llama 8B (Q8)}},
+            xtick=data,
+            xticklabel style={align=center, yshift=-2pt},
+            ymin=0,
+            ymax=14.2,
+            ytick={0, 2, 4, 6, 8, 10, 12, 14},
+            ymajorgrids=true,
+            grid style={dashed, gray!30},
+            axis lines*=left,
+            axis line style={color=PrimarySlate!70},
+            tick style={color=PrimarySlate!70},
+            enlarge x limits=0.14,
+            clip=false,
+            nodes near coords={
+                \pgfmathprintnumber[use comma, fixed, precision=2]{\pgfplotspointmeta}
+            },
+            every node near coord/.append style={
+                font=\scriptsize\bfseries,
+                color=PrimarySlate,
+                above=9pt
+            }
+        ]
+        \addplot+[
+            fill=AccentTeal!88,
+            draw=PrimarySlate,
+            line width=0.6pt,
+            error bars/.cd,
+                y dir=both,
+                y explicit,
+                error bar style={color=PrimarySlate, line width=0.9pt},
+                error mark options={rotate=90, mark size=2.5pt, line width=0.9pt}
+        ] coordinates {
+            (A1, 10.61) +- (0, 1.20)
+            (A2, 4.31) +- (0, 0.50)
+            (B2, 3.79) +- (0, 0.34)
+            (A3, 3.28) +- (0, 0.33)
+            (B3, 3.08) +- (0, 0.24)
+        };
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Velocidad media de generación ($\text{tokens/s}$) y desviación típica muestral ($\pm \sigma$) por configuración en el PC-A ($N = 30$ por configuración, modo CPU).}
+    \label{fig:vel_media_pca}
+\end{figure}
 
 % ==============================================================================
 % EXPERIMENTO A.1: SEGUNDA SERIE DE MEDICIONES Y ESTABILIDAD

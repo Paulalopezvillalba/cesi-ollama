@@ -27,7 +27,7 @@
 \contentsline {subsubsection}{\numberline {4.1.2}Valoración preliminar}{14}{subsubsection.4.1.2}%
 \contentsline {subsection}{\numberline {4.2}Velocidad de Generación (Tokens/s) y Latencia Inicial (TTFT)}{14}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}EXPERIMENTO A.1. - Segunda serie de mediciones y estabilidad de Qwen 2.5 3B}{15}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Resultados de las diez iteraciones}{16}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.1}Resultados de las diez iteraciones}{15}{subsubsection.4.3.1}%
 \contentsline {subsubsection}{\numberline {4.3.2}Análisis estadístico de la velocidad de generación}{16}{subsubsection.4.3.2}%
 \contentsline {subsubsection}{\numberline {4.3.3}Evolución de la velocidad entre iteraciones}{17}{subsubsection.4.3.3}%
 \contentsline {subsubsection}{\numberline {4.3.4}Análisis de los tiempos de ejecución}{17}{subsubsection.4.3.4}%

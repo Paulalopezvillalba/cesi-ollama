@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  22 NOV 2026 11:47
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  22 NOV 2026 12:17
  restricted system commands enabled.
 **informe.tex
 (./informe.tex
@@ -492,6 +492,445 @@ LaTeX Info: Redefining \Relbar on input line 970.
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
 )
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgfplots/pgfplots.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplots.rev
+ision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/frontendlayer/tikz.
+sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.st
+y
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
+-common.tex
+\pgfutil@everybye=\toks29
+\pgfutil@tempdima=\dimen196
+\pgfutil@tempdimb=\dimen197
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
+-latex.def
+\pgfutil@abb=\box58
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfrcs.
+code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.
+sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.
+sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks30
+\pgfkeys@temptoks=\toks31
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks32
+))
+\pgf@x=\dimen198
+\pgf@y=\dimen199
+\pgf@xa=\dimen256
+\pgf@ya=\dimen257
+\pgf@xb=\dimen258
+\pgf@yb=\dimen259
+\pgf@xc=\dimen260
+\pgf@yc=\dimen261
+\pgf@xd=\dimen262
+\pgf@yd=\dimen263
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count315
+\c@pgf@countb=\count316
+\c@pgf@countc=\count317
+\c@pgf@countd=\count318
+\t@pgf@toka=\toks33
+\t@pgf@tokb=\toks34
+\t@pgf@tokc=\toks35
+\pgf@sys@id@count=\count319
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgf.c
+fg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-luatex.def
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s-luatex.def
+File: pgfsys-luatex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count320
+\pgfsyssoftpath@bigbuffer@items=\count321
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+e.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
+.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathutil.
+code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen264
+\pgfmath@count=\count322
+\pgfmath@box=\box59
+\pgfmath@toks=\toks36
+\pgfmath@stack@operand=\toks37
+\pgfmath@stack@operation=\toks38
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.basic.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.trigonometric.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.random.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.comparison.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.base.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.round.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.misc.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathcalc.
+code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count323
+))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfint.code.
+tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen265
+\pgf@picmaxx=\dimen266
+\pgf@picminy=\dimen267
+\pgf@picmaxy=\dimen268
+\pgf@pathminx=\dimen269
+\pgf@pathmaxx=\dimen270
+\pgf@pathminy=\dimen271
+\pgf@pathmaxy=\dimen272
+\pgf@xx=\dimen273
+\pgf@xy=\dimen274
+\pgf@yx=\dimen275
+\pgf@yy=\dimen276
+\pgf@zx=\dimen277
+\pgf@zy=\dimen278
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen279
+\pgf@path@lasty=\dimen280
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen281
+\pgf@shorten@start@additional=\dimen282
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box60
+\pgf@hbox=\box61
+\pgf@layerbox@main=\box62
+\pgf@picture@serial@count=\count324
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen283
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen284
+\pgf@pt@y=\dimen285
+\pgf@pt@temp=\dimen286
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen287
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen288
+\pgf@sys@shading@range@num=\count325
+\pgf@shadingcount=\count326
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box63
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box64
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen289
+\pgf@nodesepend=\dimen290
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgffor.st
+y
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfkeys.s
+ty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
+.code.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/math/pgfmath.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
+.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgffor.
+code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen291
+\pgffor@skip=\dimen292
+\pgffor@stack=\toks39
+\pgffor@toks=\toks40
+))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count327
+\pgfplotmarksize=\dimen293
+)
+\tikz@lastx=\dimen294
+\tikz@lasty=\dimen295
+\tikz@lastxsaved=\dimen296
+\tikz@lastysaved=\dimen297
+\tikz@lastmovetox=\dimen298
+\tikz@lastmovetoy=\dimen299
+\tikzleveldistance=\dimen300
+\tikzsiblingdistance=\dimen301
+\tikz@figbox=\box65
+\tikz@figbox@bg=\box66
+\tikz@tempbox=\box67
+\tikz@tempbox@bg=\box68
+\tikztreelevel=\count328
+\tikznumberofchildren=\count329
+\tikznumberofcurrentchild=\count330
+\tikz@fig@count=\count331
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count332
+\pgfmatrixcurrentcolumn=\count333
+\pgf@matrix@numberofcolumns=\count334
+)
+\tikz@expandcount=\count335
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplots.cod
+e.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotscore
+.code.tex
+Package pgfplots info on input line 124: Initializing with LUA version Lua 5.3
+\pgfplots@luabackend@table=\catcodetable16
+\t@pgfplots@toka=\toks41
+\t@pgfplots@tokb=\toks42
+\t@pgfplots@tokc=\toks43
+\pgfplots@tmpa=\dimen302
+\c@pgfplots@coordindex=\count336
+\c@pgfplots@scanlineindex=\count337
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/sys/pgfplots
+sysgeneric.code.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/libs/pgfplot
+slibrary.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/oldpgfcompat
+ib/pgfplotsoldpgfsupp_loader.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+aryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks44
+\t@pgf@tokb=\toks45
+\t@pgf@tokc=\toks46
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/oldpgfcompat
+ib/pgfplotsoldpgfsupp_pgfutil-common-lists.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/luamath
+/pgflibraryluamath.code.tex)
+Package pgfplots info on input line 290: luamath library shipped with pgf 3.1.1
+1a is up-to-date
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/util/pgfplot
+sutil.code.tex
+Package pgfplots info on input line 82: Found new luatex: initializing lua comm
+ands instead of write18 (shell-escape)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/liststructur
+e/pgfplotsliststructure.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/liststructur
+e/pgfplotsliststructureext.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/liststructur
+e/pgfplotsarray.code.tex
+\c@pgfplotsarray@tmp=\count338
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/liststructur
+e/pgfplotsmatrix.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/numtable/pgf
+plotstableshared.code.tex
+\c@pgfplotstable@counta=\count339
+\t@pgfplotstable@a=\toks47
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/liststructur
+e/pgfplotsdeque.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/util/pgfplot
+sbinary.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/util/pgfplot
+sbinary.data.code.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/util/pgfplot
+sutil.verb.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/libs/pgflibr
+arypgfplots.surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count340
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/sys/pgflibra
+rypgfplots.surfshading.pgfsys-luatex.def)))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/util/pgfplot
+scolormap.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/util/pgfplot
+scolor.code.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotsstac
+kedplots.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotsplot
+handlers.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotsmesh
+plothandler.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotsmesh
+plotimage.code.tex)))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplots.sca
+ling.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotscoor
+dprocessing.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplots.err
+orbars.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplots.mar
+kers.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplotstick
+s.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/pgfplots.pat
+hs.code.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarydecorations.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+decorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen303
+\pgfdecoratedremainingdistance=\dimen304
+\pgfdecoratedinputsegmentcompleteddistance=\dimen305
+\pgfdecoratedinputsegmentremainingdistance=\dimen306
+\pgf@decorate@distancetomove=\dimen307
+\pgf@decorate@repeatstate=\count341
+\pgfdecorationsegmentamplitude=\dimen308
+\pgfdecorationsegmentlength=\dimen309
+)
+\tikz@lib@dec@box=\box69
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarydecorations.pathmorphing.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/decorat
+ions/pgflibrarydecorations.pathmorphing.code.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarydecorations.pathreplacing.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/decorat
+ions/pgflibrarydecorations.pathreplacing.code.tex))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgfplots/libs/tikzlib
+rarypgfplots.contourlua.code.tex)
+\pgfplots@numplots=\count342
+\pgfplots@xmin@reg=\dimen310
+\pgfplots@xmax@reg=\dimen311
+\pgfplots@ymin@reg=\dimen312
+\pgfplots@ymax@reg=\dimen313
+\pgfplots@zmin@reg=\dimen314
+\pgfplots@zmax@reg=\dimen315
+)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+aryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
@@ -521,7 +960,7 @@ Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-\pdftexcmds@toks=\toks29
+\pdftexcmds@toks=\toks48
 ))
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
@@ -539,26 +978,26 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count315
+\c@section@level=\count343
 )
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count316
+\etb@tempcnta=\count344
 )
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringenc.s
 ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen196
-\Hy@linkcounter=\count317
-\Hy@pagecounter=\count318
+\@linkdim=\dimen316
+\Hy@linkcounter=\count345
+\Hy@pagecounter=\count346
  (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 ) (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count319
+\Hy@SavedSpaceFactor=\count347
  (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 )
@@ -569,14 +1008,14 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count320
+\c@Hy@tempcnt=\count348
 
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen197
+\XeTeXLinkMargin=\dimen317
 
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -586,9 +1025,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count321
-\Field@Width=\dimen198
-\Fld@charsize=\dimen199
+\Fld@menulength=\count349
+\Field@Width=\dimen318
+\Fld@charsize=\dimen319
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -596,16 +1035,16 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count322
-\c@Item=\count323
-\c@Hfootnote=\count324
+\Hy@abspage=\count350
+\c@Item=\count351
+\c@Hfootnote=\count352
 )
 Package hyperref Info: Driver (autodetected): hluatex.
 
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.def
 File: hluatex.def 2025-07-12 v7.01o Hyperref driver for luaTeX
-\Fld@listcount=\count325
-\c@bookmark@seq@number=\count326
+\Fld@listcount=\count353
+\c@bookmark@seq@number=\count354
 
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfil
 echeck.sty
@@ -620,30 +1059,30 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip72
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 32.
+Package hyperref Info: Option `colorlinks' set `true' on input line 34.
  (./informe.aux)
 \openout1 = informe.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 51.
-LaTeX Font Info:    ... okay on input line 51.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -686,59 +1125,59 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 51.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 51.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 51.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 51.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 51.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 51.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 51.
-LaTeX Font Info:    Redeclaring math accent \check on input line 51.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 51.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 51.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 51.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 51.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 51.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 53.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 53.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 53.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 53.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 53.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 53.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 53.
+LaTeX Font Info:    Redeclaring math accent \check on input line 53.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 53.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 53.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 53.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 53.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 53.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 51.
+(Font)              `operators' in the math version `normal' on input line 53.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/NotoSans(0)/m/n on input line 51.
+(Font)                  OT1/cmr/m/n --> TU/NotoSans(0)/m/n on input line 53.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 51.
+(Font)              `operators' in the math version `bold' on input line 53.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/NotoSans(0)/m/n on input line 51.
+(Font)                  OT1/cmr/bx/n --> TU/NotoSans(0)/m/n on input line 53.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/NotoSans(0)/m/n --> TU/NotoSans(0)/m/n on input line
- 51.
+ 53.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/NotoSans(0)/m/it on input line 51.
+(Font)                  OT1/cmr/m/it --> TU/NotoSans(0)/m/it on input line 53.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/NotoSans(0)/b/n on input line 51.
+(Font)                  OT1/cmr/bx/n --> TU/NotoSans(0)/b/n on input line 53.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 51.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 53.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 51.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 53.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/NotoSans(0)/m/n --> TU/NotoSans(0)/b/n on input line
- 51.
+ 53.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/NotoSans(0)/b/it on input line 51.
+(Font)                  OT1/cmr/bx/it --> TU/NotoSans(0)/b/it on input line 53.
 
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 51.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 53.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 51.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 53.
 
 Package babel Info: The following font families will use the default
 (babel)             settings for all or some languages:
@@ -750,23 +1189,23 @@ Package babel Info: The following font families will use the default
 (babel)             'babel' will no set Script and Language, which could
 (babel)             be relevant in some languages. If your document uses
 (babel)             these families, consider redefining them with \babelfont.
-(babel)             Reported on input line 51.
+(babel)             Reported on input line 53.
 
 
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count327
-\scratchdimen=\dimen256
-\scratchbox=\box58
-\nofMPsegments=\count328
-\nofMParguments=\count329
-\everyMPshowfont=\toks30
-\MPscratchCnt=\count330
-\MPscratchDim=\dimen257
-\MPnumerator=\count331
-\makeMPintoPDFobject=\count332
-\everyMPtoPDFconversion=\toks31
+\scratchcounter=\count355
+\scratchdimen=\dimen320
+\scratchbox=\box70
+\nofMPsegments=\count356
+\nofMParguments=\count357
+\everyMPshowfont=\toks49
+\MPscratchCnt=\count358
+\MPscratchDim=\dimen321
+\MPnumerator=\count359
+\makeMPintoPDFobject=\count360
+\everyMPtoPDFconversion=\toks50
 )
 (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
 ase.sty
@@ -778,70 +1217,72 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring ON on input line 51.
-\@outlinefile=\write3
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
-\openout3 = informe.out
+Package hyperref Info: Link coloring ON on input line 53.
+\@outlinefile=\write4
 
+\openout4 = informe.out
 
 LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/n' undefined
-(Font)              using `TU/NotoSans(0)/m/n' instead on input line 59.
+(Font)              using `TU/NotoSans(0)/m/n' instead on input line 61.
 
 [1
 
 {C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
 No file informe.toc.
-\tf@toc=\write4
+\tf@toc=\write5
 
-\openout4 = informe.toc
+\openout5 = informe.toc
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 [1]
-Overfull \hbox (0.96564pt too wide) in paragraph at lines 101--102
+Overfull \hbox (0.96564pt too wide) in paragraph at lines 103--104
 \TU/NotoSans(0)/b/n/10.95 ex-per-i-men-tal qué fac-tores de-ter-mi-nan la vi-a-
 bil-i-dad, ve-loci-dad y efi-cien-cia de eje-cu-tar mod-
  []
 
 
-LaTeX Warning: Reference `tab:local-nube' on page 2 undefined on input line 105
+LaTeX Warning: Reference `tab:local-nube' on page 2 undefined on input line 107
 .
 
 
-Overfull \hbox (27.97658pt too wide) in paragraph at lines 139--140
+Overfull \hbox (27.97658pt too wide) in paragraph at lines 141--142
 []\TU/NotoSans(0)/b/n/10.95 En este tra-bajo el TTFT se aprox-ima como la suma 
 de \TU/lmtt/m/n/10.95 load_duration \TU/NotoSans(0)/b/n/10.95 y \TU/lmtt/m/n/10
 .95 prompt_eval_duration\TU/NotoSans(0)/b/n/10.95 ,
  []
 
 [2]
-Underfull \hbox (badness 1540) in paragraph at lines 173--173
+Underfull \hbox (badness 1540) in paragraph at lines 175--175
 []|\TU/NotoSans(0)/b/n/10 Fija la cota de ve-loci-dad de
  []
 
 [3]
-Overfull \hbox (29.17049pt too wide) in paragraph at lines 198--212
+Overfull \hbox (29.17049pt too wide) in paragraph at lines 200--214
  [][] 
  []
 
 
-Overfull \hbox (11.92424pt too wide) in paragraph at lines 217--231
+Overfull \hbox (11.92424pt too wide) in paragraph at lines 219--233
  [][] 
  []
 
 [4] [5] [6]
 
 LaTeX Warning: Reference `tab:configuraciones' on page 7 undefined on input lin
-e 369.
+e 371.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [7]
 
-LaTeX Warning: Reference `tab:prompts' on page 8 undefined on input line 412.
+LaTeX Warning: Reference `tab:prompts' on page 8 undefined on input line 414.
 
 
-Overfull \hbox (12.00323pt too wide) in paragraph at lines 412--413
+Overfull \hbox (12.00323pt too wide) in paragraph at lines 414--415
 \TU/NotoSans(0)/b/n/10.95 scritos en la sec-ción de soft-ware (\TU/lmtt/m/n/10
 .95 temperature = 0\TU/NotoSans(0)/b/n/10.95 , \TU/lmtt/m/n/10.95 num_ctx = 2048
 \TU/NotoSans(0)/b/n/10.95 , \TU/lmtt/m/n/10.95 seed = 42 \TU/NotoSans(0)/b/n/10
@@ -849,32 +1290,32 @@ Overfull \hbox (12.00323pt too wide) in paragraph at lines 412--413
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 425--425
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
 []|\TU/NotoSans(0)/b/n/10 En-trada
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 425--425
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
 []|\TU/NotoSans(0)/b/n/10 P2
  []
 
 
-Underfull \hbox (badness 1968) in paragraph at lines 425--425
+Underfull \hbox (badness 1968) in paragraph at lines 427--427
 []|\TU/NotoSans(0)/b/n/10 Análi-sis de 25 líneas de
  []
 
 
-Underfull \hbox (badness 5878) in paragraph at lines 425--425
+Underfull \hbox (badness 5878) in paragraph at lines 427--427
 \TU/NotoSans(0)/b/n/10 reg-istro de un servi-dor
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 425--425
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
 []|$\OMS/cmsy/m/n/10 $\TU/NotoSans(0)/b/n/10 1000--1400
  []
 
 
-Underfull \hbox (badness 1127) in paragraph at lines 425--425
+Underfull \hbox (badness 1127) in paragraph at lines 427--427
 []|\TU/NotoSans(0)/b/n/10 Carga de en-trada el-e-vada, sin su-
  []
 
@@ -884,64 +1325,64 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [8]
 
 LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/it' undefined
-(Font)              using `TU/NotoSans(0)/b/n' instead on input line 450.
+(Font)              using `TU/NotoSans(0)/b/n' instead on input line 452.
 
 [9]
 
-LaTeX Warning: Reference `sec:protocolo' on page 10 undefined on input line 476
+LaTeX Warning: Reference `sec:protocolo' on page 10 undefined on input line 478
 .
 
 
 LaTeX Warning: Reference `sec:clasificacion' on page 10 undefined on input line
- 478.
+ 480.
 
 
-LaTeX Warning: Reference `tab:metricas' on page 10 undefined on input line 495.
+LaTeX Warning: Reference `tab:metricas' on page 10 undefined on input line 497.
 
 
 
-LaTeX Warning: Reference `eq:tps' on page 10 undefined on input line 515.
+LaTeX Warning: Reference `eq:tps' on page 10 undefined on input line 517.
 
 
-Underfull \hbox (badness 1762) in paragraph at lines 515--515
+Underfull \hbox (badness 1762) in paragraph at lines 517--517
 []|\TU/NotoSans(0)/b/n/10 To-kens gen-er-a-dos en-tre
  []
 
 
-LaTeX Warning: Reference `eq:ttft' on page 10 undefined on input line 515.
+LaTeX Warning: Reference `eq:ttft' on page 10 undefined on input line 517.
 
 
-Underfull \hbox (badness 3492) in paragraph at lines 515--515
+Underfull \hbox (badness 3492) in paragraph at lines 517--517
 \TU/NotoSans(0)/b/n/10 la peti-ción hasta la re-
  []
 
 
-Underfull \hbox (badness 7326) in paragraph at lines 515--515
+Underfull \hbox (badness 7326) in paragraph at lines 517--517
 []|\TU/NotoSans(0)/b/n/10 To-kens del \TU/NotoSans(0)/m/it/10 prompt \TU/NotoSa
 ns(0)/b/n/10 en-
  []
 
 
-Underfull \hbox (badness 1635) in paragraph at lines 515--515
+Underfull \hbox (badness 1635) in paragraph at lines 517--517
 \TU/NotoSans(0)/b/n/10 tre el tiempo de proce-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 515--515
+Underfull \hbox (badness 10000) in paragraph at lines 517--517
 []|\TU/NotoSans(0)/b/n/10 Por-centaje del mod-elo
  []
 
 [10] [11]
 
 LaTeX Warning: Reference `tab:clasificacion' on page 12 undefined on input line
- 544.
+ 546.
 
 
-LaTeX Warning: Reference `tab:columnas' on page 12 undefined on input line 576.
+LaTeX Warning: Reference `tab:columnas' on page 12 undefined on input line 578.
 
 
 
-Underfull \hbox (badness 8075) in paragraph at lines 589--589
+Underfull \hbox (badness 8075) in paragraph at lines 591--591
 []|\TU/lmtt/m/n/10 id_ejecucion\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 fecha_ho
 ra\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 equipo\TU/NotoSans(0)/b/n/10 , \TU/l
 mtt/m/n/10 config\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 experimentos\TU/NotoS
@@ -949,169 +1390,157 @@ ans(0)/b/n/10 , \TU/lmtt/m/n/10 modelo\TU/NotoSans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 589--589
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
 []|\TU/lmtt/m/n/10 tokens_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 ttft_ms\TU/
 NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 ram_ollama_pico_mib\TU/NotoSans(0)/b/n/10 
 , \TU/lmtt/m/n/10 vram_pico_mib\TU/NotoSans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 589--589
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
 []|\TU/lmtt/m/n/10 memoria_modelo_gpu_gb\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/1
 0 pct_modelo_en_gpu\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 cpu_uso_medio_pct\T
 U/NotoSans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 589--589
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
 \TU/lmtt/m/n/10 prompt_tokens_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 load_dur
 ation_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 prompt_eval_duration_s\TU/NotoS
 ans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 589--589
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
 \TU/lmtt/m/n/10 eval_duration_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 total_du
 ration_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 tiempo_total_cliente_s\TU/Noto
 Sans(0)/b/n/10 ,
  []
 
 [12] [13]
-Overfull \hbox (20.82361pt too wide) in paragraph at lines 656--657
+Overfull \hbox (20.82361pt too wide) in paragraph at lines 658--659
 []\TU/NotoSans(0)/b/n/10.95 Por tanto, los 12,18 to-kens/s obtenidos con-sti-tuy
 en una primera ref-er-en-cia del rendimiento
  []
 
 
-Overfull \hbox (13.16663pt too wide) in paragraph at lines 660--661
+Overfull \hbox (13.16663pt too wide) in paragraph at lines 662--663
 \TU/NotoSans(0)/b/n/10.95 La prueba con-firma que el equipo PC-A puede eje-cu-ta
 r cor-rec-ta-mente un mod-elo de lenguaje
  []
 
 
 LaTeX Warning: Reference `tab:resumen_pca' on page 14 undefined on input line 6
-71.
+73.
 
 
-Overfull \hbox (59.05046pt too wide) in alignment at lines 697--697
+Overfull \hbox (59.05046pt too wide) in alignment at lines 699--699
 [][][][][][][]
  []
 
 
 LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 14 undefined on inp
-ut line 702.
+ut line 704.
 
 
-LaTeX Warning: Reference `sec:hallazgos' on page 14 undefined on input line 733
+LaTeX Warning: Reference `sec:hallazgos' on page 14 undefined on input line 735
 .
 
 
-LaTeX Warning: Reference `sec:hallazgos' on page 14 undefined on input line 733
+LaTeX Warning: Reference `sec:hallazgos' on page 14 undefined on input line 735
 .
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
+Package pgfplots info on input line 770: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+[14]
 
-Overfull \hbox (0.50325pt too wide) in paragraph at lines 740--741
-\TU/NotoSans(0)/b/n/10.95 provoca una caída del 59,4% en la ve-loci-dad me-dia de gen-eraci
-ón ($\OT1/cmr/m/n/10.95 10[]61 \OMS/cmsy/m/n/10.95 ! \OT1/cmr/m/n/10.95 4[]31[
-]$\TU/NotoSans(0)/b/n/10.95 ).
- []
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-
-Overfull \hbox (5.48567pt too wide) in paragraph at lines 740--741
-\TU/NotoSans(0)/b/n/10.95 Al es-calar hasta \TU/lmtt/m/n/10.95 gemma2:9b \TU/No
-toSans(0)/b/n/10.95 ($\OT1/cmr/m/n/10.95 5[]81[]$\TU/NotoSans(0)/b/n/10.95 ), el
- rendimiento de-sciende hasta $\OT1/cmr/m/n/10.95 3[]28[]$ \TU/NotoSans(0)/b/n/
-10.95 ($\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 69[]1\TU/NotoSans(0)/b/n/10.9
-5 %$
- []
-
-[14] [15] [16]
-Overfull \hbox (5.81238pt too wide) in paragraph at lines 821--822
-[]\TU/NotoSans(0)/b/it/10.95 La desviación típica mues-tral es aprox-i-mada-me
-nte 0,70 to-kens por se-gundo. En relación
+[15] [16]
+Overfull \hbox (5.81238pt too wide) in paragraph at lines 869--870
+[]\TU/NotoSans(0)/b/n/10.95 La desviación típica mues-tral es aprox-i-mada-men
+te 0,70 to-kens por se-gundo. En relación
  []
 
 [17]
-Overfull \hbox (9.39711pt too wide) in paragraph at lines 886--887
-[]\TU/NotoSans(0)/b/it/10.95 Las it-era-ciones 2-10 pre-sen-tan un valor con-sta
-nte de 59 to-kens proce-sa-dos del prompt,
+Overfull \hbox (9.39711pt too wide) in paragraph at lines 934--935
+[]\TU/NotoSans(0)/b/n/10.95 Las it-era-ciones 2-10 pre-sen-tan un valor con-stan
+te de 59 to-kens proce-sa-dos del prompt,
  []
 
 
-Overfull \hbox (12.24615pt too wide) in paragraph at lines 893--894
-[]\TU/NotoSans(0)/b/it/10.95 En con-junto, esta se-gunda se-rie ex-per-i-men-tal
- pro-por-ciona una ref-er-en-cia de rendimiento
+Overfull \hbox (12.24615pt too wide) in paragraph at lines 941--942
+[]\TU/NotoSans(0)/b/n/10.95 En con-junto, esta se-gunda se-rie ex-per-i-men-tal pro-por-ciona una ref-er-en-cia de rendimiento
  []
 
 
 LaTeX Warning: Reference `tab:recursos_pca' on page 18 undefined on input line 
-902.
+950.
 
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 910.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 958.
 [18]
-Overfull \hbox (44.09407pt too wide) in paragraph at lines 927--928
-[]\TU/NotoSans(0)/b/it/10.95 Ar-qui-tec-tura mul-ti-pro-ceso de Ol-lama: En los reg-istros bru-tos, la m
-étrica \TU/lmtt/m/n/10.95 ram_ollama_pico_mib
+Overfull \hbox (44.09407pt too wide) in paragraph at lines 975--976
+[]\TU/NotoSans(0)/b/n/10.95 Ar-qui-tec-tura mul-ti-pro-ceso de Ol-lama: En los 
+reg-istros bru-tos, la métrica \TU/lmtt/m/n/10.95 ram_ollama_pico_mib
  []
 
 
-Overfull \hbox (7.76918pt too wide) in paragraph at lines 927--928
-\TU/NotoSans(0)/m/it/10.95 run-ner \TU/NotoSans(0)/b/it/10.95 (\TU/lmtt/m/n/10.
-95 llama-server \TU/NotoSans(0)/b/it/10.95 / \TU/lmtt/m/n/10.95 ollama_llama_ser
-ver\TU/NotoSans(0)/b/it/10.95 ), por lo que la métrica \TU/lmtt/m/n/10.95 memor
-ia_modelo_gb
+Overfull \hbox (7.76918pt too wide) in paragraph at lines 975--976
+\TU/NotoSans(0)/m/it/10.95 run-ner \TU/NotoSans(0)/b/n/10.95 (\TU/lmtt/m/n/10.9
+5 llama-server \TU/NotoSans(0)/b/n/10.95 / \TU/lmtt/m/n/10.95 ollama_llama_serve
+r\TU/NotoSans(0)/b/n/10.95 ), por lo que la métrica \TU/lmtt/m/n/10.95 memoria_
+modelo_gb
  []
 
 
-LaTeX Warning: Reference `eq:cota' on page 19 undefined on input line 960.
+LaTeX Warning: Reference `eq:cota' on page 19 undefined on input line 1008.
 
 
-Overfull \hbox (3.42938pt too wide) in paragraph at lines 960--961
-[]$\TU/NotoSans(0)/b/it/10.95 ), en con-so-nan-cia con las lim-ita-ciones físi-
-cas de la memo-ria DDR4 del portátil. 
+Overfull \hbox (3.42938pt too wide) in paragraph at lines 1008--1009
+[]$\TU/NotoSans(0)/b/n/10.95 ), en con-so-nan-cia con las lim-ita-ciones físi-c
+as de la memo-ria DDR4 del portátil. 
  []
 
 [19]
 
 LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 20 undefined on inp
-ut line 963.
+ut line 1011.
 
 [20]
-Overfull \hbox (10.81589pt too wide) in paragraph at lines 994--995
-\TU/NotoSans(0)/b/it/10.95 samiento por lotes (\TU/NotoSans(0)/m/it/10.95 con-ti
-n-u-ous batch-ing\TU/NotoSans(0)/b/it/10.95 ) como vLLM o eje-cu-ciones na-ti-va
-s de \TU/lmtt/m/n/10.95 llama.cpp
+Overfull \hbox (10.81589pt too wide) in paragraph at lines 1042--1043
+\TU/NotoSans(0)/b/n/10.95 samiento por lotes (\TU/NotoSans(0)/m/it/10.95 con-tin
+-u-ous batch-ing\TU/NotoSans(0)/b/n/10.95 ) como vLLM o eje-cu-ciones na-ti-vas de \TU/lmtt/m/n/10.95 llama.cpp
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 1010--1011
-[]\TU/NotoSans(0)/b/it/10.95 Fran-tar, E., Ashk-boos, S., Hoe-fler, T., & Al-is-
-tarh, D. (2023). \TU/NotoSans(0)/m/it/10.95 GPTQ: Ac-cu-rate Post-
+Underfull \hbox (badness 1210) in paragraph at lines 1058--1059
+[]\TU/NotoSans(0)/b/n/10.95 Fran-tar, E., Ashk-boos, S., Hoe-fler, T., & Al-is-t
+arh, D. (2023). \TU/NotoSans(0)/m/it/10.95 GPTQ: Ac-cu-rate Post-
  []
 
 
-Overfull \hbox (2.08618pt too wide) in paragraph at lines 1017--1018
-\TU/NotoSans(0)/b/it/10.95 la elab-o-ración de este tra-bajo se han em-pleado 
-asis-tentes basa-dos en mod-e-los de lenguaje
+Overfull \hbox (2.08618pt too wide) in paragraph at lines 1065--1066
+\TU/NotoSans(0)/b/n/10.95 la elab-o-ración de este tra-bajo se han em-pleado as
+is-tentes basa-dos en mod-e-los de lenguaje
  []
 
 
-Overfull \hbox (26.9244pt too wide) in paragraph at lines 1017--1018
-\TU/NotoSans(0)/b/it/10.95 como apoyo en la es-truc-turación del script de au-t
-om-a-ti-zación en Python (\TU/lmtt/m/n/10.95 benchmark_ollama.py\TU/NotoSans(0
-)/b/it/10.95 ),
+Overfull \hbox (26.9244pt too wide) in paragraph at lines 1065--1066
+\TU/NotoSans(0)/b/n/10.95 como apoyo en la es-truc-turación del script de au-to
+m-a-ti-zación en Python (\TU/lmtt/m/n/10.95 benchmark_ollama.py\TU/NotoSans(0)
+/b/n/10.95 ),
  []
 
 
-Overfull \hbox (7.99187pt too wide) in paragraph at lines 1017--1018
-\TU/NotoSans(0)/b/it/10.95 en bruto (\TU/lmtt/m/n/10.95 datos_brutos.csv\TU/Not
-oSans(0)/b/it/10.95 , \TU/lmtt/m/n/10.95 calentamientos.csv \TU/NotoSans(0)/b/i
-t/10.95 y \TU/lmtt/m/n/10.95 sistema.json\TU/NotoSans(0)/b/it/10.95 ) junto con el c
-ódigo fuente
+Overfull \hbox (7.99187pt too wide) in paragraph at lines 1065--1066
+\TU/NotoSans(0)/b/n/10.95 en bruto (\TU/lmtt/m/n/10.95 datos_brutos.csv\TU/Noto
+Sans(0)/b/n/10.95 , \TU/lmtt/m/n/10.95 calentamientos.csv \TU/NotoSans(0)/b/n/1
+0.95 y \TU/lmtt/m/n/10.95 sistema.json\TU/NotoSans(0)/b/n/10.95 ) junto con el 
+código fuente
  []
 
 [21] [22] (./informe.aux)
@@ -1140,15 +1569,15 @@ Package rerunfilecheck Info: Checksums for `informe.out':
 )
 
 Here is how much of LuaTeX's memory you used:
- 15339 strings out of 476081
- 125005,794899 words of node,token memory allocated
- 624 words of node memory still in use:
-   7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 32 attribute, 59 glue_spec
-, 18 attribute_list, 1 write, 1 pdf_action nodes
-   avail lists: 2:2803,3:324,4:104,5:421,6:67,7:11008,8:54,9:869,10:20,11:628
- 37411 multiletter control sequences out of 65536+600000
+ 36295 strings out of 476081
+ 125007,1648299 words of node,token memory allocated
+ 633 words of node memory still in use:
+   7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 34 attribute, 59 glue_spec
+, 19 attribute_list, 2 write, 1 pdf_action nodes
+   avail lists: 2:6094,3:1306,4:128,5:401,6:67,7:11314,8:54,9:1136,10:20,11:628
+ 57795 multiletter control sequences out of 65536+600000
  66 fonts using 16892015 bytes
- 73i,13n,98p,931b,528s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,13n,104p,931b,2847s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
 italic.otf><c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/l
 m/lmmonolt10-bold.otf><c:/users/paula/appdata/local/programs/miktex/fonts/openty
@@ -1159,11 +1588,12 @@ Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/P
 aula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/
 Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.p
 fb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
-cmsy10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
-onts/cm/cmsy7.pfb>
-Output written on informe.pdf (23 pages, 190829 bytes).
+cmr8.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
+ts/cm/cmsy10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmsy7.pfb>
+Output written on informe.pdf (23 pages, 201397 bytes).
 
-PDF statistics: 257 PDF objects out of 1000 (max. 8388607)
- 116 named destinations out of 1000 (max. 1048576)
- 1 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 262 PDF objects out of 1000 (max. 8388607)
+ 114 named destinations out of 1000 (max. 1048576)
+ 16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
