@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795281551.95977 "c:/Users/Paula/Desktop/1º cuatri/CESI/cesi-ollama/informe/informe.tex" "informe.pdf" "informe" 1795281552.43446 2
+["pdflatex"] 1795344455.72643 "c:/Users/Paula/Desktop/1º cuatri/CESI/cesi-ollama/informe/informe.tex" "informe.pdf" "informe" 1795344456.24448 2
   "C:/Users/Paula/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1771327859 13333487 7a96a05fc943cedbb2b210bc82727745 ""
   "C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/tfm/public/cm/cmr10.tfm" 1136765053 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/iftex/iftex.sty" 1734114575 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
@@ -13,9 +13,9 @@
   "C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-pdftex.def" 1761202581 30662 bfd6e864f4ffc5018b0e2b6260c3181c ""
   "C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/l3kernel/expl3.sty" 1766575363 6558 68088934bcc75d84c96219da6528b8f9 ""
   "C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/xparse/xparse.sty" 1761203377 10176 c2fc1c663b3f3899ddac6e6ed3fb1d7e ""
-  "c:/Users/Paula/Desktop/1º cuatri/CESI/cesi-ollama/informe/informe.tex" 1795281549 56119 8e262158983afcf3a745c90beab83ea6 ""
-  "informe.aux" 1795281543 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "informe.tex" 1795281549 56119 8e262158983afcf3a745c90beab83ea6 ""
+  "c:/Users/Paula/Desktop/1º cuatri/CESI/cesi-ollama/informe/informe.tex" 1795344449 75279 cd27b7359fb3b59fa704d9c955ec36f0 ""
+  "informe.aux" 1795344447 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "informe.tex" 1795344449 75279 cd27b7359fb3b59fa704d9c955ec36f0 ""
   (generated)
   "informe.aux"
   "informe.log"

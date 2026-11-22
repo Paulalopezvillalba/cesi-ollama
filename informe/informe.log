@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  21 NOV 2026 18:19
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  22 NOV 2026 11:47
  restricted system commands enabled.
 **informe.tex
 (./informe.tex
@@ -782,25 +782,14 @@ Package hyperref Info: Link coloring ON on input line 51.
 \@outlinefile=\write3
 
 \openout3 = informe.out
-<epsc.jpg, id=3, 770.88pt x 770.88pt>
-File: epsc.jpg Graphic file (type jpg)
-<use epsc.jpg>
-Package luatex.def Info: epsc.jpg  used on input line 59.
-(luatex.def)             Requested size: 85.3499pt x 85.35826pt.
-<uco.jpg, id=4, 770.88pt x 770.88pt>
-File: uco.jpg Graphic file (type jpg)
-<use uco.jpg>
-Package luatex.def Info: uco.jpg  used on input line 61.
-(luatex.def)             Requested size: 85.3499pt x 85.35826pt.
 
 
 LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/n' undefined
-(Font)              using `TU/NotoSans(0)/m/n' instead on input line 63.
+(Font)              using `TU/NotoSans(0)/m/n' instead on input line 59.
 
 [1
 
-{C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./epsc.jpg><./
-uco.jpg>]
+{C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
 No file informe.toc.
 \tf@toc=\write4
 
@@ -812,6 +801,10 @@ Overfull \hbox (0.96564pt too wide) in paragraph at lines 101--102
 \TU/NotoSans(0)/b/n/10.95 ex-per-i-men-tal qué fac-tores de-ter-mi-nan la vi-a-
 bil-i-dad, ve-loci-dad y efi-cien-cia de eje-cu-tar mod-
  []
+
+
+LaTeX Warning: Reference `tab:local-nube' on page 2 undefined on input line 105
+.
 
 
 Overfull \hbox (27.97658pt too wide) in paragraph at lines 139--140
@@ -826,29 +819,29 @@ Underfull \hbox (badness 1540) in paragraph at lines 173--173
  []
 
 [3]
-Overfull \hbox (29.17049pt too wide) in paragraph at lines 197--211
+Overfull \hbox (29.17049pt too wide) in paragraph at lines 198--212
  [][] 
  []
 
 
-Overfull \hbox (11.92424pt too wide) in paragraph at lines 215--229
+Overfull \hbox (11.92424pt too wide) in paragraph at lines 217--231
  [][] 
  []
 
 [4] [5] [6]
 
 LaTeX Warning: Reference `tab:configuraciones' on page 7 undefined on input lin
-e 372.
+e 369.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [7]
 
-LaTeX Warning: Reference `tab:prompts' on page 8 undefined on input line 415.
+LaTeX Warning: Reference `tab:prompts' on page 8 undefined on input line 412.
 
 
-Overfull \hbox (12.00323pt too wide) in paragraph at lines 415--416
+Overfull \hbox (12.00323pt too wide) in paragraph at lines 412--413
 \TU/NotoSans(0)/b/n/10.95 scritos en la sec-ción de soft-ware (\TU/lmtt/m/n/10
 .95 temperature = 0\TU/NotoSans(0)/b/n/10.95 , \TU/lmtt/m/n/10.95 num_ctx = 2048
 \TU/NotoSans(0)/b/n/10.95 , \TU/lmtt/m/n/10.95 seed = 42 \TU/NotoSans(0)/b/n/10
@@ -856,32 +849,32 @@ Overfull \hbox (12.00323pt too wide) in paragraph at lines 415--416
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 428--428
+Underfull \hbox (badness 10000) in paragraph at lines 425--425
 []|\TU/NotoSans(0)/b/n/10 En-trada
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 428--428
+Underfull \hbox (badness 10000) in paragraph at lines 425--425
 []|\TU/NotoSans(0)/b/n/10 P2
  []
 
 
-Underfull \hbox (badness 1968) in paragraph at lines 428--428
+Underfull \hbox (badness 1968) in paragraph at lines 425--425
 []|\TU/NotoSans(0)/b/n/10 Análi-sis de 25 líneas de
  []
 
 
-Underfull \hbox (badness 5878) in paragraph at lines 428--428
+Underfull \hbox (badness 5878) in paragraph at lines 425--425
 \TU/NotoSans(0)/b/n/10 reg-istro de un servi-dor
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 428--428
+Underfull \hbox (badness 10000) in paragraph at lines 425--425
 []|$\OMS/cmsy/m/n/10 $\TU/NotoSans(0)/b/n/10 1000--1400
  []
 
 
-Underfull \hbox (badness 1127) in paragraph at lines 428--428
+Underfull \hbox (badness 1127) in paragraph at lines 425--425
 []|\TU/NotoSans(0)/b/n/10 Carga de en-trada el-e-vada, sin su-
  []
 
@@ -891,64 +884,64 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [8]
 
 LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/it' undefined
-(Font)              using `TU/NotoSans(0)/b/n' instead on input line 453.
+(Font)              using `TU/NotoSans(0)/b/n' instead on input line 450.
 
 [9]
 
-LaTeX Warning: Reference `sec:protocolo' on page 10 undefined on input line 479
+LaTeX Warning: Reference `sec:protocolo' on page 10 undefined on input line 476
 .
 
 
 LaTeX Warning: Reference `sec:clasificacion' on page 10 undefined on input line
- 481.
+ 478.
 
 
-LaTeX Warning: Reference `tab:metricas' on page 10 undefined on input line 498.
+LaTeX Warning: Reference `tab:metricas' on page 10 undefined on input line 495.
 
 
 
-LaTeX Warning: Reference `eq:tps' on page 10 undefined on input line 518.
+LaTeX Warning: Reference `eq:tps' on page 10 undefined on input line 515.
 
 
-Underfull \hbox (badness 1762) in paragraph at lines 518--518
+Underfull \hbox (badness 1762) in paragraph at lines 515--515
 []|\TU/NotoSans(0)/b/n/10 To-kens gen-er-a-dos en-tre
  []
 
 
-LaTeX Warning: Reference `eq:ttft' on page 10 undefined on input line 518.
+LaTeX Warning: Reference `eq:ttft' on page 10 undefined on input line 515.
 
 
-Underfull \hbox (badness 3492) in paragraph at lines 518--518
+Underfull \hbox (badness 3492) in paragraph at lines 515--515
 \TU/NotoSans(0)/b/n/10 la peti-ción hasta la re-
  []
 
 
-Underfull \hbox (badness 7326) in paragraph at lines 518--518
+Underfull \hbox (badness 7326) in paragraph at lines 515--515
 []|\TU/NotoSans(0)/b/n/10 To-kens del \TU/NotoSans(0)/m/it/10 prompt \TU/NotoSa
 ns(0)/b/n/10 en-
  []
 
 
-Underfull \hbox (badness 1635) in paragraph at lines 518--518
+Underfull \hbox (badness 1635) in paragraph at lines 515--515
 \TU/NotoSans(0)/b/n/10 tre el tiempo de proce-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 518--518
+Underfull \hbox (badness 10000) in paragraph at lines 515--515
 []|\TU/NotoSans(0)/b/n/10 Por-centaje del mod-elo
  []
 
 [10] [11]
 
 LaTeX Warning: Reference `tab:clasificacion' on page 12 undefined on input line
- 547.
+ 544.
 
 
-LaTeX Warning: Reference `tab:columnas' on page 12 undefined on input line 579.
+LaTeX Warning: Reference `tab:columnas' on page 12 undefined on input line 576.
 
 
 
-Underfull \hbox (badness 8075) in paragraph at lines 592--592
+Underfull \hbox (badness 8075) in paragraph at lines 589--589
 []|\TU/lmtt/m/n/10 id_ejecucion\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 fecha_ho
 ra\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 equipo\TU/NotoSans(0)/b/n/10 , \TU/l
 mtt/m/n/10 config\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 experimentos\TU/NotoS
@@ -956,71 +949,172 @@ ans(0)/b/n/10 , \TU/lmtt/m/n/10 modelo\TU/NotoSans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 589--589
 []|\TU/lmtt/m/n/10 tokens_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 ttft_ms\TU/
 NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 ram_ollama_pico_mib\TU/NotoSans(0)/b/n/10 
 , \TU/lmtt/m/n/10 vram_pico_mib\TU/NotoSans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 589--589
 []|\TU/lmtt/m/n/10 memoria_modelo_gpu_gb\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/1
 0 pct_modelo_en_gpu\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 cpu_uso_medio_pct\T
 U/NotoSans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 589--589
 \TU/lmtt/m/n/10 prompt_tokens_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 load_dur
 ation_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 prompt_eval_duration_s\TU/NotoS
 ans(0)/b/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 592--592
+Underfull \hbox (badness 10000) in paragraph at lines 589--589
 \TU/lmtt/m/n/10 eval_duration_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 total_du
 ration_s\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 tiempo_total_cliente_s\TU/Noto
 Sans(0)/b/n/10 ,
  []
 
 [12] [13]
-Overfull \hbox (20.82361pt too wide) in paragraph at lines 659--660
+Overfull \hbox (20.82361pt too wide) in paragraph at lines 656--657
 []\TU/NotoSans(0)/b/n/10.95 Por tanto, los 12,18 to-kens/s obtenidos con-sti-tuy
 en una primera ref-er-en-cia del rendimiento
  []
 
 
-Overfull \hbox (13.16663pt too wide) in paragraph at lines 663--664
+Overfull \hbox (13.16663pt too wide) in paragraph at lines 660--661
 \TU/NotoSans(0)/b/n/10.95 La prueba con-firma que el equipo PC-A puede eje-cu-ta
 r cor-rec-ta-mente un mod-elo de lenguaje
  []
 
 
-Overfull \hbox (22.35681pt too wide) in paragraph at lines 674--685
- [][] 
+LaTeX Warning: Reference `tab:resumen_pca' on page 14 undefined on input line 6
+71.
+
+
+Overfull \hbox (59.05046pt too wide) in alignment at lines 697--697
+[][][][][][][]
  []
+
+
+LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 14 undefined on inp
+ut line 702.
+
+
+LaTeX Warning: Reference `sec:hallazgos' on page 14 undefined on input line 733
+.
+
+
+LaTeX Warning: Reference `sec:hallazgos' on page 14 undefined on input line 733
+.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[14]
-Overfull \hbox (5.81238pt too wide) in paragraph at lines 764--765
-[]\TU/NotoSans(0)/b/n/10.95 La desviación típica mues-tral es aprox-i-mada-men
-te 0,70 to-kens por se-gundo. En relación
- []
 
-[15] [16]
-Overfull \hbox (9.39711pt too wide) in paragraph at lines 829--830
-[]\TU/NotoSans(0)/b/n/10.95 Las it-era-ciones 2-10 pre-sen-tan un valor con-stan
-te de 59 to-kens proce-sa-dos del prompt,
+Overfull \hbox (0.50325pt too wide) in paragraph at lines 740--741
+\TU/NotoSans(0)/b/n/10.95 provoca una caída del 59,4% en la ve-loci-dad me-dia de gen-eraci
+ón ($\OT1/cmr/m/n/10.95 10[]61 \OMS/cmsy/m/n/10.95 ! \OT1/cmr/m/n/10.95 4[]31[
+]$\TU/NotoSans(0)/b/n/10.95 ).
  []
 
 
-Overfull \hbox (12.24615pt too wide) in paragraph at lines 836--837
-[]\TU/NotoSans(0)/b/n/10.95 En con-junto, esta se-gunda se-rie ex-per-i-men-tal pro-por-ciona una ref-er-en-cia de rendimiento
+Overfull \hbox (5.48567pt too wide) in paragraph at lines 740--741
+\TU/NotoSans(0)/b/n/10.95 Al es-calar hasta \TU/lmtt/m/n/10.95 gemma2:9b \TU/No
+toSans(0)/b/n/10.95 ($\OT1/cmr/m/n/10.95 5[]81[]$\TU/NotoSans(0)/b/n/10.95 ), el
+ rendimiento de-sciende hasta $\OT1/cmr/m/n/10.95 3[]28[]$ \TU/NotoSans(0)/b/n/
+10.95 ($\OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 69[]1\TU/NotoSans(0)/b/n/10.9
+5 %$
  []
 
-[17] (./informe.aux)
+[14] [15] [16]
+Overfull \hbox (5.81238pt too wide) in paragraph at lines 821--822
+[]\TU/NotoSans(0)/b/it/10.95 La desviación típica mues-tral es aprox-i-mada-me
+nte 0,70 to-kens por se-gundo. En relación
+ []
+
+[17]
+Overfull \hbox (9.39711pt too wide) in paragraph at lines 886--887
+[]\TU/NotoSans(0)/b/it/10.95 Las it-era-ciones 2-10 pre-sen-tan un valor con-sta
+nte de 59 to-kens proce-sa-dos del prompt,
+ []
+
+
+Overfull \hbox (12.24615pt too wide) in paragraph at lines 893--894
+[]\TU/NotoSans(0)/b/it/10.95 En con-junto, esta se-gunda se-rie ex-per-i-men-tal
+ pro-por-ciona una ref-er-en-cia de rendimiento
+ []
+
+
+LaTeX Warning: Reference `tab:recursos_pca' on page 18 undefined on input line 
+902.
+
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 910.
+[18]
+Overfull \hbox (44.09407pt too wide) in paragraph at lines 927--928
+[]\TU/NotoSans(0)/b/it/10.95 Ar-qui-tec-tura mul-ti-pro-ceso de Ol-lama: En los reg-istros bru-tos, la m
+étrica \TU/lmtt/m/n/10.95 ram_ollama_pico_mib
+ []
+
+
+Overfull \hbox (7.76918pt too wide) in paragraph at lines 927--928
+\TU/NotoSans(0)/m/it/10.95 run-ner \TU/NotoSans(0)/b/it/10.95 (\TU/lmtt/m/n/10.
+95 llama-server \TU/NotoSans(0)/b/it/10.95 / \TU/lmtt/m/n/10.95 ollama_llama_ser
+ver\TU/NotoSans(0)/b/it/10.95 ), por lo que la métrica \TU/lmtt/m/n/10.95 memor
+ia_modelo_gb
+ []
+
+
+LaTeX Warning: Reference `eq:cota' on page 19 undefined on input line 960.
+
+
+Overfull \hbox (3.42938pt too wide) in paragraph at lines 960--961
+[]$\TU/NotoSans(0)/b/it/10.95 ), en con-so-nan-cia con las lim-ita-ciones físi-
+cas de la memo-ria DDR4 del portátil. 
+ []
+
+[19]
+
+LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 20 undefined on inp
+ut line 963.
+
+[20]
+Overfull \hbox (10.81589pt too wide) in paragraph at lines 994--995
+\TU/NotoSans(0)/b/it/10.95 samiento por lotes (\TU/NotoSans(0)/m/it/10.95 con-ti
+n-u-ous batch-ing\TU/NotoSans(0)/b/it/10.95 ) como vLLM o eje-cu-ciones na-ti-va
+s de \TU/lmtt/m/n/10.95 llama.cpp
+ []
+
+
+Underfull \hbox (badness 1210) in paragraph at lines 1010--1011
+[]\TU/NotoSans(0)/b/it/10.95 Fran-tar, E., Ashk-boos, S., Hoe-fler, T., & Al-is-
+tarh, D. (2023). \TU/NotoSans(0)/m/it/10.95 GPTQ: Ac-cu-rate Post-
+ []
+
+
+Overfull \hbox (2.08618pt too wide) in paragraph at lines 1017--1018
+\TU/NotoSans(0)/b/it/10.95 la elab-o-ración de este tra-bajo se han em-pleado 
+asis-tentes basa-dos en mod-e-los de lenguaje
+ []
+
+
+Overfull \hbox (26.9244pt too wide) in paragraph at lines 1017--1018
+\TU/NotoSans(0)/b/it/10.95 como apoyo en la es-truc-turación del script de au-t
+om-a-ti-zación en Python (\TU/lmtt/m/n/10.95 benchmark_ollama.py\TU/NotoSans(0
+)/b/it/10.95 ),
+ []
+
+
+Overfull \hbox (7.99187pt too wide) in paragraph at lines 1017--1018
+\TU/NotoSans(0)/b/it/10.95 en bruto (\TU/lmtt/m/n/10.95 datos_brutos.csv\TU/Not
+oSans(0)/b/it/10.95 , \TU/lmtt/m/n/10.95 calentamientos.csv \TU/NotoSans(0)/b/i
+t/10.95 y \TU/lmtt/m/n/10.95 sistema.json\TU/NotoSans(0)/b/it/10.95 ) junto con el c
+ódigo fuente
+ []
+
+[21] [22] (./informe.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1042,30 +1136,34 @@ Package rerunfilecheck Warning: File `informe.out' has changed.
 
 Package rerunfilecheck Info: Checksums for `informe.out':
 (rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  1552A156123E767F7A429B87064E2F08;11163.
+(rerunfilecheck)             After:  97A3C5217335FB2CD0B849D61878C7F3;11158.
 )
 
 Here is how much of LuaTeX's memory you used:
- 15316 strings out of 476081
- 100000,794899 words of node,token memory allocated
- 618 words of node memory still in use:
+ 15339 strings out of 476081
+ 125005,794899 words of node,token memory allocated
+ 624 words of node memory still in use:
    7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 32 attribute, 59 glue_spec
-, 18 attribute_list, 1 write nodes
-   avail lists: 2:1417,3:324,4:120,5:355,6:68,7:8119,8:32,9:569,10:20,11:620
- 37406 multiletter control sequences out of 65536+600000
- 62 fonts using 15211599 bytes
- 73i,13n,98p,838b,518s stack positions out of 10000i,1000n,20000p,200000b,200000s
+, 18 attribute_list, 1 write, 1 pdf_action nodes
+   avail lists: 2:2803,3:324,4:104,5:421,6:67,7:11008,8:54,9:869,10:20,11:628
+ 37411 multiletter control sequences out of 65536+600000
+ 66 fonts using 16892015 bytes
+ 73i,13n,98p,931b,528s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
-regular.otf><C:/Users/Paula/AppData/Local/Microsoft/Windows/Fonts/notosans-itali
-c-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local/Microsoft/Windows/Fon
-ts/notosans-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Paula/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Paula/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Paula/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on informe.pdf (18 pages, 246638 bytes).
+italic.otf><c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/l
+m/lmmonolt10-bold.otf><c:/users/paula/appdata/local/programs/miktex/fonts/openty
+pe/public/lm/lmmono10-regular.otf><C:/Users/Paula/AppData/Local/Microsoft/Window
+s/Fonts/notosans-italic-variablefont_wdth,wght.ttf><C:/Users/Paula/AppData/Local
+/Microsoft/Windows/Fonts/notosans-variablefont_wdth,wght.ttf><C:/Users/Paula/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/P
+aula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/
+Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.p
+fb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmsy10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
+onts/cm/cmsy7.pfb>
+Output written on informe.pdf (23 pages, 190829 bytes).
 
-PDF statistics: 198 PDF objects out of 1000 (max. 8388607)
- 94 named destinations out of 1000 (max. 1048576)
+PDF statistics: 257 PDF objects out of 1000 (max. 8388607)
+ 116 named destinations out of 1000 (max. 1048576)
  1 words of extra memory for PDF output out of 10000 (max. 100000000)
 

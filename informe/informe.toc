@@ -22,22 +22,26 @@
 \contentsline {subsection}{\numberline {3.8}Clasificación de los Resultados de cada Ejecución}{12}{subsection.3.8}%
 \contentsline {subsection}{\numberline {3.9}Almacenamiento de los Datos en Bruto}{12}{subsection.3.9}%
 \contentsline {section}{\numberline {4}Resultados y Análisis Estadístico}{13}{section.4}%
-\contentsline {subsection}{\numberline {4.1}PRUEBA PRELIMINAAR DE EXPERIMENTO A.1. - Ejecución de Qwen 2.5 3B en CPU}{13}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.1}PRUEBA PRELIMINAR DE EXPERIMENTO A.1. - Ejecución de Qwen 2.5 3B en CPU}{13}{subsection.4.1}%
 \contentsline {subsubsection}{\numberline {4.1.1}Análisis del uso del hardware}{13}{subsubsection.4.1.1}%
 \contentsline {subsubsection}{\numberline {4.1.2}Valoración preliminar}{14}{subsubsection.4.1.2}%
 \contentsline {subsection}{\numberline {4.2}Velocidad de Generación (Tokens/s) y Latencia Inicial (TTFT)}{14}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}EXPERIMENTO A.1. - Segunda serie de mediciones y estabilidad de Qwen 2.5 3B}{14}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Resultados de las diez iteraciones}{14}{subsubsection.4.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.2}Análisis estadístico de la velocidad de generación}{15}{subsubsection.4.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.3}Evolución de la velocidad entre iteraciones}{16}{subsubsection.4.3.3}%
-\contentsline {subsubsection}{\numberline {4.3.4}Análisis de los tiempos de ejecución}{16}{subsubsection.4.3.4}%
-\contentsline {subsubsection}{\numberline {4.3.5}Consideraciones sobre el contexto y la caché}{16}{subsubsection.4.3.5}%
-\contentsline {subsubsection}{\numberline {4.3.6}Conclusiones de la segunda serie experimental}{17}{subsubsection.4.3.6}%
-\contentsline {subsection}{\numberline {4.4}Consumo de Memoria (RAM/VRAM) y Uso de Procesador}{17}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Discusión}{17}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Evaluación del Compromiso Rendimiento-Precisión}{17}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Cuellos de Botella del Hardware y Hallazgos}{17}{subsection.5.2}%
-\contentsline {section}{\numberline {6}Conclusiones y Bibliografía}{17}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Conclusiones y Configuración Recomendada}{17}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Limitaciones y Trabajos Futuros}{17}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Bibliografía y Declaración de Uso de IA}{17}{subsection.6.3}%
+\contentsline {subsection}{\numberline {4.3}EXPERIMENTO A.1. - Segunda serie de mediciones y estabilidad de Qwen 2.5 3B}{15}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Resultados de las diez iteraciones}{16}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Análisis estadístico de la velocidad de generación}{16}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Evolución de la velocidad entre iteraciones}{17}{subsubsection.4.3.3}%
+\contentsline {subsubsection}{\numberline {4.3.4}Análisis de los tiempos de ejecución}{17}{subsubsection.4.3.4}%
+\contentsline {subsubsection}{\numberline {4.3.5}Consideraciones sobre el contexto y la caché}{17}{subsubsection.4.3.5}%
+\contentsline {subsubsection}{\numberline {4.3.6}Conclusiones de la segunda serie experimental}{18}{subsubsection.4.3.6}%
+\contentsline {subsection}{\numberline {4.4}Consumo de Memoria (RAM/VRAM) y Uso de Procesador}{18}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Discusión}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Evaluación del Compromiso Rendimiento-Precisión}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Cuellos de Botella del Hardware y Hallazgos}{20}{subsection.5.2}%
+\contentsline {paragraph}{Limitación por ancho de banda de memoria.}{20}{paragraph*.2}%
+\contentsline {paragraph}{Impacto del tokenizador en la carga de trabajo real.}{20}{paragraph*.3}%
+\contentsline {paragraph}{Reutilización parcial de bloques en KV-cache (comportamiento de P3 en A1 y A3).}{20}{paragraph*.4}%
+\contentsline {section}{\numberline {6}Conclusiones y Bibliografía}{20}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Conclusiones y Configuración Recomendada}{20}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Limitaciones y Trabajos Futuros}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Bibliografía y Declaración de Uso de IA}{21}{subsection.6.3}%
+\contentsline {paragraph}{Declaración de uso de herramientas de Inteligencia Artificial y reproducibilidad.}{22}{paragraph*.5}%
