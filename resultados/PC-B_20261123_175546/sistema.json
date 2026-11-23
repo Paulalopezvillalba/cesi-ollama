@@ -1,0 +1,21 @@
+{
+  "equipo": "PC-B",
+  "fecha_inicio": "2026-11-23T17:55:46.982043",
+  "sistema_operativo": "Linux 6.18.58.1-microsoft-standard-WSL2 (#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026)",
+  "arquitectura": "x86_64",
+  "procesador": "x86_64",
+  "nucleos_fisicos": null,
+  "hilos_logicos": 12,
+  "ram_total_gb": null,
+  "gpu_nombre": "NVIDIA GeForce RTX 3060",
+  "gpu_driver": "610.88",
+  "version_ollama": "0.40.17",
+  "parametros_generacion": {
+    "temperature": 0,
+    "num_ctx": 2048,
+    "seed": 42,
+    "num_predict": 200
+  },
+  "modo_prueba_rapida": false,
+  "repeticiones_por_prompt": 10
+}
