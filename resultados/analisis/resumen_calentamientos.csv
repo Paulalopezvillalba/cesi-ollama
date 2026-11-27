@@ -1,0 +1,13 @@
+﻿equipo,config,modelo,modo,n_calentamientos,load_duration_s_media,memoria_modelo_gb_media,vram_pico_mib_max
+PC-A,A1,qwen2.5:3b,CPU,1,3.721639,1.947,
+PC-A,A2,llama3.1:8b-instruct-q4_K_M,CPU,1,7.79908,4.949,
+PC-A,A3,gemma2:9b-instruct-q4_K_M,CPU,1,9.015096,5.809,
+PC-A,B2,llama3.1:8b-instruct-q5_K_M,CPU,1,7.52797,5.706,
+PC-A,B3,llama3.1:8b-instruct-q8_0,CPU,1,11.815885,8.32,
+PC-B,A1,qwen2.5:3b,GPU,1,39.375219,1.943,3000.0
+PC-B,A2,llama3.1:8b-instruct-q4_K_M,GPU,1,51.865445,4.666,5719.0
+PC-B,A3,gemma2:9b-instruct-q4_K_M,GPU,1,64.721091,5.801,7225.0
+PC-B,B2,llama3.1:8b-instruct-q5_K_M,GPU,1,47.244811,5.361,6424.0
+PC-B,B3,llama3.1:8b-instruct-q8_0,GPU,1,61.390476,7.792,8903.0
+PC-B,C1,llama3.1:8b-instruct-q4_K_M,CPU,1,76.106024,4.949,827.0
+PC-B,C2,llama3.1:8b-instruct-q4_K_M,Híbrido,1,38.237051,4.984,3491.0
