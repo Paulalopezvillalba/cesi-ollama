@@ -1,12 +1,23 @@
+% !TeX program = xelatex
 \documentclass[11pt, a4paper]{article}
 
 % --- Márgenes y Geometría ---
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, includeheadfoot, headheight=14pt, headsep=0.5cm, footskip=1cm]{geometry}
 
 % --- Tipografía e Idioma ---
 \usepackage{fontspec}
-\usepackage[spanish, english]{babel}
+\usepackage[spanish]{babel}
 \babelfont{rm}{Noto Sans}
+
+% --- Párrafos sin sangría y con separación vertical discreta ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt plus 0.2pt minus 0.2pt}
+
+% Evitar la división automática de palabras al final de las líneas.
+% El espacio de emergencia ayuda a justificar sin sacar texto de los márgenes.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=5em
 
 % --- Colores y Diseño Moderno ---
 \usepackage{xcolor}
@@ -20,11 +31,38 @@
 \usepackage{titlesec}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{hyperref}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{lastpage}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+
+% Evitar un segundo título "Referencias": el apartado 6.3 ya identifica la bibliografía.
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+
+% Columnas flexibles para tablas de ancho completo.
+% L: texto justificado; Y: datos centrados.
+% W/Z permiten repartir el ancho de las columnas de forma proporcional.
+\newcolumntype{L}{>{\arraybackslash}X}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{W}[1]{>{\hsize=#1\hsize\arraybackslash}X}
+\newcolumntype{Z}[1]{>{\hsize=#1\hsize\centering\arraybackslash}X}
+
+% Etiquetas y aspecto uniforme de las leyendas.
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=colon,
+    justification=centering,
+    singlelinecheck=false
+}
 
 \hypersetup{
     colorlinks=true,
@@ -42,13 +80,35 @@
   {\large\bfseries\color{PrimarySlate}}
   {\thesubsection}{0.6em}{}
 
-% Encabezado y pie de página
+% Los encabezados \paragraph se usan como entradillas en el texto nuevo.
+% Reducimos su separación superior para que no creen huecos excesivos.
+\titleformat{\paragraph}[runin]
+  {\normalsize\bfseries\color{PrimarySlate}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.65ex plus 0.1ex minus 0.1ex}{0.5em}
+
+% Encabezado y pie de página: todo queda dentro del ancho de texto.
 \pagestyle{fancy}
+\setlength{\headwidth}{\textwidth}
 \fancyhf{}
-\fancyhead[L]{\small\color{gray}Estudio Experimental de Rendimiento de IA en Local (Ollama)}
-\fancyhead[R]{\small\color{gray}CESI 2026}
-\fancyfoot[C]{\small\color{gray}Página \thepage}
+\fancyhead[L]{\parbox[b]{0.72\textwidth}{\raggedright\footnotesize\color{gray}Estudio Experimental de Rendimiento de IA en Local (Ollama)}}
+\fancyhead[R]{\parbox[b]{0.20\textwidth}{\raggedleft\footnotesize\color{gray}CESI 2026}}
+\fancyfoot[C]{\small\color{gray}Página \thepage\ de \pageref{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Mantener el mismo encabezado y pie en páginas de estilo plain (p. ej., índice).
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyhead[L]{\parbox[b]{0.72\textwidth}{\raggedright\footnotesize\color{gray}Estudio Experimental de Rendimiento de IA en Local (Ollama)}}
+    \fancyhead[R]{\parbox[b]{0.20\textwidth}{\raggedleft\footnotesize\color{gray}CESI 2026}}
+    \fancyfoot[C]{\small\color{gray}Página \thepage\ de \pageref{LastPage}}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Compactación del índice
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftparskip}{0pt}
 
 \begin{document}
 
@@ -56,60 +116,146 @@
 % PORTADA DEL INFORME
 % ==============================================================================
 \begin{titlepage}
+    \thispagestyle{empty}
     \centering
-    \vspace*{0.6cm}
-    {\large\bfseries\color{PrimarySlate} ESCUELA POLITÉCNICA SUPERIOR DE CÓRDOBA (EPSC) \par}
-    \vspace{0.2cm}
-    {\normalsize\color{gray} UNIVERSIDAD DE CÓRDOBA (UCO) \par}
-    \vspace{0.8cm}
-    {\small\bfseries\color{AccentTeal} MEMORIA TÉCNICA Y EXPERIMENTAL \par}
-    \vspace{0.5cm}
-    {\Huge\bfseries\color{PrimarySlate} Estudio Experimental del Rendimiento de  IA en local: inferencia con llama.cpp u Ollama; tokens/s según modelo, cuantización y hardware. \par}
-    \vspace{0.6cm}
-    {\large\color{gray} Análisis comparativo del impacto del tamaño del modelo, nivel de cuantización y arquitectura hardware en la inferencia \par}
-    \vspace{1.2cm}
-    \rule{\textwidth}{1pt}
-    \vspace{0.8cm}
+
+    % ------------------------------------------------
+    % 1. LOGOTIPOS INSTITUCIONALES
+    % ------------------------------------------------
     
-    \begin{flushleft}
-        \textbf{Pregunta Central de Investigación:}\\
-        \textit{¿Hasta qué punto influyen el modelo de IA, su nivel de cuantización y el hardware del equipo en la velocidad y eficiencia de la inferencia local?}
-    \end{flushleft}
-    
+    \begin{minipage}[t]{0.4\linewidth}
+        \vspace{-2.1cm}
+        \includegraphics[width=\linewidth]{logoEPSC.png}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.3\linewidth}
+        \vspace{-2.2cm}
+        \includegraphics[width=\linewidth]{logoUCO.png}
+    \end{minipage}%
+
+    \vspace{5.8cm}
+
+    % ------------------------------------------------
+    % 2. TÍTULO Y DESCRIPCIÓN DEL PROYECTO
+    % ------------------------------------------------
+    {\small\bfseries\color{AccentTeal}
+        MEMORIA TÉCNICA Y EXPERIMENTAL\par}
+
+    \vspace{0.45cm}
+
+    {\Huge\bfseries\color{PrimarySlate}
+        Benchmarking de IA en local\par}
+
     \vspace{0.8cm}
-    \rule{\textwidth}{1pt}
-    \vfill
-    
-    \begin{tabular}{ll}
-        \toprule
-        \textbf{Asignatura:} & CESI -- Curso Académico 2026 \\
-        \textbf{Autores:} & Integrante 1, Integrante 2, Integrante 3, Integrante 4 \\
-        \textbf{Fecha de entrega:} & 30 de noviembre de 2026 \\
-        \bottomrule
-    \end{tabular}
-    \vspace{1cm}
+
+    \begin{minipage}{0.88\textwidth}
+        \centering
+        {\large\color{gray}
+        Análisis experimental del rendimiento de inferencia
+        según modelo, nivel de cuantización y arquitectura
+        hardware\par}
+    \end{minipage}
+
+    \vspace{0.8cm}
+
+    {\small\color{PrimarySlate}
+        \mbox{
+            \textbf{Ollama} \textbullet\ \textbf{llama.cpp}
+            \quad\textcolor{gray}{|}\quad
+            \textcolor{gray}{Velocidad de generación (\textit{tokens/s})}
+        }\par
+    }
+
+
+    % ------------------------------------------------
+    % 3. INFORMACIÓN ACADÉMICA Y AUTORES
+    % ------------------------------------------------
+\vfill
+
+    % Asignatura y fecha
+    \noindent
+    \begin{minipage}[t]{0.47\textwidth}
+        \raggedright
+
+        {\scriptsize\bfseries\color{AccentTeal}
+            ASIGNATURA\par}
+
+        \vspace{0.08cm}
+
+        {\small\color{PrimarySlate}
+            CESI -- Curso Académico 2026\par}
+
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.47\textwidth}
+        \raggedleft
+
+        {\scriptsize\bfseries\color{AccentTeal}
+            FECHA DE ENTREGA\par}
+
+        \vspace{0.08cm}
+
+        {\small\color{PrimarySlate}
+            30 de noviembre de 2026\par}
+
+    \end{minipage}
+
+    \par
+    \vspace{0.55cm}
+
+    % Autores    
+    \begin{minipage}{\textwidth}
+        \raggedright
+
+        {\scriptsize\bfseries\color{AccentTeal}
+            AUTORES\par}
+
+        \vspace{0.12cm}
+
+        {\small\color{PrimarySlate}
+            \hbox to \textwidth{%
+                \mbox{Paula López Villalba (8,5 horas) (i32lovip)}\hfill
+                \mbox{Pedro Molina Borrego (9 horas) (i42mobop)}%
+            }\par
+        }
+        {\small\color{PrimarySlate}
+            \hbox to \textwidth{%
+                \mbox{Javier Rey Vigara (9 horas) (i42revij)}\hfill
+                \mbox{Esther Salinas Sánchez (7 horas) (i42sasae)}%
+            }\par
+        }
+
+    \end{minipage}
+
 \end{titlepage}
 
+% La portada cuenta como página 1, pero no muestra numeración.
+\setcounter{page}{2}
+
 % --- ÍNDICE AUTOMÁTICO ---
+\begingroup
+\small
+\setlength{\parskip}{0pt}
 \tableofcontents
+\endgroup
 \newpage
 
 % ==============================================================================
 % BLOQUE 1: INTRODUCCIÓN Y FUNDAMENTOS TEÓRICOS
 % ==============================================================================
-\section{Introducción y Fundamentos Teóricos}
+\section{Introducción y fundamentos teóricos}
 
-\subsection{Contexto y Objetivo del Estudio}
+\subsection{Contexto y objetivo del estudio}
 El despliegue de Modelos de Lenguaje de Gran Escala (LLM) tradicionalmente ha dependido de infraestructuras en la nube. Este trabajo aborda desde un enfoque estrictamente experimental qué factores determinan la viabilidad, velocidad y eficiencia de ejecutar modelos de IA directamente en equipos locales convencionales.
 
-\subsection{Inferencia en la Nube frente a Inferencia Local}
+\subsection{Inferencia en la nube frente a inferencia local}
 
 La \textbf{inferencia en la nube} consiste en enviar el \textit{prompt} a un servidor remoto, normalmente mediante una API, que ejecuta el modelo y devuelve la respuesta. La \textbf{inferencia local} ejecuta el modelo en el propio equipo del usuario, sin que los datos salgan de él. Ambas opciones son válidas y responden a necesidades distintas, como resume la Tabla~\ref{tab:local-nube}.
 
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabularx}{\textwidth}{lXX}
+    \begin{tabularx}{\textwidth}{L L L}
         \toprule
         \textbf{Criterio} & \textbf{Inferencia local} & \textbf{Inferencia en la nube} \\
         \midrule
@@ -127,7 +273,7 @@ La \textbf{inferencia en la nube} consiste en enviar el \textit{prompt} a un ser
 
 La principal limitación de la opción local es que el modelo debe caber en la memoria disponible (VRAM o RAM) y que la velocidad de generación queda condicionada por el ancho de banda de esa memoria. A ello se suma el consumo energético y la carga de trabajo que asume el propio equipo. Estas restricciones motivan el resto del estudio.
 
-\subsection{Tokens y Velocidad de Generación}
+\subsection{Tokens y velocidad de generación}
 
 Un \textbf{token} es la unidad mínima de texto que procesa un modelo: puede ser una palabra, parte de una palabra o un signo. Como orden de magnitud, en inglés un token equivale a unas tres cuartas partes de una palabra; en español suele haber más tokens por palabra.
 
@@ -138,9 +284,9 @@ La inferencia de un LLM se divide en dos fases:
     \item \textbf{Decode (generación autoregresiva):} el modelo genera un token en cada iteración y lo reutiliza como entrada de la siguiente. Su velocidad se mide en \textbf{tokens por segundo} (tokens/s).
 \end{itemize}
 
-En este trabajo el TTFT se aproxima como la suma de \texttt{load\_duration} y \texttt{prompt\_eval\_duration}, campos que devuelve la API de Ollama.
+En este trabajo el TTFT se aproxima como la suma de \texttt{load\_duration} y \texttt{prompt\_\allowbreak eval\_\allowbreak duration}, campos que devuelve la API de Ollama.
 
-\subsection{Funcionamiento Básico de un LLM y Factores de Rendimiento}
+\subsection{Funcionamiento básico de un LLM y factores de rendimiento}
 
 Los LLM actuales son redes \textit{Transformer} de tipo \textit{decoder}, formadas por una pila de capas con mecanismos de atención y redes de alimentación directa. Durante la fase de decode, para generar cada token hay que leer \textbf{todos los pesos del modelo} desde memoria. Por ello esta fase está limitada por el ancho de banda de memoria y no por la potencia de cálculo, lo que da lugar a una cota superior sencilla:
 
@@ -163,7 +309,7 @@ donde $L$ es el número de capas, $n_{kv}$ el número de cabezas de clave/valor,
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabularx}{\textwidth}{lXX}
+    \begin{tabularx}{\textwidth}{L L L}
         \toprule
         \textbf{Factor} & \textbf{Efecto principal} & \textbf{Métrica afectada} \\
         \midrule
@@ -178,7 +324,7 @@ donde $L$ es el número de capas, $n_{kv}$ el número de cabezas de clave/valor,
 
 \paragraph{Ejemplo con los datos del estudio.} Como se detalla en la sección de resultados, Qwen 2.5 3B (aprox. 1,9 GB) alcanzó 13,7 tokens/s de media en el PC-A. Aplicando la ecuación a la inversa, el ancho de banda efectivo es del orden de $13{,}7 \times 1{,}9 \approx 26$~GB/s. Este valor debe contrastarse con el ancho de banda teórico de la RAM del equipo (25,6 GB/s en un canal o 51,2 GB/s en dual channel con DDR4-3200), dato que depende de la configuración real de los módulos.
 
-\subsection{Motores de Inferencia: Ollama y llama.cpp}
+\subsection{Motores de inferencia: Ollama y llama.cpp}
 
 \textbf{llama.cpp} es un motor de inferencia escrito en C/C++ que ejecuta modelos en formato \textbf{GGUF}. Sus principales características son:
 
@@ -192,12 +338,12 @@ donde $L$ es el número de capas, $n_{kv}$ el número de cabezas de clave/valor,
 
 Por simplicidad y reproducibilidad, el estudio se centra en Ollama como motor de inferencia, dejando llama.cpp directo como comparativa secundaria.
 
-\subsection{Especificaciones del Hardware}
+\subsection{Especificaciones del hardware}
 Para garantizar la total reproducibilidad de las pruebas, estas son las especificaciones técnicas del hardware utilizado en las distintas arquitecturas probadas:
 
 \begin{table}[h!]
     \centering
-    \begin{tabular}{ll}
+    \begin{tabularx}{\textwidth}{>{\arraybackslash}p{0.29\textwidth} L}
         \toprule
         \textbf{Componente} & \textbf{PC-A} \\
         \midrule
@@ -210,13 +356,13 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
         Almacenamiento (SSD) & \texttt{954 GB totales} \\
         Sistema Operativo & \texttt{Windows 11 Home, 64 bits} \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Especificaciones del entorno hardware de la Arquitectura del PC-A.}
 \end{table}
 
 \begin{table}[h!]
     \centering
-    \begin{tabular}{ll}
+    \begin{tabularx}{\textwidth}{>{\arraybackslash}p{0.29\textwidth} L}
         \toprule
         \textbf{Componente} & \textbf{PC-B} \\
         \midrule
@@ -229,7 +375,7 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
         Almacenamiento (-) & \texttt{2,73 TB totales} \\
         Sistema Operativo & \texttt{Windows 10 Pro, 64 bits} \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Especificaciones del entorno hardware de la Arquitectura PC-B.}
 \end{table}
 
@@ -237,7 +383,7 @@ Para garantizar la total reproducibilidad de las pruebas, estas son las especifi
 % BLOQUE 2: ARQUITECTURA Y SOFTWARE
 % ==============================================================================
 
-\subsection{Software y Parámetros de Ejecución}
+\subsection{Software y parámetros de ejecución}
 
 Para realizar los experimentos se utilizará Ollama como herramienta de ejecución de modelos de lenguaje de gran tamaño (LLM) en local. Esta plataforma permite descargar, gestionar y ejecutar diferentes modelos sin depender de servicios externos de inferencia.
 
@@ -262,9 +408,9 @@ Estos parámetros se aplicarán de forma uniforme a los modelos evaluados. Aunqu
 % BLOQUE 3: MODELOS Y CUANTIZACIÓN
 % ==============================================================================
 
-\section{Modelos y Cuantización}
+\section{Modelos y cuantización}
 
-\subsection{Modelos Seleccionados}
+\subsection{Modelos seleccionados}
 
 Para el experimento se han seleccionado tres modelos de distintas familias y tamaños: Qwen 2.5 3B, Llama 3.1 8B y Gemma 2 9B. La elección busca comparar el comportamiento de modelos pequeños y medianos en un equipo con recursos limitados, así como estudiar las diferencias de rendimiento entre distintas familias de modelos.
 
@@ -282,7 +428,7 @@ En una primera fase, los tres modelos se evaluarán utilizando cuantización Q4.
 
 La selección también tiene en cuenta las limitaciones del equipo, que dispone de 16 GB de RAM y una GPU integrada. Por ello, se priorizan modelos que permitan realizar pruebas de inferencia local sin exigir recursos excesivos.
 
-\subsection{Fundamentos de la Cuantización (Q4, Q5 y Q8)}
+\subsection{Fundamentos de la cuantización (Q4, Q5 y Q8)}
 
 La cuantización es una técnica que permite reducir la memoria necesaria para almacenar y ejecutar un modelo de inteligencia artificial mediante la representación de sus pesos con un menor número de bits.
 
@@ -307,9 +453,9 @@ Es importante señalar que una cuantización con menos bits no implica necesaria
 % ==============================================================================
 % BLOQUE 4: DISEÑO DEL BENCHMARK Y EXPERIMENTACIÓN
 % ==============================================================================
-\section{Diseño del Benchmark y Experimentación}
+\section{Diseño del benchmark y experimentación}
 
-\subsection{Variables Independientes y Diseño Experimental}
+\subsection{Variables independientes y diseño experimental}
 \begin{itemize}
     \item \textbf{Experimento A (Impacto del tamaño del modelo):} Comparación entre modelos de 4B, 8B y 9B bajo cuantización Q4.
     \item \textbf{Experimento B (Impacto de la cuantización):} Comparación de un mismo modelo (8B) en variantes Q4, Q5 y Q8.
@@ -317,7 +463,7 @@ Es importante señalar que una cuantización con menos bits no implica necesaria
 \end{itemize}
 
 
-\subsection{Carga de Trabajo y Protocolo de Muestreo}
+\subsection{Carga de trabajo y protocolo de muestreo}
 
 Antes de comenzar el benchmark comparativo completo, se ha realizado una primera prueba de funcionamiento con el objetivo de verificar la correcta instalación del entorno de inferencia local y obtener una medición inicial del rendimiento del equipo PC-A.
 
@@ -365,7 +511,7 @@ Se distinguirán las siguientes métricas:
     \item \textbf{Consumo de memoria:} memoria ocupada durante la ejecución.
 \end{itemize}
 
-\subsection{Matriz de Configuraciones y Equipos de Prueba}
+\subsection{Matriz de configuraciones y equipos de prueba}
 \label{sec:matriz}
 
 Para dar respuesta a los tres experimentos planteados con un único procedimiento de medida, se define una \textbf{configuración} como la combinación de un equipo, un modelo, un nivel de cuantización y un modo de ejecución (CPU, GPU o híbrido). Las pruebas se realizan en los dos equipos descritos en la sección de arquitectura: el \textbf{PC-A}, sin GPU dedicada compatible con Ollama, y el \textbf{PC-B}, equipado con una GPU NVIDIA GeForce RTX 3060 de 12~GB. La Tabla~\ref{tab:configuraciones} recoge las doce configuraciones evaluadas.
@@ -373,25 +519,25 @@ Para dar respuesta a los tres experimentos planteados con un único procedimient
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabular}{llllll}
+    \begin{tabularx}{\textwidth}{c c L c c c}
         \toprule
         \textbf{Config.} & \textbf{Equipo} & \textbf{Modelo (etiqueta Ollama)} & \textbf{Cuant.} & \textbf{Modo} & \textbf{Exp.} \\
         \midrule
         A1 & PC-A & \texttt{qwen2.5:3b}                  & Q4\_K\_M & CPU     & A \\
-        A2 & PC-A & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & CPU     & A, B, C \\
-        A3 & PC-A & \texttt{gemma2:9b-instruct-q4\_K\_M}   & Q4\_K\_M & CPU     & A \\
-        B2 & PC-A & \texttt{llama3.1:8b-instruct-q5\_K\_M} & Q5\_K\_M & CPU     & B \\
-        B3 & PC-A & \texttt{llama3.1:8b-instruct-q8\_0}    & Q8\_0    & CPU     & B \\
+        A2 & PC-A & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M} & Q4\_K\_M & CPU     & A, B, C \\
+        A3 & PC-A & \texttt{gemma2:\allowbreak 9b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M}   & Q4\_K\_M & CPU     & A \\
+        B2 & PC-A & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q5\_\allowbreak K\_\allowbreak M} & Q5\_K\_M & CPU     & B \\
+        B3 & PC-A & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q8\_\allowbreak 0}    & Q8\_0    & CPU     & B \\
         \midrule
         A1 & PC-B & \texttt{qwen2.5:3b}                  & Q4\_K\_M & GPU     & A \\
-        A2 & PC-B & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & GPU     & A, B, C \\
-        A3 & PC-B & \texttt{gemma2:9b-instruct-q4\_K\_M}   & Q4\_K\_M & GPU     & A \\
-        B2 & PC-B & \texttt{llama3.1:8b-instruct-q5\_K\_M} & Q5\_K\_M & GPU     & B \\
-        B3 & PC-B & \texttt{llama3.1:8b-instruct-q8\_0}    & Q8\_0    & GPU     & B \\
-        C1 & PC-B & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & CPU     & C \\
-        C2 & PC-B & \texttt{llama3.1:8b-instruct-q4\_K\_M} & Q4\_K\_M & Híbrido & C \\
+        A2 & PC-B & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M} & Q4\_K\_M & GPU     & A, B, C \\
+        A3 & PC-B & \texttt{gemma2:\allowbreak 9b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M}   & Q4\_K\_M & GPU     & A \\
+        B2 & PC-B & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q5\_\allowbreak K\_\allowbreak M} & Q5\_K\_M & GPU     & B \\
+        B3 & PC-B & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q8\_\allowbreak 0}    & Q8\_0    & GPU     & B \\
+        C1 & PC-B & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M} & Q4\_K\_M & CPU     & C \\
+        C2 & PC-B & \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M} & Q4\_K\_M & Híbrido & C \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Configuraciones evaluadas en cada equipo y experimento al que contribuyen.}
     \label{tab:configuraciones}
 \end{table}
@@ -408,7 +554,7 @@ La configuración Llama 3.1 8B en Q4\_K\_M es común a los tres experimentos, lo
 
 El modo de ejecución se controla mediante el parámetro \texttt{num\_gpu} de Ollama, que indica cuántas capas del modelo se cargan en la GPU: \texttt{0} fuerza la ejecución exclusiva en CPU, \texttt{999} carga todas las capas en la GPU y \texttt{16} reparte el modelo aproximadamente a la mitad entre GPU y CPU (Llama 3.1 8B tiene 33 capas). En el PC-A se fija \texttt{num\_gpu = 0} en todas las configuraciones, en coherencia con la prueba preliminar, en la que \texttt{ollama ps} mostró un uso del 100\% de la CPU. Tras cargar cada configuración se consulta automáticamente el estado del modelo (equivalente a \texttt{ollama ps}) y se registra el porcentaje del modelo alojado en la GPU, de modo que puede verificarse que cada configuración se ha ejecutado realmente en el modo previsto.
 
-\subsection{Selección de Prompts y Carga de Trabajo}
+\subsection{Selección de prompts y carga de trabajo}
 \label{sec:prompts}
 
 La carga de trabajo consiste en una batería fija de tres \textit{prompts} de tamaño creciente, resumida en la Tabla~\ref{tab:prompts}. Todos se ejecutan con los mismos parámetros de generación descritos en la sección de software (\texttt{temperature = 0}, \texttt{num\_ctx = 2048}, \texttt{seed = 42} y \texttt{num\_predict = 200}).
@@ -416,7 +562,7 @@ La carga de trabajo consiste en una batería fija de tres \textit{prompts} de ta
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabularx}{\textwidth}{p{1.7cm}p{4.3cm}p{2.3cm}X}
+    \begin{tabularx}{\textwidth}{p{1.7cm}p{4.3cm}p{2.3cm}L}
         \toprule
         \textbf{Prompt} & \textbf{Tarea} & \textbf{Entrada aprox.} & \textbf{Finalidad} \\
         \midrule
@@ -440,7 +586,7 @@ El diseño de la batería responde a los siguientes criterios:
 
 Un aspecto crítico del diseño es la \textbf{caché de procesamiento del prompt}. En la segunda serie del experimento A.1 se observó que Ollama reutilizaba 58 de los 59 tokens del \textit{prompt} (\texttt{prompt eval cached}) al repetir la misma petición, de modo que la fase de \textit{prefill} prácticamente no se ejecutaba y el TTFT medido no era representativo. Para evitarlo, a cada \textit{prompt} se le antepone un identificador aleatorio único (por ejemplo, \texttt{[Solicitud 3f9a1c2b]}). Como la caché solo reutiliza prefijos idénticos, el cambio en el primer token obliga a procesar la entrada completa en cada repetición, sin alterar la tarea solicitada.
 
-\subsection{Protocolo de Ejecución y Control de Variables}
+\subsection{Protocolo de ejecución y control de variables}
 \label{sec:protocolo}
 
 Para cada configuración se sigue el mismo protocolo:
@@ -467,7 +613,7 @@ Además de los parámetros de generación, durante las mediciones se controlan l
     \item Misma versión de Ollama durante todas las mediciones de cada equipo (se registra automáticamente).
 \end{itemize}
 
-\subsection{Automatización de las Ejecuciones}
+\subsection{Automatización de las ejecuciones}
 \label{sec:automatizacion}
 
 Las ejecuciones manuales mediante \texttt{ollama run} y \texttt{/set verbose}, empleadas en la prueba preliminar, no son adecuadas para el benchmark completo: requieren copiar los resultados a mano, no miden el TTFT real ni la memoria y no escalan a 360 ejecuciones. Por ello se ha desarrollado un script en Python, \texttt{benchmark\_ollama.py}, que se comunica con la API REST local de Ollama (\texttt{http://localhost:11434}) y automatiza el proceso completo. Su funcionamiento es el siguiente:
@@ -491,7 +637,7 @@ python benchmark_ollama.py --equipo PC-B
 
 La opción \texttt{-{}-prueba} ejecuta únicamente Qwen 2.5 3B con una repetición por \textit{prompt} y sirve para verificar el entorno antes de lanzar la prueba completa. La opción \texttt{-{}-configs} permite repetir solo algunas configuraciones si alguna ejecución falla.
 
-\subsection{Recopilación de Métricas}
+\subsection{Recopilación de métricas}
 \label{sec:metricas}
 
 Se han seleccionado tres métricas principales de rendimiento, complementadas con otras auxiliares que ayudan a interpretar los resultados (Tabla~\ref{tab:metricas}).
@@ -499,7 +645,7 @@ Se han seleccionado tres métricas principales de rendimiento, complementadas co
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabularx}{\textwidth}{lXll}
+    \begin{tabularx}{\textwidth}{L L c c}
         \toprule
         \textbf{Métrica} & \textbf{Definición y obtención} & \textbf{Fuente} & \textbf{Unidad} \\
         \midrule
@@ -540,7 +686,7 @@ La elección de estas tres métricas se justifica porque cubren aspectos distint
     \item La \textbf{memoria} determina la viabilidad de una configuración: indica si el modelo cabe en la VRAM o en la RAM disponible y cuánto margen deja al resto del sistema.
 \end{itemize}
 
-\subsection{Clasificación de los Resultados de cada Ejecución}
+\subsection{Clasificación de los resultados de cada ejecución}
 \label{sec:clasificacion}
 
 Un sistema puede producir un resultado válido, un resultado inválido o no producir ningún resultado. Cada ejecución se clasifica automáticamente según los criterios de la Tabla~\ref{tab:clasificacion}, y la tasa de cada tipo se calcula por configuración. Solo las ejecuciones válidas se emplean en el cálculo de las métricas de rendimiento.
@@ -548,7 +694,7 @@ Un sistema puede producir un resultado válido, un resultado inválido o no prod
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabularx}{\textwidth}{lX}
+    \begin{tabularx}{\textwidth}{L L}
         \toprule
         \textbf{Resultado} & \textbf{Criterio} \\
         \midrule
@@ -561,7 +707,7 @@ Un sistema puede producir un resultado válido, un resultado inválido o no prod
     \label{tab:clasificacion}
 \end{table}
 
-\subsection{Almacenamiento de los Datos en Bruto}
+\subsection{Almacenamiento de los datos en bruto}
 \label{sec:datos}
 
 Cada ejecución del script crea una carpeta propia, identificada por el equipo y la fecha, con la siguiente estructura:
@@ -580,12 +726,12 @@ El fichero \texttt{datos\_brutos.csv} contiene una fila por ejecución con tres 
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabularx}{\textwidth}{lX}
+    \begin{tabularx}{\textwidth}{L L}
         \toprule
         \textbf{Grupo} & \textbf{Columnas} \\
         \midrule
         Identificación & \texttt{id\_ejecucion}, \texttt{fecha\_hora}, \texttt{equipo}, \texttt{config}, \texttt{experimentos}, \texttt{modelo}, \texttt{cuantizacion}, \texttt{modo}, \texttt{num\_gpu}, \texttt{prompt}, \texttt{repeticion}, \texttt{resultado}, \texttt{detalle} \\
-        Métricas principales & \texttt{tokens\_s}, \texttt{ttft\_ms}, \texttt{ram\_ollama\_pico\_mib}, \texttt{vram\_pico\_mib}, \texttt{memoria\_modelo\_gb} \\
+        Métricas principales & \texttt{tokens\_s}, \texttt{ttft\_ms}, \texttt{ram\_\allowbreak ollama\_\allowbreak pico\_\allowbreak mib}, \texttt{vram\_pico\_mib}, \texttt{memoria\_\allowbreak modelo\_\allowbreak gb} \\
         Complementarias & \texttt{memoria\_modelo\_gpu\_gb}, \texttt{pct\_modelo\_en\_gpu}, \texttt{cpu\_uso\_medio\_pct}, \texttt{gpu\_uso\_medio\_pct}, \texttt{gpu\_temp\_max\_c}, \texttt{tokens\_prompt}, \texttt{tokens\_generados}, \texttt{prompt\_tokens\_s}, \texttt{load\_duration\_s}, \texttt{prompt\_eval\_duration\_s}, \texttt{eval\_duration\_s}, \texttt{total\_duration\_s}, \texttt{tiempo\_total\_cliente\_s}, \texttt{done\_reason}, \texttt{longitud\_respuesta\_chars} \\
         \bottomrule
     \end{tabularx}
@@ -598,9 +744,9 @@ Los ficheros de ambos equipos, junto con el script \texttt{benchmark\_ollama.py}
 % ==============================================================================
 % BLOQUE 5: RESULTADOS Y ANÁLISIS
 % ==============================================================================
-\section{Resultados y Análisis Estadístico}
+\section{Resultados y análisis estadístico}
 
-\subsection{PRUEBA PRELIMINAR DE EXPERIMENTO A.1. - Ejecución de Qwen 2.5 3B en CPU}
+\subsection{Prueba preliminar de experimento A.1. - ejecución de Qwen 2.5 3B en CPU}
 
 Como primera aproximación al rendimiento del equipo PC-A, se ha ejecutado el modelo Qwen 2.5 3B utilizando Ollama 0.40.16. El objetivo de esta prueba ha sido comprobar el funcionamiento de la inferencia local y obtener una primera referencia de velocidad de generación.
 
@@ -616,7 +762,7 @@ Los resultados proporcionados por Ollama han sido los siguientes:
 
 \begin{table}[h!]
     \centering
-    \begin{tabular}{lr}
+    \begin{tabularx}{\textwidth}{L r}
         \toprule
         \textbf{Métrica} & \textbf{Resultado} \\
         \midrule
@@ -630,7 +776,7 @@ Los resultados proporcionados por Ollama han sido los siguientes:
         Tiempo de generación & 53,212428 s \\
         Velocidad de generación & 12,18 tokens/s \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Resultados de la primera ejecución de Qwen 2.5 3B en el PC-A.}
 \end{table}
 
@@ -665,17 +811,18 @@ La velocidad obtenida permite establecer una referencia inicial para las siguien
 
 En las siguientes fases se repetirán las mediciones y se estudiará el comportamiento de modelos de mayor tamaño y diferentes niveles de cuantización.
 
-\subsection{Velocidad de Generación (Tokens/s) y Latencia Inicial (TTFT)}
+\subsection{Velocidad de generación (tokens/s) y latencia inicial (TTFT)}
 \label{sec:resultados_globales}
 
-Una vez completado el benchmark automatizado en el \textbf{PC-A} ($N = 150$ ejecuciones medidas, 30 por cada configuración en modo exclusivo CPU con \texttt{num\_gpu = 0}), se ha alcanzado una tasa de validez del \textbf{100\%} (150/150 ejecuciones válidas, generando todas ellas exactamente los 200 tokens establecidos en \texttt{num\_predict}).
+Una vez completado el benchmark automatizado en ambos equipos ($N = 150$ ejecuciones en el PC-A y $N = 210$ en el PC-B), se ha alcanzado una tasa global de validez del 100\% (360/360 ejecuciones válidas, generando todas ellas exactamente los 200 tokens establecidos en \texttt{num\_predict}).
 
-La Tabla~\ref{tab:resumen_pca} recoge los estadísticos descriptivos globales (media, desviación típica muestral $\sigma$ y mediana) de velocidad de generación, latencia hasta el primer token (TTFT), ocupación real del modelo en memoria y uso medio de CPU para cada configuración evaluada en el PC-A, junto con los espacios preparados para incorporar los resultados del PC-B.
+La Tabla~\ref{tab:resumen_pca} recoge los estadísticos descriptivos globales (media, desviación típica muestral $\sigma$ y mediana) de velocidad de generación, latencia hasta el primer token (TTFT) y ocupación real del modelo en memoria para las doce configuraciones evaluadas en el PC-A y el PC-B.
 
 \begin{table}[h!]
     \centering
-    \small
-    \begin{tabularx}{\textwidth}{l l c c c c c}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.8cm} >{\arraybackslash}p{3.2cm} Y Y Y Y Y}
         \toprule
         \textbf{Config. (Equipo)} & \textbf{Modelo y Cuant.} & \textbf{Tokens/s} & \textbf{Mediana} & \textbf{TTFT Medio} & \textbf{TTFT Med.} & \textbf{Mem.} \\
          & \textbf{(Modo)} & \textbf{(Media $\pm \sigma$)} & \textbf{(tok/s)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(GB)} \\
@@ -706,7 +853,7 @@ Dado que el TTFT depende directamente del tamaño de la entrada, la Tabla~\ref{t
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabular}{llccccc}
+    \begin{tabularx}{\textwidth}{Y Y Y Y Y Y Y}
         \toprule
         \textbf{Config.} & \textbf{Prompt} & \textbf{Tokens} & \textbf{Tokens/s} & \textbf{TTFT Medio} & \textbf{TTFT Mediana} & \textbf{Prefill Medio} \\
          & & \textbf{entrada} & \textbf{(Media $\pm \sigma$)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(tok/s)} \\
@@ -731,7 +878,7 @@ Dado que el TTFT depende directamente del tamaño de la entrada, la Tabla~\ref{t
         B3 & P2 & $452{,}9$  & $3{,}12 \pm 0{,}14$  & $66\,300{,}1$  & $66\,083{,}3$  & $7{,}07$ \\
         B3 & P3 & $1678{,}5$ & $2{,}82 \pm 0{,}12$  & $249\,138{,}9$ & $250\,163{,}1$ & $6{,}80$ \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Desglose de rendimiento en el PC-A por longitud de \textit{prompt} ($N = 10$ por celda). \textit{Nota (*): En A1 y A3 sobre P3, las repeticiones 2--10 muestran reutilización interna de bloques en KV-cache tras la primera ejecución (véase Sección~\ref{sec:hallazgos}).}}
     \label{tab:desglose_prompts_pca}
 \end{table}
@@ -741,7 +888,7 @@ Dado que el TTFT depende directamente del tamaño de la entrada, la Tabla~\ref{t
     \begin{tikzpicture}
         \begin{axis}[
             ybar,
-            width=0.94\textwidth,
+            width=\textwidth,
             height=6.5cm,
             bar width=28pt,
             ylabel={\small\textbf{\color{PrimarySlate}Velocidad media (tokens/s)}},
@@ -790,11 +937,112 @@ Dado que el TTFT depende directamente del tamaño de la entrada, la Tabla~\ref{t
     \label{fig:vel_media_pca}
 \end{figure}
 
+\subsubsection{Análisis comparativo de los experimentos A, B y C}
+
+Una vez integradas las 210 ejecuciones válidas del PC-B con las 150 del PC-A (tasa global de validez del 100\%, 360/360 ejecuciones completadas generando exactamente 200 tokens), se analiza de forma sistemática el impacto del modelo, la cuantización y el hardware. En la auditoría de los datos en bruto se detectó en la configuración C1 del PC-B un reparto de 9 ejecuciones de P1, 11 de P2 y 10 de P3 debido a una pausa intermedia; se conservaron las 30 muestras reales tras comprobar que la media equilibrada ($5{,}527\text{ tok/s}$) difiere en solo $+0{,}17\%$ de la media directa ($5{,}518\text{ tok/s}$), sin afectar a ningún contraste.
+
+\paragraph{Experimento A (tamaño y familia del modelo).}
+Como muestra la Figura~\ref{fig:expA_modelos}, incrementar los parámetros bajo cuantización fija \texttt{Q4\_K\_M} reduce significativamente la velocidad en ambos equipos (prueba global de Kruskal-Wallis: $H = 74{,}74$, $p = 5{,}90 \times 10^{-17}$ en PC-A; $H = 79{,}12$, $p = 6{,}59 \times 10^{-18}$ en PC-B). Al pasar de Qwen 2.5 3B a Llama 3.1 8B la velocidad cae un $59{,}4\%$ en CPU ($10{,}61 \rightarrow 4{,}31\text{ tok/s}$) y un $45{,}8\%$ en GPU ($108{,}49 \rightarrow 58{,}79\text{ tok/s}$). Entre Llama 3.1 8B y Gemma 2 9B el descenso relativo es idéntico en ambas plataformas ($-23{,}8\%$). Frente al PC-A, la RTX 3060 multiplica la velocidad por $10{,}2\times$ en A1 y por $13{,}7\times$ en A2 y A3.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figuras/fig1_expA_modelos.pdf}
+    \caption{Experimento A: velocidad media ($\pm\sigma$) de los modelos 3B, 8B y 9B en Q4\_K\_M en PC-A (CPU) y PC-B (GPU RTX 3060, $N=30$).}
+    \label{fig:expA_modelos}
+\end{figure}
+
+\paragraph{Experimento B (nivel de cuantización).}
+La Figura~\ref{fig:expB_cuantizacion} sintetiza el compromiso entre velocidad y memoria en Llama 3.1 8B (Kruskal-Wallis: $H = 60{,}29$, $p = 8{,}11 \times 10^{-14}$ en PC-A; $H = 79{,}12$, $p = 6{,}59 \times 10^{-18}$ en PC-B). Pasar de \texttt{Q4\_K\_M} a \texttt{Q5\_K\_M} conlleva una penalización contenida y consistente ($-11{,}9\%$ en CPU y $-11{,}8\%$ en GPU, con $\approx +0{,}7\text{ GB}$). Al pasar a \texttt{Q8\_0}, la memoria aumenta un $67\text{--}68\%$ y la velocidad desciende un $28{,}4\%$ en CPU ($3{,}08\text{ tok/s}$) y un $36{,}9\%$ en GPU ($37{,}12\text{ tok/s}$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figuras/fig2_expB_cuantizacion.pdf}
+    \caption{Experimento B: velocidad de generación (barras) y memoria ocupada (línea) según cuantización en Llama 3.1 8B.}
+    \label{fig:expB_cuantizacion}
+\end{figure}
+
+\paragraph{Experimento C (hardware y modos de ejecución).}
+Manteniendo constante \texttt{llama3.1:\allowbreak 8b-instruct-\allowbreak q4\_\allowbreak K\_\allowbreak M} (Figura~\ref{fig:expC_hardware}, Kruskal-Wallis $H = 111{,}18$, $p = 6{,}12 \times 10^{-24}$), la CPU de sobremesa del PC-B supera a la portátil del PC-A en un $+28{,}1\%$ ($4{,}31 \rightarrow 5{,}52\text{ tok/s}$). Descargar 16 capas a la GPU (modo híbrido C2, $49{,}7\%$ en VRAM) eleva la generación un $+51{,}4\%$ respecto a PC-B CPU ($8{,}35\text{ tok/s}$), mientras que alojar el $100\%$ en VRAM (A2 PC-B, $58{,}79\text{ tok/s}$) dispara el rendimiento en \textbf{7,04$\times$} frente al modo híbrido, \textbf{10,65$\times$} frente a PC-B CPU y \textbf{13,65$\times$} frente a PC-A CPU, reduciendo además drásticamente la dispersión relativa (CV del $1{,}7\%$ en GPU frente al $11{,}6\%$ en PC-A).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figuras/fig3_expC_hardware_boxplot.pdf}
+    \caption{Experimento C: velocidad media, \textit{speedup} respecto a PC-A CPU (izquierda) y distribución de muestras en escala logarítmica (derecha) en Llama 3.1 8B Q4\_K\_M.}
+    \label{fig:expC_hardware}
+\end{figure}
+
+\subsubsection{Contrastes estadísticos de hipótesis}
+
+Dado que cada bloque de $N=30$ combina tres longitudes de \textit{prompt} (desviándose de la normalidad en Shapiro-Wilk) y las varianzas difieren entre arquitecturas, se aplicaron de forma conjunta la prueba $t$ de Welch y la prueba no paramétrica $U$ de Mann-Whitney, corrigiendo los $p$-valores por familia de experimento mediante Holm-Bonferroni ($\alpha = 0{,}05$). Como recoge la Tabla~\ref{tab:pruebas_hipotesis}, las \textbf{15 comparaciones son estadísticamente significativas} ($p_{\text{Holm}} < 4 \times 10^{-4}$). Se verificó asimismo el contraste estratificado por longitud de \textit{prompt} ($N=10$) en el par más próximo (PC-A A2 vs.\ B2), manteniéndose la significación en P1 ($p = 6{,}37 \times 10^{-10}$), P2 ($p = 4{,}91 \times 10^{-10}$) y P3 ($p = 2{,}68 \times 10^{-4}$).
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabularx}{\textwidth}{L L L c c c c c c}
+        \toprule
+        \textbf{Exp.} & \textbf{Grupo 1} & \textbf{Grupo 2} & \textbf{Cambio} & \textbf{Factor} & \textbf{$t$ Welch} & \textbf{$p_{\text{Holm}}$ (Welch)} & \textbf{$p_{\text{Holm}}$ (M--W)} & \textbf{Sig.} \\
+        \midrule
+        Exp. A (PC-A) & A1 (Qwen 3B)  & A2 (Llama 8B)  & $-59{,}4\%$  & $0{,}41\times$  & $26{,}52$   & $4{,}59\times 10^{-26}$ & $6{,}04\times 10^{-11}$ & Sí \\
+        Exp. A (PC-A) & A2 (Llama 8B) & A3 (Gemma 9B)  & $-23{,}8\%$  & $0{,}76\times$  & $9{,}46$    & $9{,}58\times 10^{-13}$ & $4{,}57\times 10^{-9}$  & Sí \\
+        Exp. A (PC-B) & A1 (Qwen 3B)  & A2 (Llama 8B)  & $-45{,}8\%$  & $0{,}54\times$  & $64{,}84$   & $6{,}20\times 10^{-36}$ & $6{,}04\times 10^{-11}$ & Sí \\
+        Exp. A (PC-B) & A2 (Llama 8B) & A3 (Gemma 9B)  & $-23{,}8\%$  & $0{,}76\times$  & $44{,}02$   & $1{,}53\times 10^{-42}$ & $6{,}04\times 10^{-11}$ & Sí \\
+        \midrule
+        Exp. B (PC-A) & A2 (Q4\_K\_M) & B2 (Q5\_K\_M)  & $-11{,}9\%$  & $0{,}88\times$  & $4{,}67$    & $2{,}16\times 10^{-5}$  & $3{,}99\times 10^{-4}$  & Sí \\
+        Exp. B (PC-A) & A2 (Q4\_K\_M) & B3 (Q8\_0)     & $-28{,}4\%$  & $0{,}72\times$  & $12{,}22$   & $6{,}90\times 10^{-15}$ & $9{,}05\times 10^{-11}$ & Sí \\
+        Exp. B (PC-A) & B2 (Q5\_K\_M) & B3 (Q8\_0)     & $-18{,}8\%$  & $0{,}81\times$  & $9{,}37$    & $1{,}98\times 10^{-12}$ & $4{,}45\times 10^{-9}$  & Sí \\
+        Exp. B (PC-B) & A2 (Q4\_K\_M) & B2 (Q5\_K\_M)  & $-11{,}8\%$  & $0{,}88\times$  & $29{,}73$   & $1{,}35\times 10^{-35}$ & $9{,}06\times 10^{-11}$ & Sí \\
+        Exp. B (PC-B) & A2 (Q4\_K\_M) & B3 (Q8\_0)     & $-36{,}9\%$  & $0{,}63\times$  & $109{,}06$  & $3{,}77\times 10^{-50}$ & $9{,}06\times 10^{-11}$ & Sí \\
+        Exp. B (PC-B) & B2 (Q5\_K\_M) & B3 (Q8\_0)     & $-28{,}4\%$  & $0{,}72\times$  & $89{,}83$   & $1{,}04\times 10^{-51}$ & $9{,}06\times 10^{-11}$ & Sí \\
+        \midrule
+        Exp. C (HW)   & PC-A CPU (A2) & PC-B CPU (C1)  & $+28{,}1\%$  & $1{,}28\times$  & $-10{,}47$  & $9{,}83\times 10^{-15}$ & $1{,}51\times 10^{-10}$ & Sí \\
+        Exp. C (HW)   & PC-B CPU (C1) & PC-B Híb. (C2) & $+51{,}4\%$  & $1{,}51\times$  & $-22{,}24$  & $9{,}70\times 10^{-28}$ & $1{,}51\times 10^{-10}$ & Sí \\
+        Exp. C (HW)   & PC-B Híb. (C2)& PC-B GPU (A2)  & $+603{,}9\%$ & $7{,}04\times$  & $-239{,}48$ & $1{,}46\times 10^{-72}$ & $1{,}51\times 10^{-10}$ & Sí \\
+        Exp. C (HW)   & PC-B CPU (C1) & PC-B GPU (A2)  & $+965{,}4\%$ & $10{,}65\times$ & $-271{,}32$ & $2{,}10\times 10^{-63}$ & $1{,}51\times 10^{-10}$ & Sí \\
+        Exp. C (HW)   & PC-A CPU (A2) & PC-B GPU (A2)  & $+1265{,}1\%$& $13{,}65\times$ & $-267{,}44$ & $1{,}79\times 10^{-69}$ & $1{,}51\times 10^{-10}$ & Sí \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Contrastes de hipótesis sobre \textit{tokens/s} ($N=30$ por grupo) con corrección de Holm-Bonferroni por experimento ($\alpha = 0{,}05$).}
+    \label{tab:pruebas_hipotesis}
+\end{table}
+
+\subsubsection{Evolución del TTFT por longitud de prompt en PC-B}
+
+La Figura~\ref{fig:ttft_prompts} compara en escala logarítmica el TTFT mediano de Llama 3.1 8B frente a P1, P2 y P3 en ambos equipos, y la Tabla~\ref{tab:desglose_prompts_pcb} completa el desglose por \textit{prompt} para el PC-B (homóloga a la Tabla~\ref{tab:desglose_prompts_pca}). En P3 ($\sim 1\,678$ tokens), la GPU reduce la latencia inicial de $138{,}7\text{ s}$ (PC-A CPU) y $34{,}2\text{ s}$ (PC-B CPU) a $1{,}07\text{ s}$ ($p = 3{,}02 \times 10^{-11}$). Destaca que el modo híbrido C2, pese a su mejora moderada en generación, reduce el TTFT mediano un \textbf{89,6\%} frente a PC-B CPU ($8\,735{,}7 \rightarrow 904{,}8\text{ ms}$, $p = 7{,}04 \times 10^{-7}$). Además, en GPU el TTFT de Q4 y Q8 no difiere significativamente (Welch $p = 0{,}67$; M--W $p = 0{,}58$), al estar el \textit{prefill} dominado por cómputo paralelo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figuras/fig4_ttft_prompts.pdf}
+    \caption{Evolución del TTFT mediano (escala logarítmica) con la longitud del \textit{prompt} en Llama 3.1 8B.}
+    \label{fig:ttft_prompts}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{2.8pt}
+    \begin{tabularx}{\textwidth}{W{1.15} W{0.85} Z{1} Z{1} Z{1} Z{1} Z{1}}
+        \toprule
+        \textbf{Config. (Modo)} & \textbf{Prompt} & \textbf{Tok. in} & \textbf{Tokens/s ($\pm\sigma$)} & \textbf{TTFT Med. (ms)} & \textbf{TTFT Mediana (ms)} & \textbf{Prefill (tok/s)} \\
+        \midrule
+        A1 (GPU)  & P1 / P2 / P3 & $69 /\allowbreak 599 /\allowbreak 1026$ & $106{,}8 /\allowbreak 113{,}4 /\allowbreak 105{,}3$ & $85{,}6 /\allowbreak 374{,}2 /\allowbreak 78{,}8^*$ & $84{,}7 /\allowbreak 352{,}8 /\allowbreak 49{,}7^*$   & $1017 /\allowbreak 1952 /\allowbreak 34651^*$ \\
+        A2 (GPU)  & P1 / P2 / P3 & $48 /\allowbreak 452 /\allowbreak 1678$ & $59{,}1 /\allowbreak 59{,}4 /\allowbreak 57{,}8$    & $190{,}8 /\allowbreak 504{,}4 /\allowbreak 1078{,}6$& $168{,}1 /\allowbreak 491{,}6 /\allowbreak 1067{,}8$  & $373 /\allowbreak 1147 /\allowbreak 1652$ \\
+        A3 (GPU)  & P1 / P2 / P3 & $45 /\allowbreak 600 /\allowbreak 1027$ & $46{,}4 /\allowbreak 44{,}8 /\allowbreak 43{,}2$    & $559{,}5 /\allowbreak 916{,}4 /\allowbreak 555{,}2^*$& $372{,}7 /\allowbreak 820{,}6 /\allowbreak 520{,}5^*$ & $186 /\allowbreak 907 /\allowbreak 2519^*$ \\
+        B2 (GPU)  & P1 / P2 / P3 & $48 /\allowbreak 452 /\allowbreak 1678$ & $52{,}1 /\allowbreak 52{,}6 /\allowbreak 50{,}9$    & $213{,}7 /\allowbreak 468{,}8 /\allowbreak 1123{,}6$& $194{,}2 /\allowbreak 453{,}2 /\allowbreak 1114{,}2$  & $362 /\allowbreak 1109 /\allowbreak 1586$ \\
+        B3 (GPU)  & P1 / P2 / P3 & $47 /\allowbreak 453 /\allowbreak 1678$ & $37{,}4 /\allowbreak 37{,}5 /\allowbreak 36{,}5$    & $214{,}6 /\allowbreak 447{,}6 /\allowbreak 992{,}2$ & $226{,}0 /\allowbreak 428{,}2 /\allowbreak 980{,}7$   & $374 /\allowbreak 1156 /\allowbreak 1822$ \\
+        C1 (CPU)  & P1 / P2 / P3 & $48 /\allowbreak 452 /\allowbreak 1678$ & $5{,}93 /\allowbreak 5{,}65 /\allowbreak 5{,}00$    & $975 /\allowbreak 9185 /\allowbreak 34260$          & $954 /\allowbreak 8733 /\allowbreak 34187$            & $51{,}3 /\allowbreak 51{,}1 /\allowbreak 49{,}1$ \\
+        C2 (Híb.) & P1 / P2 / P3 & $47 /\allowbreak 452 /\allowbreak 1679$ & $8{,}88 /\allowbreak 8{,}60 /\allowbreak 7{,}57$    & $639 /\allowbreak 905 /\allowbreak 2806$            & $605 /\allowbreak 905 /\allowbreak 2802$              & $85{,}6 /\allowbreak 558{,}2 /\allowbreak 616{,}9$ \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Desglose compacto del rendimiento en el PC-B por longitud de \textit{prompt} ($N=10$, salvo C1 con 9/11/10). \textit{Nota (*): reutilización parcial de bloques KV-cache en P3 (Sección~\ref{sec:hallazgos}).}}
+    \label{tab:desglose_prompts_pcb}
+\end{table}
+
 % ==============================================================================
 % EXPERIMENTO A.1: SEGUNDA SERIE DE MEDICIONES Y ESTABILIDAD
 % ==============================================================================
 
-\subsection{EXPERIMENTO A.1. - Segunda serie de mediciones y estabilidad de Qwen 2.5 3B}
+\subsection{Experimento A.1. - segunda serie de mediciones y estabilidad de Qwen 2.5 3B}
 
 Tras la primera prueba preliminar, se ha realizado una serie experimental compuesta por diez iteraciones consecutivas con el objetivo de estudiar la estabilidad del rendimiento de Qwen 2.5 3B en el equipo PC-A.
 
@@ -809,7 +1057,7 @@ Los resultados obtenidos mediante las estadísticas detalladas de Ollama son los
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabular}{cccc}
+    \begin{tabularx}{\textwidth}{Y Y Y Y}
         \toprule
         \textbf{Iteración} &
         \textbf{Prompt eval count} &
@@ -827,7 +1075,7 @@ Los resultados obtenidos mediante las estadísticas detalladas de Ollama son los
         9  & 59  & 200 & 12,83 \\
         10 & 59  & 200 & 14,20 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Resultados de las diez iteraciones de la segunda serie experimental de Qwen 2.5 3B.}
 \end{table}
 
@@ -847,7 +1095,7 @@ Los resultados son los siguientes:
 
 \begin{table}[h!]
     \centering
-    \begin{tabular}{lr}
+    \begin{tabularx}{\textwidth}{L r}
         \toprule
         \textbf{Estadística} & \textbf{Resultado} \\
         \midrule
@@ -858,7 +1106,7 @@ Los resultados son los siguientes:
         Mediana & 13,97 tokens/s \\
         Desviación típica muestral & 0,70 tokens/s \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Estadísticas de velocidad de generación correspondientes a las iteraciones 2-10.}
 \end{table}
 
@@ -876,11 +1124,16 @@ No se aprecia una disminución progresiva de la velocidad de generación conform
 
 La siguiente figura representa la velocidad de generación registrada en cada una de las diez ejecuciones.
 
-\begin{figure}[h!]
+\begin{figure}[htbp]
     \centering
-   % \includegraphics[width=0.90\textwidth]{grafica_segunda_serie.png}
+    \includegraphics[
+        width=0.90\textwidth,
+        height=3.4cm,
+        keepaspectratio
+    ]{figuras/fig6_segunda_serie.pdf}
+
     \caption{Evolución de la velocidad de generación de Qwen 2.5 3B durante las diez iteraciones de la segunda serie experimental.}
-    %\label{fig:segunda_serie_velocidad}
+    \label{fig:segunda_serie_velocidad}
 \end{figure}
 
 Como puede observarse en los datos, la velocidad oscila entre 12,34 y 14,44 tokens por segundo durante el conjunto de las diez iteraciones.
@@ -897,7 +1150,7 @@ Los resultados medios obtenidos son:
 
 \begin{table}[h!]
     \centering
-    \begin{tabular}{lr}
+    \begin{tabularx}{\textwidth}{L r}
         \toprule
         \textbf{Métrica} & \textbf{Resultado} \\
         \midrule
@@ -906,7 +1159,7 @@ Los resultados medios obtenidos son:
         Tiempo total más rápido & 13,96 s (iteración 7) \\
         Tiempo total más lento & 16,04 s (iteración 4) \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Tiempos de ejecución de las iteraciones 2-10.}
 \end{table}
 
@@ -944,7 +1197,7 @@ Se recomienda conservar estos resultados como una segunda prueba independiente y
 
 No se considera necesario repetir inmediatamente las diez mediciones. Antes conviene comprobar si la diferencia de la primera ejecución está relacionada con la inicialización del entorno, el estado de la caché o la configuración de la sesión.
 
-\subsection{Consumo de Memoria (RAM/VRAM) y Uso de Procesador}
+\subsection{Consumo de memoria (RAM/VRAM) y uso de procesador}
 \label{sec:recursos_hardware}
 
 La Tabla~\ref{tab:recursos_pca} sintetiza el consumo de recursos registrado en el PC-A mediante la API interna de Ollama (\texttt{/api/ps}) y el hilo de monitorización del sistema operativo (\texttt{psutil}).
@@ -952,7 +1205,7 @@ La Tabla~\ref{tab:recursos_pca} sintetiza el consumo de recursos registrado en e
 \begin{table}[h!]
     \centering
     \small
-    \begin{tabular}{lccccc}
+    \begin{tabularx}{\textwidth}{Y L Y Y Y Y}
         \toprule
         \textbf{Config.} & \textbf{Modelo} & \textbf{Mem. Modelo} & \textbf{Tiempo Carga} & \textbf{CPU Uso} & \textbf{Modelo} \\
          & & \textbf{(\texttt{/api/ps}, GB)} & \textbf{Calent. (s)} & \textbf{Medio (\%)} & \textbf{en GPU (\%)} \\
@@ -963,7 +1216,7 @@ La Tabla~\ref{tab:recursos_pca} sintetiza el consumo de recursos registrado en e
         B2 (PC-A) & \texttt{llama3.1:8b} (Q5\_K\_M) & $5{,}71$ & $7{,}53$  & $67{,}0\%$ & $0\%$ \\
         B3 (PC-A) & \texttt{llama3.1:8b} (Q8\_0)   & $8{,}32$ & $11{,}82$ & $67{,}4\%$ & $0\%$ \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \caption{Consumo de memoria, tiempo de carga inicial en frío y utilización de CPU en el PC-A.}
     \label{tab:recursos_pca}
 \end{table}
@@ -972,24 +1225,52 @@ El análisis de estos indicadores hardware revela tres aspectos técnicos releva
 
 \begin{itemize}
     \item \textbf{Ocupación real en RAM y viabilidad:} En todos los casos el porcentaje descargado en GPU fue del \textbf{0\%}, confirmando que la GPU integrada Intel Iris Xe no interviene en la inferencia. La huella de memoria reportada por \texttt{/api/ps} oscila entre $1{,}95\text{ GB}$ (A1) y $8{,}32\text{ GB}$ (B3). Aunque los $15{,}7\text{ GB}$ utilizables del PC-A permiten alojar incluso la variante Q8\_0 sin provocar paginación en disco (\textit{swapping}), esta última consume por sí sola el $53\%$ de toda la RAM física del sistema.
-    \item \textbf{Arquitectura multiproceso de Ollama:} En los registros brutos, la métrica \texttt{ram\_ollama\_pico\_mib} asociada al proceso principal \texttt{ollama.exe} se mantiene entre $47{,}8$ y $96{,}4\text{ MiB}$. Esto se debe a que el binario gestor delega la ejecución en un subproceso independiente del \textit{runner} (\texttt{llama-server} / \texttt{ollama\_llama\_server}), por lo que la métrica \texttt{memoria\_modelo\_gb} obtenida desde \texttt{/api/ps} constituye el indicador fiel del consumo real de tensores y \textit{KV cache}.
-    \item \textbf{Saturación parcial de núcleos en CPU híbrida:} El uso medio de CPU se sitúa entre el $60{,}2\%$ (A1) y el $69{,}0\%$ (A3). El procesador Intel Core i7-1255U posee una arquitectura híbrida de 10 núcleos físicos (2 núcleos de rendimiento P-cores y 8 núcleos de eficiencia E-cores, 12 hilos en total). El motor \texttt{llama.cpp} ajusta el número de hilos de cómputo al número de núcleos físicos evitando el \textit{hyper-threading} en los P-cores, lo que explica que el porcentaje global del sistema se estabilice alrededor del $60\text{--}70\%$ mientras los núcleos activos trabajan al máximo de su capacidad.
+    \item \textbf{Arquitectura multiproceso de Ollama:} En los registros brutos, la métrica \texttt{ram\_\allowbreak ollama\_\allowbreak pico\_\allowbreak mib} asociada al proceso principal \texttt{ollama.exe} se mantiene entre $47{,}8$ y $96{,}4\text{ MiB}$. Esto se debe a que el binario gestor delega la ejecución en un subproceso independiente del \textit{runner} (\texttt{llama-server} / \texttt{ollama\_llama\_server}), por lo que la métrica \texttt{memoria\_\allowbreak modelo\_\allowbreak gb} obtenida desde \texttt{/api/ps} constituye el indicador fiel del consumo real de tensores y \textit{KV cache}.
+    \item \textbf{Saturación parcial de núcleos en CPU híbrida:} El uso medio de CPU se sitúa entre el $60{,}2\%$ (A1) y el $69{,}0\%$ (A3). El procesador Intel Core i7-1255U posee una arquitectura híbrida de 10 núcleos físicos (2 núcleos de rendimiento P-cores y 8 núcleos de eficiencia E-cores, 12 hilos en total). El motor \texttt{llama.\allowbreak cpp} ajusta el número de hilos de cómputo al número de núcleos físicos evitando el \textit{hyper-threading} en los P-cores, lo que explica que el porcentaje global del sistema se estabilice alrededor del $60\text{--}70\%$ mientras los núcleos activos trabajan al máximo de su capacidad.
 \end{itemize}
 
-% Espacio reservado para insertar las gráficas comparativas una vez integrados PC-A y PC-B:
-% \begin{figure}[h!]
-%     \centering
-%     \includegraphics[width=0.92\textwidth]{comparativa_tokens_s.png}
-%     \caption{Comparativa de velocidad de generación (tokens/s) entre PC-A y PC-B por configuración.}
-%     \label{fig:comp_tokens}
-% \end{figure}
+Para completar el análisis de recursos en la arquitectura con GPU dedicada, la Tabla~\ref{tab:recursos_pcb} recoge las métricas de memoria, carga inicial en frío, utilización y temperatura de la RTX 3060 en el PC-B.
+
+\begin{table}[htbp]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{W{1.2} W{1.2} Z{0.933333} Z{0.933333} Z{0.933333} Z{0.933333} Z{0.933333} Z{0.933333}}
+        \toprule
+        \textbf{Config.} & \textbf{Modelo (Modo)} & \textbf{Mem. Mod.} & \textbf{VRAM Pico} & \textbf{Carga Frío} & \textbf{GPU Uso} & \textbf{Temp. Máx.} & \textbf{Modelo en} \\
+        & & \textbf{(\texttt{/api/ps}, GB)} & \textbf{(MiB)} & \textbf{(s)} & \textbf{(\%)} & \textbf{($^\circ$C)} & \textbf{GPU (\%)} \\
+        \midrule
+        A1 (PC-B) & \texttt{qwen2.5:3b} Q4 (GPU)   & $1{,}94$ & $3\,036$ & $39{,}38$ & $74{,}7$ & $65{,}0$ & $100{,}0$ \\
+        A2 (PC-B) & \texttt{llama3.1:8b} Q4 (GPU) & $4{,}67$ & $5\,730$ & $51{,}87$ & $86{,}0$ & $68{,}0$ & $100{,}0$ \\
+        A3 (PC-B) & \texttt{gemma2:9b} Q4 (GPU)   & $5{,}80$ & $7\,246$ & $64{,}72$ & $83{,}6$ & $69{,}0$ & $100{,}0$ \\
+        B2 (PC-B) & \texttt{llama3.1:8b} Q5 (GPU) & $5{,}36$ & $6\,445$ & $47{,}24$ & $86{,}9$ & $69{,}0$ & $100{,}0$ \\
+        B3 (PC-B) & \texttt{llama3.1:8b} Q8 (GPU) & $7{,}79$ & $8\,929$ & $61{,}39$ & $90{,}0$ & $71{,}0$ & $100{,}0$ \\
+        C1 (PC-B) & \texttt{llama3.1:8b} Q4 (CPU) & $4{,}95$ & $999$    & $76{,}11$ & $0{,}5$  & $42{,}0$ & $0{,}0$   \\
+        C2 (PC-B) & \texttt{llama3.1:8b} Q4 (Híb.)& $4{,}98$ & $3\,644$ & $38{,}24$ & $30{,}5$ & $67{,}0$ & $49{,}7$  \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Consumo de memoria, carga inicial en frío y telemetría de GPU en el PC-B (ejecutado en WSL2 con Ollama v0.40.17).}
+    \label{tab:recursos_pcb}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Viabilidad en 12~GB de VRAM y estabilidad térmica:} todas las configuraciones GPU caben holgadamente en los 12~GB de la RTX 3060; incluso \texttt{Q8\_0} alcanza un pico de $8\,929\text{ MiB}$ ($\approx 8{,}72\text{ GiB}$ incluyendo el contexto CUDA), dejando más de 3~GiB libres. La utilización de GPU oscila entre $74{,}7\%$ (A1) y $90{,}0\%$ (B3) con temperaturas máximas controladas ($65\text{--}71^\circ\text{C}$), descartando estrangulamiento térmico.
+    \item \textbf{Efecto del entorno WSL2:} en el PC-B, al ejecutarse el \textit{benchmark} bajo WSL2 sin el paquete \texttt{psutil}, las métricas de uso de CPU desde Python figuran a cero (monitorizándose íntegramente la memoria y GPU mediante \texttt{/api/ps} y \texttt{nvidia-smi}). Además, la sobrecarga de E/S en WSL2 eleva los tiempos de carga en frío ($38{,}2\text{--}76{,}1\text{ s}$ frente a $3{,}7\text{--}11{,}8\text{ s}$ en PC-A), reforzando la pertinencia del calentamiento previo.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figuras/fig5_ancho_banda_gpu.pdf}
+    \caption{Validación del modelo de ancho de banda efectivo ($\text{tokens/s} \times \text{Mem. modelo}$) frente al techo teórico GDDR6 de la RTX 3060 (360~GB/s).}
+    \label{fig:bw_gpu}
+\end{figure}
 
 % ==============================================================================
 % BLOQUE 6: DISCUSIÓN
 % ==============================================================================
 \section{Discusión}
 
-\subsection{Evaluación del Compromiso Rendimiento-Precisión}
+\subsection{Evaluación del compromiso rendimiento-precisión}
 
 Los resultados obtenidos en el PC-A permiten evaluar de forma empírica el equilibrio entre velocidad de respuesta, consumo de memoria y capacidad del modelo en un portátil sin GPU dedicada:
 
@@ -999,9 +1280,9 @@ Los resultados obtenidos en el PC-A permiten evaluar de forma empírica el equil
     \item \textbf{Modelos compactos (3B) frente a modelos medianos (8B--9B):} En ausencia de aceleración gráfica, \texttt{qwen2.5:3b} en Q4\_K\_M ($10{,}61\text{ tok/s}$ de media y $11{,}92\text{ tok/s}$ en \textit{prompts} cortos) es la única configuración del PC-A que proporciona una experiencia conversacional fluida en tiempo real, triplicando la velocidad de Gemma 2 9B ($3{,}28\text{ tok/s}$).
 \end{itemize}
 
-\textit{[Pendiente de completar tras las pruebas del PC-B: contraste de este compromiso cuando los pesos residen en los $12\text{ GB}$ de VRAM GDDR6 de la RTX 3060, donde la cuantización Q8\_0 cabe íntegramente en memoria gráfica sin penalizar drásticamente la latencia.]}
+\textbf{Contraste en GPU dedicada (PC-B con RTX 3060 de 12~GB):} cuando el modelo reside íntegramente en VRAM GDDR6, el compromiso cambia de forma radical. La variante \texttt{Q8\_0} de Llama 3.1 8B ($7{,}79\text{ GB}$) cabe sobradamente en los 12~GB disponibles y mantiene 37,12~tok/s (más del doble del umbral de lectura humana) con un TTFT mediano de $428{,}2\text{ ms}$, sin penalización significativa de latencia respecto a \texttt{Q4\_K\_M}. Asimismo, incluso Gemma 2 9B alcanza $44{,}81\text{ tok/s}$, eliminando la necesidad de renunciar a modelos medianos o a mayores precisiones (\texttt{Q5\_K\_M}/\texttt{Q8\_0}) cuando se dispone de VRAM suficiente.
 
-\subsection{Cuellos de Botella del Hardware y Hallazgos}
+\subsection{Cuellos de botella del hardware y hallazgos}
 \label{sec:hallazgos}
 
 \paragraph{Limitación por ancho de banda de memoria.}
@@ -1013,36 +1294,43 @@ Aunque los \textit{prompts} P2 y P3 contienen exactamente el mismo texto en toda
 \paragraph{Reutilización parcial de bloques en KV-cache (comportamiento de P3 en A1 y A3).}
 Un hallazgo técnico especialmente relevante surge al analizar la distribución del TTFT en el \textit{prompt} largo (P3). Mientras que en Llama 3.1 (A2, B2 y B3) el TTFT crece de manera prácticamente lineal con la longitud de entrada (pasando en A2 de $4{,}45\text{ s}$ en P1 a $34{,}41\text{ s}$ en P2 y $138{,}39\text{ s}$ en P3), en \texttt{qwen2.5:3b} (A1) y \texttt{gemma2:9b} (A3) se observa una marcada asimetría: únicamente la primera ejecución de P3 requiere el procesamiento completo del \textit{prefill} ($25{,}46\text{ s}$ en A1 y $101{,}80\text{ s}$ en A3), mientras que las nueve repeticiones restantes caen a medianas de $2{,}32\text{ s}$ y $3{,}12\text{ s}$ respectivamente.
 
-Este fenómeno se explica por las optimizaciones de gestión de contexto implementadas en las versiones recientes del \textit{runner} \texttt{llama.cpp} integrado en Ollama. Aunque cada petición incorpora un prefijo aleatorio distinto (\texttt{[Solicitud ...]}) que invalida la coincidencia exacta desde el token 0, el motor conserva en la ranura activa de memoria los bloques de atención correspondientes al cuerpo extenso de registros del servidor cuando el nuevo \textit{prompt} comparte la mayor parte de su secuencia con la petición inmediatamente anterior de la misma longitud, recomputando únicamente el segmento inicial modificado. Documentar este comportamiento evita interpretar erróneamente la mediana del TTFT en P3 como velocidad bruta de \textit{prefill} desde cero y pone de manifiesto el impacto real de las técnicas modernas de caché de contexto en motores locales.
+Este fenómeno se explica por las optimizaciones de gestión de contexto implementadas en las versiones recientes del \textit{runner} \texttt{llama.\allowbreak cpp} integrado en Ollama. Aunque cada petición incorpora un prefijo aleatorio distinto (\texttt{[Solicitud ...]}) que invalida la coincidencia exacta desde el token 0, el motor conserva en la ranura activa de memoria los bloques de atención correspondientes al cuerpo extenso de registros del servidor cuando el nuevo \textit{prompt} comparte la mayor parte de su secuencia con la petición inmediatamente anterior de la misma longitud, recomputando únicamente el segmento inicial modificado. Documentar este comportamiento evita interpretar erróneamente la mediana del TTFT en P3 como velocidad bruta de \textit{prefill} desde cero y pone de manifiesto el impacto real de las técnicas modernas de caché de contexto en motores locales.
+
+\paragraph{Validación del ancho de banda en GPU y paradoja del modo híbrido (PC-B).}
+En la RTX 3060 (techo teórico de $360\text{ GB/s}$ GDDR6), el ancho de banda efectivo estimado mediante la Ecuación~\ref{eq:cota} alcanza entre $210{,}8\text{ GB/s}$ ($58{,}6\%$ en A1) y $289{,}3\text{ GB/s}$ (80,3\% en B3, Figura~\ref{fig:bw_gpu}), confirmando el dominio del ancho de banda y una mayor amortización de la sobrecarga de \textit{kernels} CUDA en modelos más grandes. En contraste, el modo híbrido C2 ($49{,}7\%$ en VRAM) solo incrementa los \textit{tokens/s} un $+51{,}4\%$ frente a PC-B CPU ($5{,}52 \rightarrow 8{,}35\text{ tok/s}$, $7{,}04\times$ más lento que GPU completa y con solo $30{,}5\%$ de uso de GPU): al ejecutarse las 33 capas de forma secuencial en cada token, las capas en CPU y el bus PCIe imponen el cuello de botella dominante (Ley de Amdahl), aunque en \textit{prefill} sí logra recortar el TTFT mediano un $89{,}6\%$.
+
+\paragraph{Confirmación de la reutilización de KV-cache en PC-B.}
+El fenómeno detectado en P3 sobre A1 y A3 en el PC-A se reprodujo igualmente en el PC-B: solo la primera ejecución de P3 realizó el \textit{prefill} íntegro ($368{,}9\text{ ms}$ en A1 y $1\,127{,}8\text{ ms}$ en A3), cayendo las nueve repeticiones restantes a medianas de $49{,}3\text{ ms}$ y $497{,}6\text{ ms}$, mientras que en todas las variantes de Llama 3.1 el TTFT escaló de forma estable.
 
 % ==============================================================================
 % BLOQUE 7: CONCLUSIONES Y BIBLIOGRAFÍA
 % ==============================================================================
-\section{Conclusiones y Bibliografía}
+\section{Conclusiones y bibliografía}
 
-\subsection{Conclusiones y Configuración Recomendada}
+\subsection{Conclusiones y configuración recomendada}
 
-A partir de las 150 mediciones ejecutadas en el PC-A (a la espera de incorporar las 210 ejecuciones del PC-B para cerrar la comparativa inter-arquitectura), se establecen las siguientes conclusiones y recomendaciones prácticas:
+A partir de las 360 mediciones válidas ejecutadas en el PC-A (150) y el PC-B (210), se establecen las siguientes conclusiones y recomendaciones prácticas:
 
 \begin{enumerate}
     \item \textbf{Dominio del ancho de banda de memoria en CPU:} En equipos sin GPU dedicada compatible con CUDA/ROCm, la inferencia local recae íntegramente en la CPU y está estrictamente acotada por el ancho de banda de la memoria RAM principal. La velocidad de generación escala de forma inversamente proporcional al tamaño en gigabytes del modelo cargado.
     \item \textbf{Recomendación para portátiles con 16 GB de RAM sin GPU dedicada (perfil PC-A):}
     \begin{itemize}
-        \item Para \textbf{interacción en tiempo real y baja latencia}, se recomienda utilizar modelos compactos de 3B--4B parámetros cuantizados en \textbf{Q4\_K\_M} (como \texttt{qwen2.5:3b}, que supera los $10\text{ tok/s}$ con un consumo inferior a $2\text{ GB}$).
-        \item Para \textbf{tareas asíncronas de mayor complejidad} donde prime la calidad sobre la inmediatez, el límite práctico se sitúa en modelos de 8B cuantizados en \textbf{Q4\_K\_M} o \textbf{Q5\_K\_M} ($3{,}8\text{--}4{,}3\text{ tok/s}$). Se desaconseja el uso de cuantizaciones Q8\_0 en CPU debido a la severa penalización en el TTFT.
+        \item Para \textbf{interacción en tiempo real y baja latencia}, se recomienda utilizar modelos compactos de 3B--4B parámetros cuantizados en Q4\_K\_M (como \texttt{qwen2.5:3b}, que supera los $10\text{ tok/s}$ con un consumo inferior a $2\text{ GB}$).
+        \item Para \textbf{tareas asíncronas de mayor complejidad} donde prime la calidad sobre la inmediatez, el límite práctico se sitúa en modelos de 8B cuantizados en Q4\_K\_M o Q5\_K\_M ($3{,}8\text{--}4{,}3\text{ tok/s}$). Se desaconseja el uso de cuantizaciones Q8\_0 en CPU debido a la severa penalización en el TTFT.
     \end{itemize}
-    \item \textbf{Recomendación para equipos con GPU dedicada (perfil PC-B):} \textit{[Completar tras ejecutar \texttt{benchmark\_ollama.py --equipo PC-B} con el análisis de aceleración CUDA en la RTX 3060 de 12 GB y la comparativa frente al modo híbrido C2.]}
+    \item \textbf{Jerarquía de impacto y recomendación para equipos con GPU dedicada (perfil PC-B):} los 15 contrastes realizados ($p_{\text{Holm}} < 0{,}001$) confirman el orden de influencia hardware (hasta 13,65$\times$) $>$ tamaño del modelo (hasta 2,5$\times$) $>$ cuantización (1,13$\times$--1,58$\times$). En equipos con 8--12~GB de VRAM, se recomienda ejecutar modelos de 8B--9B en Q5\_K\_M o Q8\_0 alojados al 100\% en VRAM ($37\text{--}59\text{ tok/s}$ y TTFT $<0{,}6\text{ s}$). Si un modelo amenaza con desbordar la VRAM, resulta preferible bajar a Q4\_K\_M antes que recurrir al modo híbrido CPU+GPU, que reduce la velocidad de generación hasta un factor de $7\times$.
 \end{enumerate}
 
-\subsection{Limitaciones y Trabajos Futuros}
+\subsection{Limitaciones y trabajos futuros}
 
 \begin{itemize}
     \item \textbf{Evaluación cuantitativa frente a cualitativa:} El estudio mide métricas de rendimiento computacional (velocidad de generación, latencia inicial y huella de memoria), sin evaluar mediante baterías de referencia (\textit{benchmarks} de razonamiento o perplejidad) la degradación semántica introducida al pasar de Q8\_0 a Q4\_K\_M.
     \item \textbf{Ventana de contexto acotada:} Todas las pruebas se han ejecutado con \texttt{num\_ctx = 2048}. En escenarios reales de generación aumentada por recuperación (RAG) con contextos de $8\,192$ o $32\,768$ tokens, el crecimiento cuadrático del cálculo de atención en el \textit{prefill} y el tamaño de la \textit{KV cache} cobrarán mayor protagonismo.
-    \item \textbf{Trabajos futuros:} Ampliar la comparativa evaluando motores alternativos con procesamiento por lotes (\textit{continuous batching}) como vLLM o ejecuciones nativas de \texttt{llama.cpp} mediante \texttt{llama-bench}, así como estudiar el impacto energético (vatios por token generado) entre arquitecturas portátiles y de sobremesa.
+    \item \textbf{Trabajos futuros:} Ampliar la comparativa evaluando motores alternativos con procesamiento por lotes (\textit{continuous batching}) como vLLM o ejecuciones nativas de \texttt{llama.\allowbreak cpp} mediante \texttt{llama-bench}, así como estudiar el impacto energético (vatios por token generado) entre arquitecturas portátiles y de sobremesa.
+    \item \textbf{Diferencias de entorno entre equipos:} el PC-B se ejecutó sobre WSL2 con Ollama v0.40.17 sin \texttt{psutil} (impidiendo muestrear el uso de CPU y elevando la carga inicial en frío), y la configuración C1 presentó un reparto 9/11/10 por \textit{prompt} con impacto despreciable ($+0{,}17\%$) sobre la velocidad media.
 \end{itemize}
 
-\subsection{Bibliografía y Declaración de Uso de IA}
+\subsection{Bibliografía y declaración de uso de IA}
 
 \begin{thebibliography}{9}
     \bibitem{ollama}
@@ -1062,6 +1350,6 @@ A partir de las 150 mediciones ejecutadas en el PC-A (a la espera de incorporar 
 \end{thebibliography}
 
 \paragraph{Declaración de uso de herramientas de Inteligencia Artificial y reproducibilidad.}
-Durante la elaboración de este trabajo se han empleado asistentes basados en modelos de lenguaje como apoyo en la estructuración del script de automatización en Python (\texttt{benchmark\_ollama.py}), el procesamiento estadístico de los registros CSV y la revisión de estilo de la memoria en \LaTeX{}. La ejecución experimental, la verificación de integridad de los datos y el análisis crítico de los resultados han sido realizados íntegramente por los autores. Todos los datos en bruto (\texttt{datos\_brutos.csv}, \texttt{calentamientos.csv} y \texttt{sistema.json}) junto con el código fuente de medición se adjuntan en el material complementario de la entrega.
+Durante la elaboración de este trabajo se han empleado asistentes basados en modelos de lenguaje (como Claude, ChatGPT y Gemini) como apoyo en la estructuración del script de automatización en Python (\texttt{benchmark\_ollama.py} y \texttt{analisis\_resultados.py}), el procesamiento estadístico de los registros CSV y la revisión de estilo de la memoria en \LaTeX{}. La ejecución experimental, la verificación de integridad de los datos y el análisis crítico de los resultados han sido realizados íntegramente por los autores. Todos los datos en bruto (\texttt{datos\_brutos.csv}, \texttt{calentamientos.csv} y \texttt{sistema.json}) junto con el código fuente de medición se adjuntan en el material complementario de la entrega.
 
 \end{document}

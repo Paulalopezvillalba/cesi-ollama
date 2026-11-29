@@ -608,6 +608,58 @@ def fig5_ancho_banda(res_idx: pd.DataFrame, dir_figs: Path) -> None:
     guardar_fig(fig, "fig5_ancho_banda_gpu", dir_figs)
 
 
+def fig6_segunda_serie(dir_figs: Path) -> None:
+    """
+    FIGURA 6: Evolución de la velocidad de generación
+    de Qwen 2.5 3B durante las diez iteraciones.
+    """
+
+    iteraciones = np.arange(1, 11)
+
+    # Valores registrados en la Tabla 15 del informe.
+    velocidades = np.array([
+        12.34, 13.07, 14.30, 12.57, 13.97,
+        14.25, 14.44, 13.71, 12.83, 14.20
+    ], dtype=float)
+
+    fig, ax = plt.subplots(figsize=(8.8, 2.0))
+
+    ax.plot(
+        iteraciones,
+        velocidades,
+        color=PRIMARY_SLATE,
+        linewidth=1.5,
+        marker="o",
+        markersize=4.5,
+        markerfacecolor=ACCENT_TEAL,
+        markeredgecolor=PRIMARY_SLATE
+    )
+
+    ax.set_xlabel("Iteración")
+    ax.set_ylabel("Velocidad de generación (tokens/s)")
+
+    ax.set_xlim(1, 10)
+    ax.set_ylim(0, 15)
+
+    ax.set_xticks(iteraciones)
+    ax.set_yticks(np.arange(0, 16, 3))
+
+    ax.grid(
+        True,
+        which="major",
+        linestyle="--",
+        color="#94A3B8",
+        alpha=0.35
+    )
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    fig.tight_layout()
+
+    guardar_fig(fig, "fig6_segunda_serie", dir_figs)
+
+
 def generar_graficas(df: pd.DataFrame, res: pd.DataFrame, dir_figs: Path) -> None:
     res_idx = res.set_index(["equipo", "config"]).sort_index()
     n_txt = texto_n(res)
@@ -616,6 +668,7 @@ def generar_graficas(df: pd.DataFrame, res: pd.DataFrame, dir_figs: Path) -> Non
     fig3_experimento_c(df, res_idx, n_txt, dir_figs)
     fig4_ttft_prompts(df, dir_figs)
     fig5_ancho_banda(res_idx, dir_figs)
+    fig6_segunda_serie(dir_figs)
 
 
 # ======================================================================
