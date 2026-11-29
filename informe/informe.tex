@@ -90,7 +90,7 @@
 \pagestyle{fancy}
 \setlength{\headwidth}{\textwidth}
 \fancyhf{}
-\fancyhead[L]{\parbox[b]{0.72\textwidth}{\raggedright\footnotesize\color{gray}Estudio Experimental de Rendimiento de IA en Local (Ollama)}}
+\fancyhead[L]{\parbox[b]{0.72\textwidth}{\raggedright\footnotesize\color{gray}Estudio experimental de rendimiento de IA en local}}
 \fancyhead[R]{\parbox[b]{0.20\textwidth}{\raggedleft\footnotesize\color{gray}CESI 2026}}
 \fancyfoot[C]{\small\color{gray}Página \thepage\ de \pageref{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -99,7 +99,7 @@
 % Mantener el mismo encabezado y pie en páginas de estilo plain (p. ej., índice).
 \fancypagestyle{plain}{%
     \fancyhf{}
-    \fancyhead[L]{\parbox[b]{0.72\textwidth}{\raggedright\footnotesize\color{gray}Estudio Experimental de Rendimiento de IA en Local (Ollama)}}
+    \fancyhead[L]{\parbox[b]{0.72\textwidth}{\raggedright\footnotesize\color{gray}Estudio experimental de rendimiento de IA en local}}
     \fancyhead[R]{\parbox[b]{0.20\textwidth}{\raggedleft\footnotesize\color{gray}CESI 2026}}
     \fancyfoot[C]{\small\color{gray}Página \thepage\ de \pageref{LastPage}}
     \renewcommand{\headrulewidth}{0.4pt}
@@ -297,7 +297,7 @@ Los LLM actuales son redes \textit{Transformer} de tipo \textit{decoder}, formad
 
 En la práctica se alcanza una fracción de esta cota, ya que intervienen también el cálculo, la lectura de la KV cache y el sistema operativo.
 
-Además de los pesos, el modelo almacena la \textbf{KV cache}, que guarda las claves y valores de los tokens ya procesados para no recalcularlos. Su tamaño crece linealmente con la ventana de contexto:
+Además de los pesos, el modelo almacena la \textbf{KV cache}, que guarda las claves y valores de los tokens ya procesados para no recalcularlos. Su tamaño crece linealmente con la ventana de contexto\cite{kwon2023}:
 
 \begin{equation}
     \text{KV} = 2 \cdot L \cdot n_{kv} \cdot d_{h} \cdot n_{ctx} \cdot b
@@ -326,7 +326,7 @@ donde $L$ es el número de capas, $n_{kv}$ el número de cabezas de clave/valor,
 
 \subsection{Motores de inferencia: Ollama y llama.cpp}
 
-\textbf{llama.cpp} es un motor de inferencia escrito en C/C++ que ejecuta modelos en formato \textbf{GGUF}. Sus principales características son:
+\textbf{llama.cpp} es un motor de inferencia escrito en C/C++ que ejecuta modelos en formato GGUF\cite{llamacpp}. Sus principales características son:
 
 \begin{itemize}
     \item \textbf{Formato GGUF:} fichero único con cabecera, metadatos (arquitectura, \textit{tokenizer}) y tensores ya cuantizados, cargable mediante proyección en memoria (\texttt{mmap}).
@@ -334,7 +334,7 @@ donde $L$ es el número de capas, $n_{kv}$ el número de cabezas de clave/valor,
     \item \textbf{Aceleración por GPU:} soporte de varios \textit{backends} (CUDA para NVIDIA, Metal para Apple, Vulkan, entre otros) y posibilidad de repartir capas entre GPU y CPU cuando el modelo no cabe entero en VRAM.
 \end{itemize}
 
-\textbf{Ollama:} es un servicio local que gestiona el ciclo de vida de los modelos (descarga, almacenamiento y carga en memoria) y expone una API REST sencilla. La inferencia propiamente dicha se delega en un \textit{runner}; en las pruebas de este trabajo, \texttt{ollama ps} indicó que el \textit{runner} utilizado era \texttt{llamacpp}. Ollama decide automáticamente cuántas capas se descargan a la GPU según la memoria disponible, y devuelve en cada respuesta métricas de duración y número de tokens que se emplean como fuente de datos del benchmark.
+\textbf{Ollama} es un servicio local que gestiona el ciclo de vida de los modelos (descarga, almacenamiento y carga en memoria) y expone una API REST sencilla\cite{ollama}. La inferencia propiamente dicha se delega en un \textit{runner}; en las pruebas de este trabajo, \texttt{ollama ps} indicó que el \textit{runner} utilizado era \texttt{llamacpp}. Ollama decide automáticamente cuántas capas se descargan a la GPU según la memoria disponible, y devuelve en cada respuesta métricas de duración y número de tokens que se emplean como fuente de datos del benchmark.
 
 Por simplicidad y reproducibilidad, el estudio se centra en Ollama como motor de inferencia, dejando llama.cpp directo como comparativa secundaria.
 
@@ -430,7 +430,7 @@ La selección también tiene en cuenta las limitaciones del equipo, que dispone 
 
 \subsection{Fundamentos de la cuantización (Q4, Q5 y Q8)}
 
-La cuantización es una técnica que permite reducir la memoria necesaria para almacenar y ejecutar un modelo de inteligencia artificial mediante la representación de sus pesos con un menor número de bits.
+La cuantización es una técnica que permite reducir la memoria necesaria para almacenar y ejecutar un modelo de inteligencia artificial mediante la representación de sus pesos con un menor número de bits\cite{dettmers2023,frantar2023}.
 
 En un modelo convencional, los parámetros pueden almacenarse utilizando representaciones numéricas de precisión relativamente alta. La cuantización reduce dicha precisión, lo que permite disminuir el tamaño del modelo y, en muchos casos, facilitar su ejecución en equipos con recursos limitados.
 
@@ -457,7 +457,7 @@ Es importante señalar que una cuantización con menos bits no implica necesaria
 
 \subsection{Variables independientes y diseño experimental}
 \begin{itemize}
-    \item \textbf{Experimento A (Impacto del tamaño del modelo):} Comparación entre modelos de 4B, 8B y 9B bajo cuantización Q4.
+    \item \textbf{Experimento A (Impacto del tamaño del modelo):} Comparación entre modelos de 3B, 8B y 9B bajo cuantización Q4.
     \item \textbf{Experimento B (Impacto de la cuantización):} Comparación de un mismo modelo (8B) en variantes Q4, Q5 y Q8.
     \item \textbf{Experimento C (Impacto del hardware):} Ejecución en modo exclusivo CPU frente a aceleración GPU e híbrida.
 \end{itemize}
