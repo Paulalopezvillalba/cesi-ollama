@@ -1,18 +1,20 @@
 \documentclass[aspectratio=169, 11pt]{beamer}
 
-% --- Tema Moderno (Metropolis) ---
 \usetheme[progressbar=frametitle, numbering=fraction, block=fill]{metropolis}
 
-% --- Codificación e Idioma ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{../informe/figuras/}{informe/figuras/}}
+\usepackage{tabularx}
+\usepackage{tikz}
 
-% --- Paleta Moderna (Pizarra oscuro + Cian/Esmeralda técnico) ---
-\definecolor{DarkSlate}{HTML}{1E293B}     % Fondo oscuro elegante
-\definecolor{TealAccent}{HTML}{0D9488}    % Acento principal moderno
-\definecolor{AmberHighlight}{HTML}{D97706}% Acento secundario para alertas
-\definecolor{SoftBg}{HTML}{F8FAFC}        % Fondo claro limpio
+\definecolor{DarkSlate}{HTML}{1E293B}
+\definecolor{TealAccent}{HTML}{0D9488}
+\definecolor{AmberHighlight}{HTML}{D97706}
+\definecolor{SoftBg}{HTML}{F8FAFC}
 
 \setbeamercolor{normal text}{fg=DarkSlate, bg=SoftBg}
 \setbeamercolor{frametitle}{bg=DarkSlate, fg=white}
@@ -22,348 +24,340 @@
 \setbeamercolor{block body}{bg=DarkSlate!6, fg=DarkSlate}
 \setbeamercolor{block title alerted}{bg=AmberHighlight, fg=white}
 \setbeamercolor{block body alerted}{bg=AmberHighlight!10, fg=DarkSlate}
+\setbeamersize{text margin left=8mm, text margin right=8mm}
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{author}{size=\small}
 
-% --- Paquetes Adicionales ---
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{tabularx}
-\usepackage{tikz}
-
-% --- Metadatos de la Presentación ---
-\title{Rendimiento de Modelos de IA en Local}
-\subtitle{Impacto del tamaño del modelo, nivel de cuantización y hardware en la inferencia}
+\title{Rendimiento de modelos de IA en local}
+\subtitle{Influencia del modelo, la cuantización y el hardware}
 \author{Javier Rey Vigara \and Paula López Villalba \and Esther Salinas Sánchez \and Pedro Molina Borrego}
-\institute{Asignatura CESI -- Curso 2026}
-\date{Diciembre 2026}
+\institute{CESI -- Curso 2026}
+\date{30 de noviembre de 2026}
 
 \begin{document}
 
-% --- DIAPOSITIVA 1: Portada ---
-\begin{frame}[plain]
-    \titlepage
+\begin{frame}[plain,noframenumbering]
+    \centering
+    \vspace*{0.8cm}
+    {\usebeamerfont{title}\color{DarkSlate}\inserttitle\par}
+    \vspace{0.25cm}
+    {\usebeamerfont{subtitle}\color{TealAccent}\insertsubtitle\par}
+    \vfill
+    {\usebeamerfont{author}\insertauthor\par}
+    \vspace{0.15cm}
+    {\usebeamerfont{institute}\insertinstitute\par}
+    {\usebeamerfont{date}\insertdate\par}
+    \vspace{0.6cm}
 \end{frame}
 
-% --- DIAPOSITIVA 1b: Objetivo Central ---
-\begin{frame}{Pregunta Central de Investigación}
-    \begin{block}{Hipótesis y Objetivo}
-        \large\textit{¿Hasta qué punto influyen el modelo de IA, su nivel de cuantización y el hardware del equipo en la velocidad y eficiencia de la inferencia local?}
+\begin{frame}{La pregunta: \textquestiondown qué hace viable la IA local?}
+    \framesubtitle{Contexto y objetivo | 1 min}
+    \begin{block}{Objetivo del estudio}
+        Medir experimentalmente cómo afectan el tamaño y la familia del modelo, su nivel de cuantización y el modo de ejecución a la velocidad, la latencia y la memoria.
     \end{block}
-    \vspace{0.3cm}
-    \begin{itemize}
-        \item Enfoque experimental frente a meramente descriptivo.
-        \item Medición rigurosa de latencia, velocidad de generación y huella de memoria.
-    \end{itemize}
-\end{frame}
-
-% ==============================================================================
-% BLOQUE DE INTERVENCIÓN 1: PERSONA 1 (4 min)
-% ==============================================================================
-
-\begin{frame}{1. ¿Qué es la inferencia de IA en local?}
-    \framesubtitle{Bloque 1: Fundamentos teóricos}
-    
     \begin{columns}[T]
         \begin{column}{0.48\textwidth}
-            \begin{block}{Inferencia en la Nube vs. Local}
-                \begin{itemize}
-                    \item \textbf{Nube:} Procesamiento remoto vía API. Latencia de red y dependencia de conexión.
-                    \item \textbf{Local:} Ejecución en hardware propio. Privacidad total, control y coste cero por token.
-                \end{itemize}
-            \end{block}
-        \end{column}
-        
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Conceptos Clave}
-                \begin{itemize}
-                    \item \textbf{Token:} Unidad mínima de texto ($\approx 3/4$ de palabra).
-                    \item \textbf{Prefill vs. Decode:} Lectura del \textit{prompt} frente a generación secuencial.
-                    \item \textbf{Tokens/s:} Fluidez real de generación.
-                \end{itemize}
-            \end{block}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-\begin{frame}{2. Ecosistema: LLM, Ollama y llama.cpp}
-    \framesubtitle{Bloque 1: Motores de inferencia}
-    
-    \begin{itemize}
-        \item \textbf{Modelos de Lenguaje (LLM):} Redes \textit{Transformer} limitadas por el ancho de banda de memoria.
-        \item \textbf{llama.cpp:} Motor en C/C++ optimizado para modelos \textbf{GGUF} (AVX2/AVX-512, CUDA, Metal).
-        \item \textbf{Ollama:} Servicio local sobre \texttt{llama.cpp} que simplifica el despliegue y la automatización vía API REST.
-    \end{itemize}
-    
-    \vspace{0.3cm}
-    \begin{alertblock}{Decisión Metodológica}
-        Empleamos \textbf{Ollama} como motor unificado para aislar el efecto real del tamaño, la cuantización y el hardware.
-    \end{alertblock}
-\end{frame}
-
-% ==============================================================================
-% BLOQUE DE INTERVENCIÓN 2: PERSONA 2 (4 min)
-% ==============================================================================
-
-\begin{frame}{3. Arquitectura del Sistema y Reproducibilidad}
-    \framesubtitle{Bloque 2: Configuración técnica}
-    
-    \begin{table}
-        \centering
-        \begin{tabular}{ll}
-            \toprule
-            \textbf{Componente} & \textbf{Especificación Utilizada} \\
-            \midrule
-            \textbf{CPU} & \texttt{[Ej. AMD Ryzen 7 / Intel Core i7 -- Núcleos / AVX2]} \\
-            \textbf{Memoria RAM} & \texttt{[Ej. 16 GB / 32 GB DDR4/DDR5]} \\
-            \textbf{GPU / VRAM} & \texttt{[Ej. NVIDIA RTX 3060 (12 GB) / Sin GPU dedicada]} \\
-            \textbf{Sistema Operativo} & \texttt{[Ej. Ubuntu 24.04 LTS / Windows 11]} \\
-            \textbf{Motor} & \texttt{Ollama v[X.X.X] (Backend llama.cpp)} \\
-            \textbf{Parámetros Fijos} & \texttt{temperature=0, num\_ctx=2048, seed=42} \\
-            \bottomrule
-        \end{tabular}
-    \end{table}
-\end{frame}
-
-\begin{frame}{4. Modelos y Niveles de Cuantización}
-    \framesubtitle{Bloque 2: Variables independientes}
-    
-    \begin{columns}[T]
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Modelos Seleccionados}
-                \begin{itemize}
-                    \item \textbf{Pequeño ($\sim$4B):} \texttt{Qwen} (4B) -- Equipos modestos.
-                    \item \textbf{Mediano ($\sim$8B):} \texttt{Llama} (8B) -- Estándar de referencia.
-                    \item \textbf{Alternativa ($\sim$9B):} \texttt{Gemma} -- Comparativa entre familias.
-                \end{itemize}
-            \end{block}
-        \end{column}
-        
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Cuantización (GGUF)}
-                Compresión de pesos de FP16 a enteros:
-                \begin{itemize}
-                    \item \textbf{Q4:} Mínima memoria, máxima velocidad.
-                    \item \textbf{Q5:} Compromiso tamaño / precisión.
-                    \item \textbf{Q8:} Máxima fidelidad, mayor consumo.
-                \end{itemize}
-            \end{block}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% ==============================================================================
-% BLOQUE DE INTERVENCIÓN 3: PERSONA 3 (5 min)
-% ==============================================================================
-
-\begin{frame}{5. Diseño del Benchmark y Experimentos}
-    \framesubtitle{Bloque 3: Configuraciones evaluadas}
-
-    \begin{columns}[T]
-        \begin{column}{0.56\textwidth}
+            \textbf{Inferencia local}
             \begin{itemize}
-                \item \textbf{Exp. A (Modelo):} Qwen 2.5 3B, Llama 3.1 8B y Gemma 2 9B en \textbf{Q4\_K\_M}.
-                \item \textbf{Exp. B (Cuantización):} Llama 3.1 8B en \textbf{Q4, Q5 y Q8}.
-                \item \textbf{Exp. C (Hardware):} Llama 3.1 8B Q4 en \textbf{CPU}, \textbf{híbrido} y \textbf{GPU}.
+                \item Datos en el propio equipo.
+                \item Control y disponibilidad sin conexión.
+                \item Limitada por memoria y hardware.
             \end{itemize}
-            \vspace{0.1cm}
-            \small Llama 3.1 8B Q4 es común a los tres experimentos: sirve de \textbf{referencia}.
         \end{column}
-
-        \begin{column}{0.40\textwidth}
-            \begin{block}{Dos equipos}
-                \small
-                \textbf{PC-A:} i7-1255U, 16 GB, sin GPU útil $\rightarrow$ \textbf{5 configs} en CPU.\\[0.2cm]
-                \textbf{PC-B:} RTX 3060 12 GB $\rightarrow$ \textbf{5 configs} en GPU + CPU + híbrido = \textbf{7 configs}.
-            \end{block}
+        \begin{column}{0.48\textwidth}
+            \textbf{Inferencia en la nube}
+            \begin{itemize}
+                \item Acceso remoto a modelos grandes.
+                \item Depende de conexión y proveedor.
+                \item Coste por uso o suscripción.
+            \end{itemize}
         \end{column}
     \end{columns}
+\end{frame}
 
-    \vspace{0.05cm}
-    \begin{alertblock}{Control del modo de ejecución}
-        \small Parámetro \texttt{num\_gpu} de Ollama: \texttt{0} = solo CPU, \texttt{16} = híbrido ($\sim$50\% de capas), \texttt{999} = todo en GPU. Verificado en cada configuración con \texttt{ollama ps}.
+\begin{frame}{Dos fases, dos experiencias de uso}
+    \framesubtitle{Cómo interpretar las métricas | 1 min}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Prefill}
+                Procesa el prompt de entrada. Su duración condiciona el \textbf{TTFT}: el tiempo hasta recibir el primer token.
+            \end{block}
+            \centering
+            \small Entrada larga $\rightarrow$ más trabajo antes de responder.
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Decode}
+                Genera la respuesta token a token. Se mide en \textbf{tokens/s} y determina la fluidez de lectura.
+            \end{block}
+            \centering
+            \small En cada paso hay que acceder a los pesos del modelo.
+        \end{column}
+    \end{columns}
+    \vspace{0.35cm}
+    \begin{alertblock}{Idea clave}
+        En decode, la velocidad depende mucho del ancho de banda de memoria y del tamaño del modelo que debe leerse.
     \end{alertblock}
 \end{frame}
 
-\begin{frame}{5. Carga de Trabajo: Batería de Prompts}
-    \framesubtitle{Bloque 3: Selección de prompts}
-
+\begin{frame}{Equipos y entorno de prueba}
+    \framesubtitle{Dos arquitecturas reales | 1 min}
     \begin{table}
         \centering
         \small
-        \begin{tabular}{llc}
+        \begin{tabularx}{\textwidth}{lXX}
             \toprule
-            \textbf{Prompt} & \textbf{Tarea} & \textbf{Entrada} \\
+            & \textbf{PC-A: portátil} & \textbf{PC-B: sobremesa} \\
             \midrule
-            P1 corto & Redacción: IA en la educación (prueba preliminar) & $\sim$60 tokens \\
-            P2 medio & Análisis de 6 líneas de log de un servidor web & $\sim$300 tokens \\
-            P3 largo & Análisis de 25 líneas de log de un servidor web & $\sim$1\,200 tokens \\
+            CPU & Intel Core i7-1255U, 10 núcleos / 12 hilos & Intel Core i5-11400F, 6 núcleos / 12 hilos \\
+            RAM & 16 GB & 16 GB \\
+            GPU & Intel Iris Xe integrada & NVIDIA RTX 3060, 12 GB GDDR6 \\
+            Sistema & Windows 11 & Windows 10 + WSL2 \\
+            Ejecución & CPU & CPU, híbrida y GPU \\
             \bottomrule
-        \end{tabular}
+        \end{tabularx}
     \end{table}
+    \begin{block}{Motor y parámetros}
+        Ollama con runner \texttt{llama.cpp}; temperatura 0, contexto 2048 tokens, semilla 42 y máximo 200 tokens de salida.
+    \end{block}
+\end{frame}
 
+\begin{frame}{Modelos y cuantización}
+    \framesubtitle{Qué comparamos y por qué | 1 min}
     \begin{columns}[T]
         \begin{column}{0.48\textwidth}
-            \begin{block}{Salida fija, entrada variable}
-                \small
-                \texttt{num\_predict = 200}: generación comparable.\\
-                Distinta entrada: efecto sobre el \textbf{TTFT}.
+            \begin{block}{Tres familias / tamaños}
+                \begin{itemize}
+                    \item Qwen 2.5 3B: modelo compacto.
+                    \item Llama 3.1 8B: referencia común.
+                    \item Gemma 2 9B: familia alternativa.
+                \end{itemize}
+                Comparación de tamaño con Q4.
             \end{block}
         \end{column}
         \begin{column}{0.48\textwidth}
-            \begin{alertblock}{Problema detectado: caché}
-                \small
-                En el exp. A.1, \textbf{58 de 59 tokens} venían de caché.\\
-                Solución: \textbf{ID único} al inicio de cada prompt.
-            \end{alertblock}
+            \begin{block}{Tres precisiones en Llama 8B}
+                \begin{itemize}
+                    \item Q4\_K\_M: menor huella.
+                    \item Q5\_K\_M: punto intermedio.
+                    \item Q8\_0: más memoria, más precisión potencial.
+                \end{itemize}
+                Se mide rendimiento; no calidad semántica.
+            \end{block}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{6. Automatización del Benchmark}
-    \framesubtitle{Bloque 3: Script \texttt{benchmark\_ollama.py}}
+\begin{frame}{Diseño experimental}
+    \framesubtitle{Tres preguntas, doce configuraciones | 1 min}
+    \begin{enumerate}
+        \item \textbf{Tamaño/familia:} Qwen 3B, Llama 8B y Gemma 9B, todos en Q4.
+        \item \textbf{Cuantización:} Llama 8B en Q4, Q5 y Q8.
+        \item \textbf{Hardware:} Llama 8B Q4 en CPU, híbrido y GPU; además, comparación con el PC-A.
+    \end{enumerate}
+    \vspace{0.25cm}
+    \begin{block}{Carga de trabajo}
+        Tres prompts: redacción breve y análisis de registros web de longitud media y larga. Diez repeticiones por prompt y configuración, en orden aleatorio.
+    \end{block}
+    \small
+    PC-A: 5 configuraciones. PC-B: 7 configuraciones. Total: 360 ejecuciones medidas, más un calentamiento por configuración.
+\end{frame}
 
+\begin{frame}{Medición reproducible y automatizada}
+    \framesubtitle{Del prompt a los datos | 1 min}
     \centering
     \begin{tikzpicture}[
         caja/.style={draw=DarkSlate, fill=white, rounded corners=3pt, line width=0.8pt,
-                     minimum width=2.6cm, minimum height=1.1cm, align=center, font=\small},
-        flecha/.style={->, thick, TealAccent}]
-        \node[caja, fill=DarkSlate!8] (script) at (0,0) {\textbf{Script Python}\\{\scriptsize por configuración:}\\{\scriptsize 1 calent. + 30 ejec.}};
-        \node[caja] (api) at (5.2,0) {\textbf{API Ollama}\\{\scriptsize \texttt{/api/generate}}};
-        \node[caja] (mon) at (5.2,-1.8) {\textbf{Monitor}\\{\scriptsize RAM, VRAM, CPU, GPU}};
-        \node[caja, fill=TealAccent!12] (csv) at (10.2,-0.9) {\textbf{Datos en bruto}\\{\scriptsize CSV + XLSX + JSON}};
-        \draw[flecha] (script) -- node[above=2pt, font=\scriptsize, DarkSlate] {streaming} (api);
-        \draw[flecha] (script) |- (mon);
-        \draw[flecha] (api) -| (csv);
-        \draw[flecha] (mon) -| (csv);
+                     minimum width=2.7cm, minimum height=0.95cm, align=center, font=\small},
+        flecha/.style={->, thick, TealAccent}
+    ]
+        \node[caja, fill=DarkSlate!8] (script) at (0,0) {\textbf{Script Python}\\10 repeticiones\\por prompt};
+        \node[caja] (api) at (4.1,0) {\textbf{API Ollama}\\\texttt{/api/generate}\\streaming};
+        \node[caja] (monitor) at (8.2,0) {\textbf{Monitor}\\RAM / VRAM\\CPU / GPU};
+        \node[caja, fill=TealAccent!12] (datos) at (4.1,-1.55) {\textbf{Datos}\\CSV + XLSX + JSON};
+        \draw[flecha] (script) -- (api);
+        \draw[flecha] (api) -- (monitor);
+        \draw[flecha] (api) -- (datos);
+        \draw[flecha] (monitor) -- (datos);
     \end{tikzpicture}
-
-    \vspace{0.3cm}
+    \vspace{0.05cm}
     \begin{columns}[T]
         \begin{column}{0.48\textwidth}
             \small
+            \textbf{Métricas principales}
             \begin{itemize}
-                \item Descarga los modelos que falten.
-                \item Modelo descargado de memoria entre configuraciones.
-                \item Prompts en \textbf{orden aleatorio}.
+                \item Tokens/s: tokens generados / duración de decode.
+                \item TTFT: desde el envío hasta el primer texto recibido.
+                \item Memoria del modelo y pico de VRAM.
             \end{itemize}
         \end{column}
         \begin{column}{0.48\textwidth}
             \small
+            \textbf{Control de calidad}
             \begin{itemize}
-                \item Cada fila se guarda al instante.
-                \item Impide la suspensión del portátil.
-                \item Un comando por equipo: \texttt{-{}-equipo PC-A}.
+                \item 1 calentamiento, excluido del análisis.
+                \item Resultado válido, inválido o sin respuesta.
+                \item Muestreo de recursos cada 250 ms.
             \end{itemize}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{6. Métricas y Rigor Estadístico}
-    \framesubtitle{Bloque 3: Metodología de medición}
+\begin{frame}{Integridad de los resultados}
+    \framesubtitle{Una nota importante sobre la caché | 45 s}
+    \begin{block}{Resultado del benchmark}
+        \centering
+        \Large\textbf{360 de 360 ejecuciones válidas}\\[2mm]
+        \normalsize Todas completaron los 200 tokens previstos.
+    \end{block}
+    \begin{itemize}
+        \item El primer ensayo manual de Qwen 3B dio 12,18 tokens/s; es una medición preliminar, no la media del benchmark.
+        \item En una serie exploratoria se detectó reutilización de tokens del prompt por la caché.
+        \item El benchmark final antepone un identificador único a cada prompt para evitar reutilizar ese prefijo.
+        \item Aun así, el informe documenta reutilización parcial de bloques de KV-cache en algunos prompts largos; sus TTFT se interpretan con cautela.
+    \end{itemize}
+\end{frame}
 
+\begin{frame}{Panorama de resultados}
+    \framesubtitle{Medias de generación, N = 30 por configuración | 1 min}
     \begin{table}
         \centering
-        \small
-        \begin{tabular}{lll}
+        \scriptsize
+        \begin{tabular}{llrr}
             \toprule
-            \textbf{Métrica} & \textbf{Cómo se mide} & \textbf{Qué indica} \\
+            \textbf{Equipo / modo} & \textbf{Modelo y cuantización} & \textbf{Tokens/s} & \textbf{Memoria modelo} \\
             \midrule
-            \textbf{Tokens/s} & \texttt{eval\_count / eval\_duration} & Fluidez de generación \\
-            \textbf{TTFT (ms)} & Cronómetro en el cliente (streaming) & Latencia inicial (\textit{prefill}) \\
-            \textbf{RAM / VRAM} & \texttt{psutil}, \texttt{nvidia-smi}, \texttt{ollama ps} & Viabilidad en el equipo \\
-            \textbf{Uso CPU / GPU} & Muestreo cada 250 ms & Saturación (complementaria) \\
+            PC-A CPU & Qwen 3B Q4 & 10,61 & 1,95 GB \\
+            PC-A CPU & Llama 8B Q4 & 4,31 & 4,95 GB \\
+            PC-A CPU & Gemma 9B Q4 & 3,28 & 5,81 GB \\
+            PC-A CPU & Llama 8B Q5 / Q8 & 3,79 / 3,08 & 5,71 / 8,32 GB \\
+            \midrule
+            PC-B GPU & Qwen 3B Q4 & 108,49 & 1,94 GB \\
+            PC-B GPU & Llama 8B Q4 & 58,79 & 4,67 GB \\
+            PC-B GPU & Gemma 9B Q4 & 44,81 & 5,80 GB \\
+            PC-B GPU & Llama 8B Q5 / Q8 & 51,87 / 37,12 & 5,36 / 7,79 GB \\
+            PC-B CPU / híbrido & Llama 8B Q4 & 5,52 / 8,35 & 4,95 / 4,98 GB \\
             \bottomrule
         \end{tabular}
     \end{table}
+    \small
+    La comparación entre modos CPU/GPU se controla especialmente en el PC-B, manteniendo el mismo equipo y el mismo modelo.
+\end{frame}
 
-    \vspace{0.1cm}
-    \begin{alertblock}{Protocolo de Muestreo}
-        1 calentamiento + \textbf{10 repeticiones por prompt} = \textbf{30 muestras por configuración}.\\
-        PC-A: 150 + PC-B: 210 = \textbf{360 ejecuciones}, clasificadas como \textit{válida / inválida / sin resultado}.
+\begin{frame}{Experimento A: el tamaño importa}
+    \framesubtitle{Tres modelos Q4: Qwen 3B, Llama 8B, Gemma 9B | 1 min}
+    {\centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{fig1_expA_modelos.pdf}\par}
+    \vspace{-0.1cm}
+    \small Al pasar de Qwen 3B a Llama 8B, la velocidad baja un 59\% en PC-A y un 46\% en PC-B.\par
+\end{frame}
+
+\begin{frame}{Experimento B: el coste de más precisión}
+    \framesubtitle{Llama 3.1 8B, Q4 frente a Q5 y Q8 | 1 min}
+    {\centering
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{fig2_expB_cuantizacion.pdf}\par}
+    \vspace{-0.1cm}
+    \small Q8 aumenta la memoria un 67--68\% frente a Q4 y reduce la velocidad; el estudio no evalúa calidad semántica.\par
+\end{frame}
+
+\begin{frame}{Experimento C: el modo de ejecución}
+    \framesubtitle{Mismo PC-B, mismo Llama 8B Q4 | 1,5 min}
+    {\centering
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{fig3_expC_hardware_boxplot.pdf}\par}
+    \vspace{-0.1cm}
+    \small GPU completa: 10,65 veces la velocidad de CPU y 7,04 veces la del modo híbrido.\par
+\end{frame}
+
+\begin{frame}{El TTFT cambia con el prompt y el hardware}
+    \framesubtitle{Llama 8B Q4; prompt largo P3, mediana | 1,5 min}
+    {\centering
+    \includegraphics[width=\textwidth,height=0.69\textheight,keepaspectratio]{fig4_ttft_prompts.pdf}\par}
+    \vspace{-0.1cm}
+    \scriptsize P3: GPU 1,07 s frente a 34,2 s en PC-B CPU. Algunos resultados reflejan reutilización de KV-cache.\par
+\end{frame}
+
+\begin{frame}{La GPU se acerca a su límite de ancho de banda}
+    \framesubtitle{Ancho de banda efectivo estimado en PC-B | 1 min}
+    {\centering
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{fig5_ancho_banda_gpu.pdf}\par}
+    \vspace{-0.1cm}
+    \scriptsize Estimación: 210--289 GB/s (59--80\% del máximo teórico de 360 GB/s), no una medición directa del bus.\par
+\end{frame}
+
+\begin{frame}{\textquestiondown Son consistentes las diferencias?}
+    \framesubtitle{Contrastes y variabilidad | 1 min}
+    \small
+    \begin{block}{Análisis estadístico}
+        Pruebas t de Welch y U de Mann--Whitney, con corrección de Holm--Bonferroni.
+    \end{block}
+    \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Las 15 comparaciones planificadas resultaron significativas tras la corrección ($p_{\text{Holm}} < 0{,}001$).
+        \item La RTX 3060 en GPU completa ofreció menor variabilidad relativa en Llama 8B Q4: CV 1,7\%, frente a 11,6\% en PC-A.
+        \item La comparación de modos CPU / híbrido / GPU dentro del PC-B mantiene constantes equipo y modelo: es la evidencia más directa del efecto del modo.
+    \end{itemize}
+    \begin{alertblock}{Interpretación prudente}
+        Las diferencias PC-A frente a PC-B mezclan GPU, CPU, sistema operativo y entorno (WSL2); no se atribuyen exclusivamente a la GPU.
     \end{alertblock}
 \end{frame}
 
-% ==============================================================================
-% BLOQUE DE INTERVENCIÓN 4: PERSONA 4 (5 min)
-% ==============================================================================
-
-\begin{frame}{7. Resultados Experimentales}
-    \framesubtitle{Bloque 4: Resumen estadístico}
-    
-    \begin{table}
-        \centering
-        \small
-        \begin{tabular}{lcccc}
-            \toprule
-            \textbf{Configuración} & \textbf{Tokens/s (Media $\pm \sigma$)} & \textbf{Mediana} & \textbf{TTFT (ms)} & \textbf{RAM/VRAM} \\
-            \midrule
-            Modelo 4B (Q4) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
-            Modelo 8B (Q4) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
-            Modelo 8B (Q5) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
-            Modelo 8B (Q8) -- CPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
-            Modelo 8B (Q4) -- GPU & \texttt{[XX.X $\pm$ X.X]} & \texttt{[XX.X]} & \texttt{[XXX]} & \texttt{[X.X GB]} \\
-            \bottomrule
-        \end{tabular}
-    \end{table}
+\begin{frame}{Qué explica los resultados}
+    \framesubtitle{Memoria, tokenizador y caché | 1,5 min}
+    \begin{enumerate}
+        \item \textbf{Ancho de banda:} en CPU, al crecer el modelo de 1,95 a 4,95 GB, el tiempo por token crece aproximadamente en la misma proporción. El decode está limitado principalmente por la lectura de pesos.
+        \item \textbf{Tokenizador:} un mismo prompt largo se convierte en unas 1.678 unidades para Llama y 1.026--1.027 para Qwen y Gemma. La longitud del texto no equivale a la misma carga para todos los modelos.
+        \item \textbf{KV-cache:} reutilizar bloques reduce el prefill y el TTFT; por ello, comparar latencias requiere tener en cuenta el estado de caché.
+        \item \textbf{GPU y paralelismo:} la RTX 3060 alcanzó entre 74,7\% y 90\% de uso en las configuraciones completas, con temperaturas máximas de 65--71$^\circ$C.
+    \end{enumerate}
 \end{frame}
 
-\begin{frame}{8. Comparativa Gráfica}
-    \framesubtitle{Bloque 4: Velocidad según nivel de cuantización}
-    
-    \begin{columns}[c]
-        \begin{column}{0.55\textwidth}
-            \begin{tikzpicture}[scale=0.85]
-                \draw[->, thick, DarkSlate] (0,0) -- (6.5,0) node[right] {\small Cuantización};
-                \draw[->, thick, DarkSlate] (0,0) -- (0,4.2) node[above] {\small Tokens/s};
-                
-                \fill[TealAccent] (0.8,0) rectangle (1.8,3.4);
-                \node[above] at (1.3,3.4) {\small \texttt{[XX]}};
-                \node[below] at (1.3,0) {\small Q4};
-                
-                \fill[DarkSlate] (2.6,0) rectangle (3.6,2.7);
-                \node[above] at (3.1,2.7) {\small \texttt{[XX]}};
-                \node[below] at (3.1,0) {\small Q5};
-                
-                \fill[AmberHighlight] (4.4,0) rectangle (5.4,1.8);
-                \node[above] at (4.9,1.8) {\small \texttt{[XX]}};
-                \node[below] at (4.9,0) {\small Q8};
-            \end{tikzpicture}
-        \end{column}
-        
-        \begin{column}{0.42\textwidth}
-            \begin{block}{Lectura de Datos}
+\begin{frame}{Recomendaciones prácticas}
+    \framesubtitle{Elegir según el equipo y la tarea | 1 min}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{16 GB RAM, sin GPU dedicada}
                 \begin{itemize}
-                    \item La inferencia está limitada por el \textbf{ancho de banda de memoria}.
-                    \item Menor precisión (Q4) reduce bytes transferidos por token y acelera la generación.
+                    \item Interacción ágil: Qwen 2.5 3B Q4, más de 10 tokens/s y menos de 2 GB.
+                    \item Más capacidad: Llama 8B Q4/Q5 para tareas asíncronas, alrededor de 3,8--4,3 tokens/s.
+                    \item Evitar Q8 si la latencia es importante.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{GPU con 8--12 GB de VRAM}
+                \begin{itemize}
+                    \item Modelos 8B--9B en GPU completa.
+                    \item Q5/Q8 son viables si caben en VRAM y se prioriza más precisión potencial.
+                    \item Si falta VRAM, probar Q4 antes que el modo híbrido.
                 \end{itemize}
             \end{block}
         \end{column}
     \end{columns}
+    \small Las recomendaciones se refieren a rendimiento observado, no a una evaluación de calidad de respuestas.
 \end{frame}
 
-\begin{frame}{9. Discusión y Limitaciones}
-    \framesubtitle{Bloque 4: Análisis crítico}
-    
+\begin{frame}{Limitaciones y siguientes pasos}
+    \framesubtitle{Qué no responde este experimento | 1 min}
     \begin{itemize}
-        \item \textbf{¿Compensa Q8 frente a Q4?} Q4/Q5 ofrecen el mejor equilibrio entre velocidad y coherencia en modelos de 8B.
-        \item \textbf{Cuello de botella:} Superar la VRAM disponible provoca \textit{offloading} a RAM y una caída drástica en tokens/s.
-        \item \textbf{Limitaciones:} Evaluación cualitativa de calidad semántica y ventana de contexto fijada en 2048 tokens.
+        \item No se midió la calidad semántica ni la pérdida de precisión entre Q4, Q5 y Q8.
+        \item El contexto se fijó en 2048 tokens; no se extrapola a contextos de 8K o 32K.
+        \item El PC-B se midió en WSL2 con Ollama v0.40.17; la monitorización de CPU no estuvo disponible y la carga en frío fue mayor.
+        \item Los TTFT de ciertos prompts largos se ven afectados por reutilización parcial de caché.
     \end{itemize}
+    \begin{block}{Trabajo futuro}
+        Evaluar calidad y consumo energético, ampliar la longitud de contexto y contrastar con motores como llama.cpp nativo o vLLM.
+    \end{block}
 \end{frame}
 
-\begin{frame}{10. Conclusiones y Recomendaciones}
-    \framesubtitle{Bloque 4: Síntesis práctica}
-    
-    \begin{block}{Configuración Recomendada por Hardware}
-        \begin{itemize}
-            \item \textbf{16 GB RAM (sin GPU dedicada):} Modelo \textbf{4B--8B en Q4\_K\_M} ($>15$ tok/s sin saturar el sistema).
-            \item \textbf{GPU dedicada (8--12 GB VRAM):} Modelo \textbf{8B en Q5/Q8} alojado íntegramente en VRAM.
-        \end{itemize}
+\begin{frame}{Conclusión: no hay una única configuración óptima}
+    \framesubtitle{Síntesis y preguntas | 45 s}
+    \begin{block}{Tres conclusiones}
+        \begin{enumerate}
+            \item El hardware y la memoria condicionan fuertemente la velocidad de generación.
+            \item En CPU, los modelos compactos Q4 ofrecen la experiencia más interactiva.
+            \item Una GPU dedicada permite modelos mayores y cuantizaciones altas con latencia baja, siempre que quepan en VRAM.
+        \end{enumerate}
     \end{block}
-    
-    \vspace{0.3cm}
     \centering
-    \Large\textbf{¿Preguntas?}\\
-    \small\textit{A continuación: Demostración práctica en vivo}
+    \Large\textbf{\textquestiondown Preguntas?}
 \end{frame}
 
 \end{document}

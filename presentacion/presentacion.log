@@ -1,52 +1,86 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.2.17)  15 NOV 2026 20:02
-entering extended mode
- restricted \write18 enabled.
- %&-line parsing enabled.
-**./presentacion.tex
-(presentacion.tex
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  29 NOV 2026 21:54
+ restricted system commands enabled.
+**presentacion.tex
+(./presentacion.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamer.cls
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "C:/Users/Paula/AppData/Local/MiKTeX
+/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/luatex/luaotfload/f
+ontloader-2023-12-28.lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.134
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "C:/Users/Paula/AppData/Local/MiKTeX
+/luatex-cache/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'. (C:/Users/Paula/AppData
+/Local/Programs/MiKTeX/tex/latex/beamer/beamer.cls
 Document Class: beamer 2026/08/20 v3.78 A class for typesetting presentations
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasemodes.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasemodes.
 sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count275
+\etb@tempcnta=\count273
 )
 \beamer@tempbox=\box53
-\beamer@tempcount=\count276
-\c@beamerpauses=\count277
+\beamer@tempcount=\count274
+\c@beamerpauses=\count275
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasedecode
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasedecode
 .sty
-\beamer@slideinframe=\count278
-\beamer@minimum=\count279
+\beamer@slideinframe=\count276
+\beamer@minimum=\count277
 \beamer@decode@box=\box54
 )
 \beamer@commentbox=\box55
-\beamer@modecount=\count280
+\beamer@modecount=\count278
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 )
-\headdp=\dimen148
-\footheight=\dimen149
-\sidebarheight=\dimen150
-\beamer@tempdim=\dimen151
-\beamer@finalheight=\dimen152
-\beamer@animht=\dimen153
-\beamer@animdp=\dimen154
-\beamer@animwd=\dimen155
-\beamer@leftmargin=\dimen156
-\beamer@rightmargin=\dimen157
-\beamer@leftsidebar=\dimen158
-\beamer@rightsidebar=\dimen159
-\beamer@boxsize=\dimen160
-\beamer@vboxoffset=\dimen161
-\beamer@descdefault=\dimen162
-\beamer@descriptionwidth=\dimen163
+\headdp=\dimen147
+\footheight=\dimen148
+\sidebarheight=\dimen149
+\beamer@tempdim=\dimen150
+\beamer@finalheight=\dimen151
+\beamer@animht=\dimen152
+\beamer@animdp=\dimen153
+\beamer@animwd=\dimen154
+\beamer@leftmargin=\dimen155
+\beamer@rightmargin=\dimen156
+\beamer@leftsidebar=\dimen157
+\beamer@rightsidebar=\dimen158
+\beamer@boxsize=\dimen159
+\beamer@vboxoffset=\dimen160
+\beamer@descdefault=\dimen161
+\beamer@descriptionwidth=\dimen162
 \beamer@lastskip=\skip49
 \beamer@areabox=\box56
 \beamer@animcurrent=\box57
@@ -54,219 +88,219 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \beamer@sectionbox=\box59
 \beamer@logobox=\box60
 \beamer@linebox=\box61
-\beamer@sectioncount=\count281
-\beamer@subsubsectionmax=\count282
-\beamer@subsectionmax=\count283
-\beamer@sectionmax=\count284
-\beamer@totalheads=\count285
-\beamer@headcounter=\count286
-\beamer@partstartpage=\count287
-\beamer@sectionstartpage=\count288
-\beamer@subsectionstartpage=\count289
-\beamer@animationtempa=\count290
-\beamer@animationtempb=\count291
-\beamer@xpos=\count292
-\beamer@ypos=\count293
-\beamer@ypos@offset=\count294
-\beamer@showpartnumber=\count295
-\beamer@currentsubsection=\count296
-\beamer@coveringdepth=\count297
-\beamer@sectionadjust=\count298
-\beamer@toclastsection=\count299
-\beamer@tocsectionnumber=\count300
+\beamer@sectioncount=\count279
+\beamer@subsubsectionmax=\count280
+\beamer@subsectionmax=\count281
+\beamer@sectionmax=\count282
+\beamer@totalheads=\count283
+\beamer@headcounter=\count284
+\beamer@partstartpage=\count285
+\beamer@sectionstartpage=\count286
+\beamer@subsectionstartpage=\count287
+\beamer@animationtempa=\count288
+\beamer@animationtempb=\count289
+\beamer@xpos=\count290
+\beamer@ypos=\count291
+\beamer@ypos@offset=\count292
+\beamer@showpartnumber=\count293
+\beamer@currentsubsection=\count294
+\beamer@coveringdepth=\count295
+\beamer@sectionadjust=\count296
+\beamer@toclastsection=\count297
+\beamer@tocsectionnumber=\count298
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseoption
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseoption
 s.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
 ))
 \beamer@paperwidth=\skip50
 \beamer@paperheight=\skip51
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
-\Gm@cnth=\count301
-\Gm@cntv=\count302
-\c@Gm@tempcnt=\count303
-\Gm@bindingoffset=\dimen164
-\Gm@wd@mp=\dimen165
-\Gm@odd@mp=\dimen166
-\Gm@even@mp=\dimen167
-\Gm@layoutwidth=\dimen168
-\Gm@layoutheight=\dimen169
-\Gm@layouthoffset=\dimen170
-\Gm@layoutvoffset=\dimen171
+\Gm@cnth=\count299
+\Gm@cntv=\count300
+\c@Gm@tempcnt=\count301
+\Gm@bindingoffset=\dimen163
+\Gm@wd@mp=\dimen164
+\Gm@odd@mp=\dimen165
+\Gm@even@mp=\dimen166
+\Gm@layoutwidth=\dimen167
+\Gm@layoutheight=\dimen168
+\Gm@layouthoffset=\dimen169
+\Gm@layoutvoffset=\dimen170
 \Gm@dimlist=\toks18
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.cfg)) (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/math/pgfmath.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.st
 y
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
 -common.tex
 \pgfutil@everybye=\toks19
-\pgfutil@tempdima=\dimen172
-\pgfutil@tempdimb=\dimen173
+\pgfutil@tempdima=\dimen171
+\pgfutil@tempdimb=\dimen172
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
 -latex.def
 \pgfutil@abb=\box62
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfrcs.
 code.tex
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/pgf.revision.tex)
 Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfkeys.s
 ty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
 .code.tex
 \pgfkeys@pathtoks=\toks20
 \pgfkeys@temptoks=\toks21
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
 libraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks22
 )))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
 .tex
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathutil.
 code.tex
-\pgf@x=\dimen174
-\pgf@xa=\dimen175
-\pgf@xb=\dimen176
-\pgf@xc=\dimen177
-\pgf@y=\dimen178
-\pgf@ya=\dimen179
-\pgf@yb=\dimen180
-\pgf@yc=\dimen181
-\c@pgf@counta=\count304
-\c@pgf@countb=\count305
-\c@pgf@countc=\count306
-\c@pgf@countd=\count307
+\pgf@x=\dimen173
+\pgf@xa=\dimen174
+\pgf@xb=\dimen175
+\pgf@xc=\dimen176
+\pgf@y=\dimen177
+\pgf@ya=\dimen178
+\pgf@yb=\dimen179
+\pgf@yc=\dimen180
+\c@pgf@counta=\count302
+\c@pgf@countb=\count303
+\c@pgf@countc=\count304
+\c@pgf@countd=\count305
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathparse
 r.code.tex
-\pgfmath@dimen=\dimen182
-\pgfmath@count=\count308
+\pgfmath@dimen=\dimen181
+\pgfmath@count=\count306
 \pgfmath@box=\box63
 \pgfmath@toks=\toks23
 \pgfmath@stack@operand=\toks24
 \pgfmath@stack@operation=\toks25
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.basic.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.trigonometric.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.random.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.comparison.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.base.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.round.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.misc.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.integerarithmetics.code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathcalc.
 code.tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfloat
 .code.tex
-\c@pgfmathroundto@lastzeros=\count309
+\c@pgfmathroundto@lastzeros=\count307
 )))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/base/size11.clo
 File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
-)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+luaotfload | db : Font names database loaded from C:/Users/Paula/AppData/Local/M
+iKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.
 sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/graphics.c
 fg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: pdftex.def on input line 106.
+Package graphics Info: Driver file: luatex.def on input line 106.
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
-File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics-def/luatex.def
+File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
 ))
-\Gin@req@height=\dimen183
-\Gin@req@width=\dimen184
+\Gin@req@height=\dimen182
+\Gin@req@width=\dimen183
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.
 sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 s.code.tex
 Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@x=\dimen185
-\pgf@y=\dimen186
-\pgf@xa=\dimen187
-\pgf@ya=\dimen188
-\pgf@xb=\dimen189
-\pgf@yb=\dimen190
-\pgf@xc=\dimen191
-\pgf@yc=\dimen192
-\pgf@xd=\dimen193
-\pgf@yd=\dimen194
+\pgf@x=\dimen184
+\pgf@y=\dimen185
+\pgf@xa=\dimen186
+\pgf@ya=\dimen187
+\pgf@xb=\dimen188
+\pgf@yb=\dimen189
+\pgf@xc=\dimen190
+\pgf@yc=\dimen191
+\pgf@xd=\dimen192
+\pgf@yd=\dimen193
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count310
-\c@pgf@countb=\count311
-\c@pgf@countc=\count312
-\c@pgf@countd=\count313
+\c@pgf@counta=\count308
+\c@pgf@countb=\count309
+\c@pgf@countc=\count310
+\c@pgf@countd=\count311
 \t@pgf@toka=\toks26
 \t@pgf@tokb=\toks27
 \t@pgf@tokc=\toks28
-\pgf@sys@id@count=\count314
+\pgf@sys@id@count=\count312
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgf.c
 fg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
-Driver file for pgf: pgfsys-pdftex.def
+Driver file for pgf: pgfsys-luatex.def
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
-s-pdftex.def
-File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s-luatex.def
+File: pgfsys-luatex.def 2025-08-29 v3.1.11a (3.1.11a)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 s-common-pdf.def
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 )))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 ssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count315
-\pgfsyssoftpath@bigbuffer@items=\count316
+\pgfsyssoftpath@smallbuffer@items=\count313
+\pgfsyssoftpath@bigbuffer@items=\count314
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 sprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
-Package xcolor Info: Driver file: pdftex.def on input line 274.
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Driver file: luatex.def on input line 274.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -277,189 +311,186 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 e.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfint.code.
 tex)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epoints.code.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@picminx=\dimen195
-\pgf@picmaxx=\dimen196
-\pgf@picminy=\dimen197
-\pgf@picmaxy=\dimen198
-\pgf@pathminx=\dimen199
-\pgf@pathmaxx=\dimen256
-\pgf@pathminy=\dimen257
-\pgf@pathmaxy=\dimen258
-\pgf@xx=\dimen259
-\pgf@xy=\dimen260
-\pgf@yx=\dimen261
-\pgf@yy=\dimen262
-\pgf@zx=\dimen263
-\pgf@zy=\dimen264
+\pgf@picminx=\dimen194
+\pgf@picmaxx=\dimen195
+\pgf@picminy=\dimen196
+\pgf@picmaxy=\dimen197
+\pgf@pathminx=\dimen198
+\pgf@pathmaxx=\dimen199
+\pgf@pathminy=\dimen256
+\pgf@pathmaxy=\dimen257
+\pgf@xx=\dimen258
+\pgf@xy=\dimen259
+\pgf@yx=\dimen260
+\pgf@yy=\dimen261
+\pgf@zx=\dimen262
+\pgf@zy=\dimen263
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@path@lastx=\dimen265
-\pgf@path@lasty=\dimen266
+\pgf@path@lastx=\dimen264
+\pgf@path@lasty=\dimen265
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epathusage.code.tex
 File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@shorten@end@additional=\dimen267
-\pgf@shorten@start@additional=\dimen268
+\pgf@shorten@end@additional=\dimen266
+\pgf@shorten@start@additional=\dimen267
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 escopes.code.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box64
 \pgf@hbox=\box65
 \pgf@layerbox@main=\box66
-\pgf@picture@serial@count=\count317
+\pgf@picture@serial@count=\count315
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 egraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgflinewidth=\dimen269
+\pgflinewidth=\dimen268
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 etransformations.code.tex
 File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@pt@x=\dimen270
-\pgf@pt@y=\dimen271
-\pgf@pt@temp=\dimen272
+\pgf@pt@x=\dimen269
+\pgf@pt@y=\dimen270
+\pgf@pt@temp=\dimen271
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 equick.code.tex
 File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eobjects.code.tex
 File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 earrows.code.tex
 File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfarrowsep=\dimen273
+\pgfarrowsep=\dimen272
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@max=\dimen274
-\pgf@sys@shading@range@num=\count318
-\pgf@shadingcount=\count319
+\pgf@max=\dimen273
+\pgf@sys@shading@range@num=\count316
+\pgf@shadingcount=\count317
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfexternal@startupbox=\box67
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 elayers.code.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 etransparency.code.tex
 File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epatterns.code.tex
 File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 erdf.code.tex
 File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\xxcolor.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/xxcolor.s
 ty
 Package: xxcolor 2003/10/24 ver 0.1
-\XC@nummixins=\count320
-\XC@countmixins=\count321
+\XC@nummixins=\count318
+\XC@countmixins=\count319
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/base/atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/kvdefinekeys/kvdefine
 keys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pdfescape/pdfescape.s
 ty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pdftexcmds/pdftexcmds
 .sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/infwarerr/infwarerr.s
 ty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
+\pdftexcmds@toks=\toks29
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/nameref.sty
 Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/gettitlestring/gettit
 lestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count322
+\c@section@level=\count320
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringenc.s
 ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen275
-\Hy@linkcounter=\count323
-\Hy@pagecounter=\count324
- (C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+\@linkdim=\dimen274
+\Hy@linkcounter=\count321
+\Hy@pagecounter=\count322
+ (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
-Now handling font encoding PD1 ...
-... no UTF-8 mapping file for font encoding PD1
-) (C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count325
- (C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+\Hy@SavedSpaceFactor=\count323
+ (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
-Now handling font encoding PU ...
-... no UTF-8 mapping file for font encoding PU
 )
 Package hyperref Info: Option `bookmarks' set `true' on input line 4066.
 Package hyperref Info: Option `bookmarksopen' set `true' on input line 4066.
@@ -471,26 +502,26 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count326
+\c@Hy@tempcnt=\count324
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen276
+\XeTeXLinkMargin=\dimen275
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/bigintcalc/bigintcalc
 .sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count327
-\Field@Width=\dimen277
-\Fld@charsize=\dimen278
+\Fld@menulength=\count325
+\Field@Width=\dimen276
+\Fld@charsize=\dimen277
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -498,197 +529,197 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count328
+\Hy@abspage=\count326
 
 
 Package hyperref Message: Stopped early.
 
 )
-Package hyperref Info: Driver (autodetected): hpdftex.
- (C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
-File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
-\Fld@listcount=\count329
-\c@bookmark@seq@number=\count330
+Package hyperref Info: Driver (autodetected): hluatex.
+ (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.def
+File: hluatex.def 2025-07-12 v7.01o Hyperref driver for luaTeX
+\Fld@listcount=\count327
+\c@bookmark@seq@number=\count328
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfil
 echeck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/uniquecounter/uniquec
 ounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaserequir
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaserequir
 es.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasecompat
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasecompat
 ibility.sty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasefont.s
-ty (C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasefont.s
+ty (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
-\@emptytoks=\toks29
+\@emptytoks=\toks30
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/sansmathaccent\sansmath
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/sansmathaccent/sansmath
 accent.sty
 Package: sansmathaccent 2020/01/31
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile.st
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlfile.st
 y
 Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile-ho
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlfile-ho
 ok.sty
 Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hook
 s)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlogo.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlogo.sty
 Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
 )))))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasetransl
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetransl
 ator.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator.s
 ty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasemisc.s
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasemisc.s
 ty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasetwoscr
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetwoscr
 eens.sty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseoverla
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseoverla
 y.sty
-\beamer@argscount=\count331
+\beamer@argscount=\count329
 \beamer@lastskipcover=\skip52
-\beamer@trivlistdepth=\count332
+\beamer@trivlistdepth=\count330
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasetitle.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetitle.
 sty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasesectio
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasesectio
 n.sty
-\c@lecture=\count333
-\c@part=\count334
-\c@section=\count335
-\c@subsection=\count336
-\c@subsubsection=\count337
+\c@lecture=\count331
+\c@part=\count332
+\c@section=\count333
+\c@subsection=\count334
+\c@subsubsection=\count335
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseframe.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseframe.
 sty
 \beamer@framebox=\box68
 \beamer@frametitlebox=\box69
 \beamer@zoombox=\box70
-\beamer@zoomcount=\count338
-\beamer@zoomframecount=\count339
-\beamer@frametextheight=\dimen279
-\c@subsectionslide=\count340
+\beamer@zoomcount=\count336
+\beamer@zoomframecount=\count337
+\beamer@frametextheight=\dimen278
+\c@subsectionslide=\count338
 \beamer@frametopskip=\skip53
 \beamer@framebottomskip=\skip54
 \beamer@frametopskipautobreak=\skip55
 \beamer@framebottomskipautobreak=\skip56
-\beamer@envbody=\toks30
-\framewidth=\dimen280
-\c@framenumber=\count341
+\beamer@envbody=\toks31
+\framewidth=\dimen279
+\c@framenumber=\count339
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseverbat
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseverbat
 im.sty
 \beamer@verbatimfileout=\write4
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseframes
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseframes
 ize.sty
 \beamer@splitbox=\box71
-\beamer@autobreakcount=\count342
-\beamer@autobreaklastheight=\dimen281
-\beamer@frametitletoks=\toks31
-\beamer@framesubtitletoks=\toks32
+\beamer@autobreakcount=\count340
+\beamer@autobreaklastheight=\dimen280
+\beamer@frametitletoks=\toks32
+\beamer@framesubtitletoks=\toks33
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseframec
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseframec
 omponents.sty
 \beamer@colheight=\skip57
 \beamer@footins=\box72
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasecolor.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasecolor.
 sty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasenotes.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasenotes.
 sty
 \beamer@frameboxcopy=\box73
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasetoc.st
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetoc.st
 y)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasetempla
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetempla
 tes.sty
-\beamer@sbttoks=\toks33
+\beamer@sbttoks=\toks34
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseauxtem
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseauxtem
 plates.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaseboxes.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseboxes.
 sty
 \bmb@box=\box74
 \bmb@colorbox=\box75
-\bmb@boxwidth=\dimen282
-\bmb@boxheight=\dimen283
-\bmb@prevheight=\dimen284
-\bmb@temp=\dimen285
-\bmb@dima=\dimen286
-\bmb@dimb=\dimen287
-\bmb@prevheight=\dimen288
+\bmb@boxwidth=\dimen281
+\bmb@boxheight=\dimen282
+\bmb@prevheight=\dimen283
+\bmb@temp=\dimen284
+\bmb@dima=\dimen285
+\bmb@dimb=\dimen286
+\bmb@prevheight=\dimen287
 )
-\beamer@blockheadheight=\dimen289
+\beamer@blockheadheight=\dimen288
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbaselocals
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaselocals
 tructure.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/tools\enumerate.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/tools/enumerate.sty
 Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
-\@enLab=\toks34
+\@enLab=\toks35
 )
 \beamer@bibiconwidth=\skip58
-\c@figure=\count343
-\c@table=\count344
+\c@figure=\count341
+\c@table=\count342
 \abovecaptionskip=\skip59
 \belowcaptionskip=\skip60
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasenaviga
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasenaviga
 tion.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasenaviga
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasenaviga
 tionsymbols.tex)
-\beamer@section@min@dim=\dimen290
+\beamer@section@min@dim=\dimen289
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasetheore
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetheore
 ms.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip61
 
 For additional information on amsmath, use the `?' option.
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks35
-\ex@=\dimen291
+\@emptytoks=\toks36
+\ex@=\dimen290
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen292
+\pmbraise@=\dimen291
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count345
-LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count346
-\leftroot@=\count347
+\inf@bad=\count343
+LaTeX Info: Redefining \frac on input line 235.
+\uproot@=\count344
+\leftroot@=\count345
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count348
-\DOTSCASE@=\count349
+\classnum@=\count346
+\DOTSCASE@=\count347
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -698,164 +729,164 @@ LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen293
+\big@size=\dimen292
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count350
+\macc@depth=\count348
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count351
+\c@MaxMatrixCols=\count349
 \dotsspace@=\muskip18
-\c@parentequation=\count352
-\dspbrk@lvl=\count353
-\tag@help=\toks36
-\row@=\count354
-\column@=\count355
-\maxfields@=\count356
-\andhelp@=\toks37
-\eqnshift@=\dimen294
-\alignsep@=\dimen295
-\tagshift@=\dimen296
-\tagwidth@=\dimen297
-\totwidth@=\dimen298
-\lineht@=\dimen299
-\@envbody=\toks38
+\c@parentequation=\count350
+\dspbrk@lvl=\count351
+\tag@help=\toks37
+\row@=\count352
+\column@=\count353
+\maxfields@=\count354
+\andhelp@=\toks38
+\eqnshift@=\dimen293
+\alignsep@=\dimen294
+\tagshift@=\dimen295
+\tagwidth@=\dimen296
+\totwidth@=\dimen297
+\lineht@=\dimen298
+\@envbody=\toks39
 \multlinegap=\skip62
 \multlinetaggap=\skip63
-\mathdisplay@stack=\toks39
+\mathdisplay@stack=\toks40
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amscls/amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
-\thm@style=\toks40
-\thm@bodyfont=\toks41
-\thm@headfont=\toks42
-\thm@notefont=\toks43
-\thm@headpunct=\toks44
+\thm@style=\toks41
+\thm@bodyfont=\toks42
+\thm@headfont=\toks43
+\thm@notefont=\toks44
+\thm@headpunct=\toks45
 \thm@preskip=\skip64
 \thm@postskip=\skip65
 \thm@headsep=\skip66
-\dth@everypar=\toks45
+\dth@everypar=\toks46
 )
-\c@theorem=\count357
+\c@theorem=\count355
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerbasethemes
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasethemes
 .sty))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerthemedefau
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerthemedefau
 lt.sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerfontthemed
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerfontthemed
 efault.sty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamercolortheme
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamercolortheme
 default.sty)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamerinnertheme
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerinnertheme
 default.sty
-\beamer@dima=\dimen300
-\beamer@dimb=\dimen301
+\beamer@dima=\dimen299
+\beamer@dimb=\dimen300
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beameroutertheme
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beameroutertheme
 default.sty)))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamertheme-metropolis\
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamertheme-metropolis/
 beamerthememetropolis.sty
 Package: beamerthememetropolis 2017/01/23 v1.2 Metropolis Beamer theme
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgfopts\pgfopts.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgfopts/pgfopts.sty
 Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
-\pgfopts@list@add@a@toks=\toks46
-\pgfopts@list@add@b@toks=\toks47
+\pgfopts@list@add@a@toks=\toks47
+\pgfopts@list@add@b@toks=\toks48
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamertheme-metropolis\
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamertheme-metropolis/
 beamerinnerthememetropolis.sty
 Package: beamerinnerthememetropolis 2017/01/23 Metropolis inner theme
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
-\calc@Acount=\count358
-\calc@Bcount=\count359
-\calc@Adimen=\dimen302
-\calc@Bdimen=\dimen303
+\calc@Acount=\count356
+\calc@Bcount=\count357
+\calc@Adimen=\dimen301
+\calc@Bdimen=\dimen302
 \calc@Askip=\skip67
 \calc@Bskip=\skip68
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
-\calc@Ccount=\count360
+\calc@Ccount=\count358
 \calc@Cskip=\skip69
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/frontendlayer/tikz.
 sty
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty
 Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
 shapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfnodeparttextbox=\box78
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
 plot.code.tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
 mp-version-0-65.sty
 Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@nodesepstart=\dimen304
-\pgf@nodesepend=\dimen305
+\pgf@nodesepstart=\dimen303
+\pgf@nodesepend=\dimen304
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
 mp-version-1-18.sty
 Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgffor.st
 y
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgffor.
 code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
-\pgffor@iter=\dimen306
-\pgffor@skip=\dimen307
-\pgffor@stack=\toks48
-\pgffor@toks=\toks49
+\pgffor@iter=\dimen305
+\pgffor@skip=\dimen306
+\pgffor@stack=\toks49
+\pgffor@toks=\toks50
 ))
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
-z\tikz.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/tikz.code.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
 aryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count361
-\pgfplotmarksize=\dimen308
+\pgf@plot@mark@count=\count359
+\pgfplotmarksize=\dimen307
 )
-\tikz@lastx=\dimen309
-\tikz@lasty=\dimen310
-\tikz@lastxsaved=\dimen311
-\tikz@lastysaved=\dimen312
-\tikz@lastmovetox=\dimen313
-\tikz@lastmovetoy=\dimen314
-\tikzleveldistance=\dimen315
-\tikzsiblingdistance=\dimen316
+\tikz@lastx=\dimen308
+\tikz@lasty=\dimen309
+\tikz@lastxsaved=\dimen310
+\tikz@lastysaved=\dimen311
+\tikz@lastmovetox=\dimen312
+\tikz@lastmovetoy=\dimen313
+\tikzleveldistance=\dimen314
+\tikzsiblingdistance=\dimen315
 \tikz@figbox=\box79
 \tikz@figbox@bg=\box80
 \tikz@tempbox=\box81
 \tikz@tempbox@bg=\box82
-\tikztreelevel=\count362
-\tikznumberofchildren=\count363
-\tikznumberofcurrentchild=\count364
-\tikz@fig@count=\count365
+\tikztreelevel=\count360
+\tikznumberofchildren=\count361
+\tikznumberofcurrentchild=\count362
+\tikz@fig@count=\count363
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
 matrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count366
-\pgfmatrixcurrentcolumn=\count367
-\pgf@matrix@numberofcolumns=\count368
+\pgfmatrixcurrentrow=\count364
+\pgfmatrixcurrentcolumn=\count365
+\pgf@matrix@numberofcolumns=\count366
 )
-\tikz@expandcount=\count369
+\tikz@expandcount=\count367
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
-z/libraries\tikzlibrarytopaths.code.tex
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )))
 \metropolis@titleseparator@linewidth=\skip70
@@ -865,43 +896,193 @@ File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \metropolis@blockadjust=\skip74
 \metropolis@parskip=\skip75
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamertheme-metropolis\
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamertheme-metropolis/
 beamerouterthememetropolis.sty
 Package: beamerouterthememetropolis 2017/01/23 Metropolis outer theme
 \metropolis@frametitle@padding=\skip76
 \metropolis@progressinheadfoot=\skip77
 \metropolis@progressinheadfoot@linewidth=\skip78
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamertheme-metropolis\
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamertheme-metropolis/
 beamercolorthememetropolis.sty
 Package: beamercolorthememetropolis 2017/01/23 Metropolis color theme
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/beamertheme-metropolis\
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/beamertheme-metropolis/
 beamerfontthememetropolis.sty
 Package: beamerfontthememetropolis 2017/01/23 Metropolis font theme
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifxetex.sty
 Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifluatex.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
 )
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/xparse/xpars
+e.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/l3kernel/expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
 
-Package beamerthememetropolis Warning: You need to compile with XeLaTeX or LuaL
-aTeX to use the Fira fonts on input line 95.
-
-)) (C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
-Package: inputenc 2024/02/08 v1.3d Input encoding file
-\inpenc@prehook=\toks50
-\inpenc@posthook=\toks51
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-lua
+tex.def
+File: l3backend-luatex.def 2025-10-09 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count368
+Inserting `l3color' in `luaotfload.parse_color'.))
+Package: xparse 2025-10-09 L3 Experimental document command parser
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaTeX
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec-luate
+x.sty
+Package: fontspec-luatex 2025/09/29 v2.9g Font selection for XeLaTeX and LuaLaT
+eX
+\l__fontspec_script_int=\count369
+\l__fontspec_language_int=\count370
+\l__fontspec_strnum_int=\count371
+\l__fontspec_tmp_int=\count372
+\l__fontspec_tmpa_int=\count373
+\l__fontspec_tmpb_int=\count374
+\l__fontspec_tmpc_int=\count375
+\l__fontspec_em_int=\count376
+\l__fontspec_emdef_int=\count377
+\l__fontspec_strong_int=\count378
+\l__fontspec_strongdef_int=\count379
+\l__fontspec_tmpa_dim=\dimen316
+\l__fontspec_tmpb_dim=\dimen317
+\l__fontspec_tmpc_dim=\dimen318
+ (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-)
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+) (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.cfg
+)))
+\c@fontsnotfound=\count380
+luaotfload | cache : Lookup cache loaded from C:/Users/Paula/AppData/Local/MiKTe
+X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
+luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "Fira Sa
+ns Light" not found.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+
+Package beamerthememetropolis Warning: Could not find Fira Sans fonts on input 
+line 95.
+
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
+
+Package beamerthememetropolis Warning: Could not find Fira Mono fonts on input 
+line 95.
+
+)) (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks51
+\inpenc@posthook=\toks52
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
+16.
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/lm/t1lmss.fd
+File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+))
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/babel/babel.sty
 Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLa
 TeX and XeLaTeX
-\babel@savecnt=\count370
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
+\bbl@readstream=\read3
+\l@afrikaans=\language2
+Package babel Info: Non-standard hyphenation setup on input line 118.
+\l@ancientgreek=\language3
+\l@armenian=\language4
+\l@assamese=\language5
+\l@basque=\language6
+\l@belarusian=\language7
+\l@bengali=\language8
+\l@bokmal=\language9
+\l@bulgarian=\language10
+\l@catalan=\language11
+\l@churchslavonic=\language12
+\l@classiclatin=\language13
+\l@coptic=\language14
+\l@croatian=\language15
+\l@czech=\language16
+\l@danish=\language17
+\l@dutch=\language18
+\l@esperanto=\language19
+\l@estonian=\language20
+\l@ethiopic=\language21
+\l@finnish=\language22
+\l@french=\language23
+\l@friulan=\language24
+\l@galician=\language25
+\l@georgian=\language26
+\l@german=\language27
+\l@greek=\language28
+\l@gujarati=\language29
+\l@hindi=\language30
+\l@hungarian=\language31
+\l@icelandic=\language32
+\l@indonesian=\language33
+\l@interlingua=\language34
+\l@irish=\language35
+\l@italian=\language36
+\l@kannada=\language37
+\l@kurmanji=\language38
+\l@latin=\language39
+\l@latvian=\language40
+\l@lithuanian=\language41
+\l@liturgicallatin=\language42
+\l@macedonian=\language43
+\l@malayalam=\language44
+\l@marathi=\language45
+\l@mongolian=\language46
+\l@mongolianlmc=\language47
+\l@monogreek=\language48
+\l@ngerman=\language49
+\l@nynorsk=\language50
+\l@occitan=\language51
+\l@oriya=\language52
+\l@pali=\language53
+\l@panjabi=\language54
+\l@piedmontese=\language55
+\l@polish=\language56
+\l@portuguese=\language57
+\l@romanian=\language58
+\l@romansh=\language59
+\l@russian=\language60
+\l@sanskrit=\language61
+\l@serbian=\language62
+\l@serbianc=\language63
+\l@slovak=\language64
+\l@slovenian=\language65
+\l@spanish=\language66
+\l@swedish=\language67
+\l@swissgerman=\language68
+\l@tamil=\language69
+\l@telugu=\language70
+\l@thai=\language71
+\l@turkish=\language72
+\l@turkmen=\language73
+\l@ukenglish=\language74
+\l@ukrainian=\language75
+\l@uppersorbian=\language76
+\l@usenglishmax=\language77
+\l@welsh=\language78
+\babelcatcodetablenum=\catcodetable14
+\bbl@pattcodes=\catcodetable15
+)
+\babel@savecnt=\count381
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
 ne 2068.
 LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
@@ -916,13 +1097,13 @@ LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?)
 on input line 2076.
 LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) 
 on input line 2101.
-\U@D=\dimen317
+\U@D=\dimen319
 \l@unhyphenated=\language79
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
-\bbl@readstream=\read3
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
+\bbl@attr@locale=\attribute4
+)
 LaTeX Info: Redefining \textlatin on input line 3963.
-\bbl@dirlevel=\count371
 Package babel Info: Configuration files are deprecated, as
 (babel)             they can break document portability.
 (babel)             Reported on input line 4196.
@@ -930,113 +1111,120 @@ Package babel Info: Configuration files are deprecated, as
 *************************************
 * Local config file bblopts.cfg used
 *
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/arabi/bblopts.cfg
 File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
  babel
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/es\babel
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/es/babel
 -spanish.tex)
 Package babel Info: Importing font and identification data for spanish
 (babel)             from babel-es.ini. Reported on input line 4320.
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/babel-spanish\spanish.l
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/babel-spanish/spanish.l
 df
 Language: spanish.ldf 2021/05/27 v5.0q Spanish support from the babel system
-\es@quottoks=\toks52
-\es@quotdepth=\count372
+\es@quottoks=\toks53
+\es@quotdepth=\count382
 Package babel Info: Making " an active character on input line 570.
 Package babel Info: Making . an active character on input line 675.
 Package babel Info: Making < an active character on input line 722.
 Package babel Info: Making > an active character on input line 722.
-))
-LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) 
-on input line 10.
-LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1)
- on input line 10.
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/hyph-utf8/loadhyph/lo
+adhyph-es.tex UTF-8 Spanish hyphenation patterns
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/generic/hyph-utf8/patterns/te
+x/hyph-es.tex))))
+LaTeX Encoding Info:    Redeclaring text command \guillemotleft (encoding OT1) 
+on input line 8.
+LaTeX Encoding Info:    Redeclaring text command \guillemotright (encoding OT1)
+ on input line 8.
+
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen318
-\lightrulewidth=\dimen319
-\cmidrulewidth=\dimen320
-\belowrulesep=\dimen321
-\belowbottomsep=\dimen322
-\aboverulesep=\dimen323
-\abovetopsep=\dimen324
-\cmidrulesep=\dimen325
-\cmidrulekern=\dimen326
-\defaultaddspace=\dimen327
-\@cmidla=\count373
-\@cmidlb=\count374
-\@aboverulesep=\dimen328
-\@belowrulesep=\dimen329
-\@thisruleclass=\count375
-\@lastruleclass=\count376
-\@thisrulewidth=\dimen330
+\heavyrulewidth=\dimen320
+\lightrulewidth=\dimen321
+\cmidrulewidth=\dimen322
+\belowrulesep=\dimen323
+\belowbottomsep=\dimen324
+\aboverulesep=\dimen325
+\abovetopsep=\dimen326
+\cmidrulesep=\dimen327
+\cmidrulekern=\dimen328
+\defaultaddspace=\dimen329
+\@cmidla=\count383
+\@cmidlb=\count384
+\@aboverulesep=\dimen330
+\@belowrulesep=\dimen331
+\@thisruleclass=\count385
+\@lastruleclass=\count386
+\@thisrulewidth=\dimen332
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen331
+\col@sep=\dimen333
 \ar@mcellbox=\box83
-\extrarowheight=\dimen332
-\NC@list=\toks53
+\extrarowheight=\dimen334
+\NC@list=\toks54
 \extratabsurround=\skip79
 \backup@length=\skip80
 \ar@cellbox=\box84
 )
-\TX@col@width=\dimen333
-\TX@old@table=\dimen334
-\TX@old@col=\dimen335
-\TX@target=\dimen336
-\TX@delta=\dimen337
-\TX@cols=\count377
-\TX@ftn=\toks54
+\TX@col@width=\dimen335
+\TX@old@table=\dimen336
+\TX@old@col=\dimen337
+\TX@target=\dimen338
+\TX@delta=\dimen339
+\TX@cols=\count387
+\TX@ftn=\toks55
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
-tex.def
-File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count378
+(./presentacion.aux
+LaTeX Info: Redefining \. on input line 11.
+LaTeX Info: Redefining \% on input line 11.
+Package babel Info: 'spanish' activates 'spanish' shorthands.
+(babel)             Reported on input line 11.
 )
-No file presentacion.aux.
-\openout1 = `presentacion.aux'.
+\openout1 = presentacion.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+
 *geometry* driver: auto-detecting
-*geometry* detected driver: pdftex
+*geometry* detected driver: luatex
 *geometry* verbose mode - [ preamble ] result:
-* driver: pdftex
+* driver: luatex
 * paper: custom
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: includehead includefoot 
-* h-part:(L,W,R)=(28.45274pt, 398.3386pt, 28.45274pt)
+* h-part:(L,W,R)=(22.76219pt, 409.7197pt, 22.76219pt)
 * v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
 * \paperwidth=455.24408pt
 * \paperheight=256.0748pt
-* \textwidth=398.3386pt
+* \textwidth=409.7197pt
 * \textheight=227.62207pt
-* \oddsidemargin=-43.81725pt
-* \evensidemargin=-43.81725pt
+* \oddsidemargin=-49.5078pt
+* \evensidemargin=-49.5078pt
 * \topmargin=-72.26999pt
 * \headheight=14.22636pt
 * \headsep=0.0pt
@@ -1056,161 +1244,146 @@ LaTeX Font Info:    ... okay on input line 39.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count379
-\scratchdimen=\dimen338
+\scratchcounter=\count388
+\scratchdimen=\dimen340
 \scratchbox=\box85
-\nofMPsegments=\count380
-\nofMParguments=\count381
-\everyMPshowfont=\toks55
-\MPscratchCnt=\count382
-\MPscratchDim=\dimen339
-\MPnumerator=\count383
-\makeMPintoPDFobject=\count384
-\everyMPtoPDFconversion=\toks56
+\nofMPsegments=\count389
+\nofMParguments=\count390
+\everyMPshowfont=\toks56
+\MPscratchCnt=\count391
+\MPscratchDim=\dimen341
+\MPnumerator=\count392
+\makeMPintoPDFobject=\count393
+\everyMPtoPDFconversion=\toks57
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
 ase.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/00miktex/epstopdf-sys.c
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 39.
+Package hyperref Info: Link coloring OFF on input line 37.
+ (./presentacion.out) (./presentacion.out)
 \@outlinefile=\write5
-\openout5 = `presentacion.out'.
 
+\openout5 = presentacion.out
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 39.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 37.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 39.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 37.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmr/m/n on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 39.
+(Font)                  OT1/cmss/m/n --> T1/lmr/m/n on input line 37.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 39.
+(Font)                  OT1/cmr/bx/n --> T1/lmss/b/n on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 39.
+(Font)                  OT1/cmr/bx/n --> T1/lmss/b/n on input line 37.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmss/m/n on input line 39.
+(Font)                  OT1/cmss/m/n --> T1/lmss/m/n on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> T1/cmss/m/n on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 39.
+(Font)                  OT1/cmss/bx/n --> T1/lmss/m/n on input line 37.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> T1/cmss/m/it on input line 39.
+(Font)                  OT1/cmr/m/it --> T1/lmss/m/it on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> T1/cmss/m/it on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 39.
+(Font)                  OT1/cmr/bx/it --> T1/lmss/m/it on input line 37.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 39.
+(Font)                  OT1/cmtt/m/n --> T1/lmtt/m/n on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 39.
+(Font)                  OT1/cmtt/m/n --> T1/lmtt/m/n on input line 37.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 39.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 37.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 39.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> T1/cmr/b/n on input line 39.
+(Font)                  OT1/cmss/b/n --> T1/lmr/b/n on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/cmss/b/n --> T1/cmss/b/n on input line 39.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 39.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 39.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/cmtt/m/n --> T1/cmtt/b/n on input line 39.
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 39.
-LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `normal' on input line 39
-.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  T1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 39
-.
-LaTeX Font Info:    Encoding `T1' has changed to `OT1' for symbol font
-(Font)              `pureletters' in the math version `bold' on input line 39.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 39
-.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
-ut line 39.
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 37.
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-b
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-b
 asic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-b
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-b
 ibliography-dictionary-English.dict
 Dictionary: translator-bibliography-dictionary, Language: English 
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-e
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-e
 nvironment-dictionary-English.dict
 Dictionary: translator-environment-dictionary, Language: English 
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-m
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-m
 onths-dictionary-English.dict
 Dictionary: translator-months-dictionary, Language: English 
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-n
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-n
 umbers-dictionary-English.dict
 Dictionary: translator-numbers-dictionary, Language: English 
 )
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-t
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-t
 heorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-LaTeX Info: Redefining \. on input line 39.
-LaTeX Info: Redefining \% on input line 39.
-Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 39.
+LaTeX Info: Redefining \. on input line 37.
+LaTeX Info: Redefining \% on input line 37.
+ (./presentacion.nav) [1
 
-No file presentacion.nav.
+{C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+LaTeX Font Info:    Trying to load font information for TS1+lmss on input line 
+76.
 
-Overfull \vbox (15.63992pt too high) detected at line 44
- []
-
-[1
-
-{C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/lm/ts1lmss.fd
+File: ts1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [2
 
 ]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 85.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 100
+.
 
-
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 85.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 100
+.
 
-
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+(C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
-ut line 85.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 100.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 100.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 100.
 
-(C:\Users\Paula\AppData\Local\Programs\MiKTeX\tex/latex/sansmathaccent\ot1mathk
-erncmss.fd
-File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
-thkerncmss.
-) [3
-
-] [4
+[3
 
 ]
-Overfull \hbox (1.42961pt too wide) in paragraph at lines 124--124
- [] 
- []
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+22.
+ (C:/Users/Paula/AppData/Local/Programs/MiKTeX/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+[4
 
-[5
+] [5
 
 ] [6
 
@@ -1219,34 +1392,94 @@ Overfull \hbox (1.42961pt too wide) in paragraph at lines 124--124
 ] [8
 
 ]
-Overfull \hbox (15.78743pt too wide) in paragraph at lines 216--216
- [] 
- []
 
+Package fontspec Warning: 
+(fontspec)                \addfontfeature(s) ignored on line 244; it cannot be
+(fontspec)                used with a font that wasn't selected by a fontspec
+(fontspec)                command.
+(fontspec)                 
+(fontspec)                 The current font is "\T1/lmss/m/n/8 ".
+(fontspec)                  The requested feature is "Numbers={Monospaced}". 
+
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 244.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 244.
 [9
 
 ]
-Overfull \hbox (21.98732pt too wide) in paragraph at lines 250--250
-[][]  
- []
+<../informe/figuras/fig1_expA_modelos.pdf, id=65, 731.05246pt x 305.1203pt>
+File: ../informe/figuras/fig1_expA_modelos.pdf Graphic file (type pdf)
+<use ../informe/figuras/fig1_expA_modelos.pdf>
+Package luatex.def Info: ../informe/figuras/fig1_expA_modelos.pdf  used on inpu
+t line 252.
+(luatex.def)             Requested size: 388.86148pt x 162.2996pt.
+ [10
 
-[10
+<../informe/figuras/fig1_expA_modelos.pdf>]
+<../informe/figuras/fig2_expB_cuantizacion.pdf, id=171, 731.10704pt x 313.5981p
+t>
+File: ../informe/figuras/fig2_expB_cuantizacion.pdf Graphic file (type pdf)
+<use ../informe/figuras/fig2_expB_cuantizacion.pdf>
+Package luatex.def Info: ../informe/figuras/fig2_expB_cuantizacion.pdf  used on
+ input line 260.
+(luatex.def)             Requested size: 367.85071pt x 157.7844pt.
+ [11
 
-] [11
+<../informe/figuras/fig2_expB_cuantizacion.pdf>]
+<../informe/figuras/fig3_expC_hardware_boxplot.pdf, id=280, 752.73346pt x 319.7
+9337pt>
+File: ../informe/figuras/fig3_expC_hardware_boxplot.pdf Graphic file (type pdf)
 
-] [12
+<use ../informe/figuras/fig3_expC_hardware_boxplot.pdf>
+Package luatex.def Info: ../informe/figuras/fig3_expC_hardware_boxplot.pdf  use
+d on input line 268.
+(luatex.def)             Requested size: 382.0168pt x 162.29706pt.
+ [12
+
+<../informe/figuras/fig3_expC_hardware_boxplot.pdf>]
+<../informe/figuras/fig4_ttft_prompts.pdf, id=392, 656.00005pt x 318.65988pt>
+File: ../informe/figuras/fig4_ttft_prompts.pdf Graphic file (type pdf)
+<use ../informe/figuras/fig4_ttft_prompts.pdf>
+Package luatex.def Info: ../informe/figuras/fig4_ttft_prompts.pdf  used on inpu
+t line 276.
+(luatex.def)             Requested size: 320.1816pt x 155.53204pt.
+[13
+
+<../informe/figuras/fig4_ttft_prompts.pdf>]
+<../informe/figuras/fig5_ancho_banda_gpu.pdf, id=488, 629.86128pt x 289.28966pt
+>
+File: ../informe/figuras/fig5_ancho_banda_gpu.pdf Graphic file (type pdf)
+<use ../informe/figuras/fig5_ancho_banda_gpu.pdf>
+Package luatex.def Info: ../informe/figuras/fig5_ancho_banda_gpu.pdf  used on i
+nput line 284.
+(luatex.def)             Requested size: 343.5415pt x 157.78554pt.
+ [14
+
+<../informe/figuras/fig5_ancho_banda_gpu.pdf>] [15
+
+]
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 310.
+ [16
+
+] [17
+
+] [18
+
+] [19
 
 ]
 \tf@nav=\write6
-\openout6 = `presentacion.nav'.
 
+\openout6 = presentacion.nav
 \tf@toc=\write7
-\openout7 = `presentacion.toc'.
 
+\openout7 = presentacion.toc
 \tf@snm=\write8
-\openout8 = `presentacion.snm'.
 
- (presentacion.aux
+\openout8 = presentacion.snm
+ (./presentacion.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1254,45 +1487,37 @@ LaTeX Info: Redefining \% on input line 11.
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
+Package rerunfilecheck Info: File `presentacion.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+)
 
+Here is how much of LuaTeX's memory you used:
+ 30094 strings out of 476081
+ 125031,1144653 words of node,token memory allocated
+ 7067 words of node memory still in use:
+   58 hlist, 11 vlist, 9 rule, 61 disc, 7 local_par, 151 glue, 31 kern, 24 penal
+ty, 361 glyph, 352 attribute, 71 glue_spec, 178 attribute_list, 4 write, 36 pdf_
+literal, 60 pdf_colorstack nodes
+   avail lists: 1:2,2:1516,3:731,4:294,5:165,6:48,7:2265,8:12,9:493,10:22,11:233
 
-Package rerunfilecheck Warning: File `presentacion.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
+ 51575 multiletter control sequences out of 65536+600000
+ 79 fonts using 5332279 bytes
+ 128i,13n,120p,1934b,817s stack positions out of 10000i,1000n,20000p,200000b,200000s
+{C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/U
+sers/Paula/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}<C:/Users
+/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><
+C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy
+10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
+/cm/cmsy8.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmss10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm
+/lmss12.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmss8.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
+ssbx10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/l
+msso10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/l
+mtt10.pfb>
+Output written on presentacion.pdf (19 pages, 358752 bytes).
 
-Package rerunfilecheck Info: Checksums for `presentacion.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
- ) 
-Here is how much of TeX's memory you used:
- 27082 strings out of 467871
- 542938 string characters out of 5418376
- 924285 words of memory out of 5000000
- 55392 multiletter control sequences out of 15000+600000
- 651102 words of font info for 95 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 128i,13n,123p,1937b,948s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi
-1000.pk> <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\ectt1000.pk> <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
-/dpi600\ecsx1000.pk> <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\ectt1095.pk> <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour
-/jknappen/ec/dpi600\ecsi1095.pk> <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecss1095.pk> <C:\Users\Paula\AppData\Local\MiKTeX\fon
-ts/pk/ljfour/jknappen/ec/dpi600\tcss1095.pk> <C:\Users\Paula\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1200.pk> <C:\Users\Paula\AppData\Loca
-l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1095.pk> <C:\Users\Paula\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1200.pk> <C:\Users\Paula\
-AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0800.pk> <C:\Users\
-Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1000.pk> <C:\
-Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1200.pk
-> <C:\Users\Paula\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1
-440.pk><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
-s/cm/cmmi10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/amsfonts/cm/cmsy10.pfb>
-Output written on presentacion.pdf (12 pages, 202642 bytes).
-PDF statistics:
- 623 PDF objects out of 1000 (max. 8388607)
- 25 named destinations out of 1000 (max. 500000)
- 43 words of extra memory for PDF output out of 10000 (max. 10000000)
+PDF statistics: 654 PDF objects out of 1000 (max. 8388607)
+ 39 named destinations out of 1000 (max. 1048576)
+ 16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
