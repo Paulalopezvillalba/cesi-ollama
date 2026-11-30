@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  30 NOV 2026 10:03
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.11.15)  30 NOV 2026 10:05
  restricted system commands enabled.
 **informe.tex
 (./informe.tex
@@ -1326,12 +1326,12 @@ Package hyperref Info: Link coloring ON on input line 113.
 \openout4 = informe.out
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-<logoEPSC.png, id=18, 1204.5pt x 851.18pt>
+<logoEPSC.png, id=182, 1204.5pt x 851.18pt>
 File: logoEPSC.png Graphic file (type png)
 <use logoEPSC.png>
 Package luatex.def Info: logoEPSC.png  used on input line 128.
 (luatex.def)             Requested size: 182.09486pt x 128.67155pt.
-<logoUCO.png, id=19, 426.8748pt x 426.8748pt>
+<logoUCO.png, id=183, 426.8748pt x 426.8748pt>
 File: logoUCO.png Graphic file (type png)
 <use logoUCO.png>
 Package luatex.def Info: logoUCO.png  used on input line 133.
@@ -1344,15 +1344,14 @@ LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/n' undefined
 [1
 
 {C:/Users/Paula/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./logoEPSC.png
-><./logoUCO.png>] (./informe.toc)
+><./logoUCO.png>] (./informe.toc
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+)
 \tf@toc=\write5
 
 \openout5 = informe.toc
-
-
-LaTeX Warning: Reference `LastPage' on page 2 undefined on input line 241.
-
-[2]
+ [2]
 Underfull \hbox (badness 2057) in paragraph at lines 249--250
 []\TU/NotoSans(0)/m/n/10.95 El des-plie-gue de Mo-de-los de Len-gua-je de Gran 
 Es-ca-la (LLM) tra-di-cio-nal-men-te ha
@@ -1363,10 +1362,6 @@ Underfull \hbox (badness 1609) in paragraph at lines 249--250
 \TU/NotoSans(0)/m/n/10.95 de-pen-di-do de in-fra-es-truc-tu-ras en la nu-be. Es-
 te tra-ba-jo abor-da des-de un en-fo-que
  []
-
-
-LaTeX Warning: Reference `tab:local-nube' on page 3 undefined on input line 253
-.
 
 
 Underfull \hbox (badness 7221) in paragraph at lines 269--269
@@ -1393,14 +1388,7 @@ Underfull \hbox (badness 7379) in paragraph at lines 269--269
 []|\TU/NotoSans(0)/b/n/10 Con-trol to-tal de ver-sión y
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 3 undefined on input line 285.
-
 [3]
-
-LaTeX Warning: Citation `kwon2023' on page 4 undefined on input line 300.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 321--321
 []|\TU/NotoSans(0)/b/n/10 De-ter-mi-na el ta-ma-ño del
  []
@@ -1415,17 +1403,7 @@ Underfull \hbox (badness 1253) in paragraph at lines 321--321
 []|\TU/NotoSans(0)/b/n/10 Re-du-ce los by-tes leí-dos por
  []
 
-
-LaTeX Warning: Citation `llamacpp' on page 4 undefined on input line 329.
-
-
-LaTeX Warning: Reference `LastPage' on page 4 undefined on input line 332.
-
 [4]
-
-LaTeX Warning: Citation `ollama' on page 5 undefined on input line 337.
-
-
 Underfull \hbox (badness 1033) in paragraph at lines 339--340
 []\TU/NotoSans(0)/b/n/10.95 Por sim-pli-ci-dad y re-pro-du-ci-bi-li-dad, el es-t
 u-dio se cen-tra en Olla-ma co-mo mo-tor de
@@ -1444,9 +1422,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 378--378
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-
-LaTeX Warning: Reference `LastPage' on page 5 undefined on input line 391.
-
 [5]
 Underfull \hbox (badness 1776) in paragraph at lines 392--393
 []\TU/NotoSans(0)/b/n/10.95 La ver-sión de Olla-ma ins-ta-la-da ini-cial-men-te
@@ -1459,17 +1434,7 @@ Underfull \hbox (badness 4913) in paragraph at lines 396--397
 es sean com-pa-ra-bles, se man-ten-drán
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 6 undefined on input line 417.
-
 [6]
-
-LaTeX Warning: Citation `dettmers2023' on page 7 undefined on input line 433.
-
-
-LaTeX Warning: Citation `frantar2023' on page 7 undefined on input line 433.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 435--436
 []\TU/NotoSans(0)/b/n/10.95 En un mo-de-lo con-ven-cio-nal, los pa-rá-me-tros 
 pue-den al-ma-ce-nar-se uti-li-zan-do
@@ -1499,14 +1464,7 @@ Underfull \hbox (badness 7486) in paragraph at lines 451--452
 e, el sis-te-ma de eje-cu-ción y la
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 7 undefined on input line 452.
-
-[7]
-
-LaTeX Warning: Reference `LastPage' on page 8 undefined on input line 492.
-
-[8]
+[7] [8]
 Underfull \hbox (badness 1546) in paragraph at lines 494--495
 []\TU/NotoSans(0)/b/n/10.95 Pa-ra ob-te-ner las mé-tri-cas de ren-di-mien-to se
  ha ac-ti-va-do el mo-do de es-ta-dís-ti-cas
@@ -1518,18 +1476,7 @@ Underfull \hbox (badness 5446) in paragraph at lines 502--503
 li-mi-nar y cons-ti-tu-ye la lí-nea ba-se del
  []
 
-
-LaTeX Warning: Reference `tab:configuraciones' on page 9 undefined on input lin
-e 517.
-
-
-LaTeX Warning: Reference `LastPage' on page 9 undefined on input line 549.
-
 [9]
-
-LaTeX Warning: Reference `tab:prompts' on page 10 undefined on input line 560.
-
-
 Underfull \hbox (badness 1565) in paragraph at lines 560--561
 \TU/NotoSans(0)/b/n/10.95 des-cri-tos en la sec-ción de soft-wa-re (\TU/lmtt/m
 /n/10.95 temperature = 0\TU/NotoSans(0)/b/n/10.95 , \TU/lmtt/m/n/10.95 num_ctx 
@@ -1590,9 +1537,6 @@ Underfull \hbox (badness 1264) in paragraph at lines 581--582
 an
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 10 undefined on input line 582.
-
 [10]
 Underfull \hbox (badness 6910) in paragraph at lines 583--584
 []\TU/NotoSans(0)/b/n/10.95 Ta-rea rea-lis-ta y re-pro-du-ci-ble. P2 y P3 re-pro
@@ -1608,9 +1552,6 @@ Underfull \hbox (badness 5064) in paragraph at lines 584--585
 LaTeX Font Warning: Font shape `TU/NotoSans(0)/b/it' undefined
 (Font)              using `TU/NotoSans(0)/b/n' instead on input line 598.
 
-
-LaTeX Warning: Reference `LastPage' on page 11 undefined on input line 610.
-
 [11]
 Underfull \hbox (badness 2980) in paragraph at lines 619--620
 []\TU/NotoSans(0)/b/n/10.95 Las eje-cu-cio-nes ma-nua-les me-dian-te \TU/lmtt/m
@@ -1624,29 +1565,7 @@ Underfull \hbox (badness 1033) in paragraph at lines 619--620
 
  []
 
-
-LaTeX Warning: Reference `sec:protocolo' on page 12 undefined on input line 624
-.
-
-
-LaTeX Warning: Reference `sec:clasificacion' on page 12 undefined on input line
- 626.
-
-
-LaTeX Warning: Reference `LastPage' on page 12 undefined on input line 640.
-
 [12]
-
-LaTeX Warning: Reference `tab:metricas' on page 13 undefined on input line 643.
-
-
-
-LaTeX Warning: Reference `eq:tps' on page 13 undefined on input line 663.
-
-
-LaTeX Warning: Reference `eq:ttft' on page 13 undefined on input line 663.
-
-
 Underfull \hbox (badness 3128) in paragraph at lines 663--663
 []|\TU/NotoSans(0)/b/n/10 Tiem-po des-de el en-vío
  []
@@ -1702,19 +1621,7 @@ Underfull \hbox (badness 1715) in paragraph at lines 681--682
 i-ca por-que cu-bren as-pec-tos dis-tin-tos y
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 13 undefined on input line 684.
-
 [13]
-
-LaTeX Warning: Reference `tab:clasificacion' on page 14 undefined on input line
- 692.
-
-
-LaTeX Warning: Reference `tab:columnas' on page 14 undefined on input line 724.
-
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 737--737
 []|\TU/lmtt/m/n/10 id_ejecucion\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 fecha_ho
 ra\TU/NotoSans(0)/b/n/10 , \TU/lmtt/m/n/10 equipo\TU/NotoSans(0)/b/n/10 , \TU/l
@@ -1784,15 +1691,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 737--737
 done_reason\TU/NotoSans(0)/b/n/10 ,
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 14 undefined on input line 740.
-
 [14]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-LaTeX Warning: Reference `LastPage' on page 15 undefined on input line 790.
 
 [15]
 Underfull \hbox (badness 4913) in paragraph at lines 804--805
@@ -1805,110 +1706,55 @@ Underfull \hbox (badness 1472) in paragraph at lines 810--811
 []\TU/NotoSans(0)/b/n/10.95 La ve-lo-ci-dad ob-te-ni-da per-mi-te es-ta-ble-cer una re-fe-ren-cia ini-cial pa-ra las si-guien-tes
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 16 undefined on input line 818.
-
 [16]
-
-LaTeX Warning: Reference `tab:resumen_pca' on page 17 undefined on input line 8
-19.
-
-
-LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 17 undefined on inp
-ut line 851.
-
-
-LaTeX Warning: Reference `sec:hallazgos' on page 17 undefined on input line 882
-.
-
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 Package pgfplots info on input line 917: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-
-LaTeX Warning: Reference `LastPage' on page 17 undefined on input line 943.
-
 [17]
-
-LaTeX Warning: Reference `fig:expA_modelos' on page 18 undefined on input line 
-945.
-
-<figuras/fig1_expA_modelos.pdf, id=153, 731.05246pt x 305.1203pt>
+<figuras/fig1_expA_modelos.pdf, id=400, 731.05246pt x 305.1203pt>
 File: figuras/fig1_expA_modelos.pdf Graphic file (type pdf)
 <use figuras/fig1_expA_modelos.pdf>
 Package luatex.def Info: figuras/fig1_expA_modelos.pdf  used on input line 949.
 
 (luatex.def)             Requested size: 437.0374pt x 182.4078pt.
-
-LaTeX Warning: Reference `fig:expB_cuantizacion' on page 18 undefined on input 
-line 955.
-
-
-Underfull \hbox (badness 2096) in paragraph at lines 955--956
-[][]\TU/NotoSans(0)/b/n/10.95 Ex-pe-ri-men-to B (ni-vel de cuan-ti-za-ción).[]
- La Fi-gu-ra [] sin-te-ti-za el com-pro-mi-so en-tre
- []
-
-<figuras/fig2_expB_cuantizacion.pdf, id=154, 731.10704pt x 313.5981pt>
+<figuras/fig2_expB_cuantizacion.pdf, id=402, 731.10704pt x 313.5981pt>
 File: figuras/fig2_expB_cuantizacion.pdf Graphic file (type pdf)
 <use figuras/fig2_expB_cuantizacion.pdf>
 Package luatex.def Info: figuras/fig2_expB_cuantizacion.pdf  used on input line
  959.
 (luatex.def)             Requested size: 437.0374pt x 187.46167pt.
-
-LaTeX Warning: Reference `fig:expC_hardware' on page 18 undefined on input line
- 965.
-
-
-LaTeX Warning: Reference `LastPage' on page 18 undefined on input line 966.
-
-[18]
-
-LaTeX Warning: Reference `LastPage' on page 19 undefined on input line 966.
-
-[19<./figuras/fig1_expA_modelos.pdf><./figuras/fig2_expB_cuantizacion.pdf>]
-<figuras/fig3_expC_hardware_boxplot.pdf, id=372, 752.73346pt x 319.79337pt>
+ [18] [19<./figuras/fig1_expA_modelos.pdf><./figuras/fig2_expB_cuantizacion.pdf>
+]
+<figuras/fig3_expC_hardware_boxplot.pdf, id=623, 752.73346pt x 319.79337pt>
 File: figuras/fig3_expC_hardware_boxplot.pdf Graphic file (type pdf)
 <use figuras/fig3_expC_hardware_boxplot.pdf>
 Package luatex.def Info: figuras/fig3_expC_hardware_boxplot.pdf  used on input 
 line 969.
 (luatex.def)             Requested size: 446.13727pt x 189.54013pt.
 
-
-LaTeX Warning: Reference `tab:pruebas_hipotesis' on page 20 undefined on input 
-line 976.
-
-
-LaTeX Warning: Reference `fig:ttft_prompts' on page 20 undefined on input line 
-1011.
+Underfull \hbox (badness 6188) in paragraph at lines 976--977
+\TU/NotoSans(0)/b/n/10.95 co-rri-gien-do los $\OML/cmm/m/it/10.95 p$\TU/NotoSan
+s(0)/b/n/10.95 -valores por fa-mi-lia de ex-pe-ri-men-to me-dian-te Holm-Bonferr
+oni
+ []
 
 
-LaTeX Warning: Reference `tab:desglose_prompts_pcb' on page 20 undefined on inp
-ut line 1011.
+Underfull \hbox (badness 1270) in paragraph at lines 976--977
+\TU/NotoSans(0)/b/n/10.95 ($\OML/cmm/m/it/10.95  \OT1/cmr/m/n/10.95 = 0[]05$\T
+U/NotoSans(0)/b/n/10.95 ). Co-mo re-co-ge la Ta-bla [][]13[][], las 15 com-pa-ra
+-cio-nes son es-ta-dís-ti-ca-men-te
+ []
 
-
-LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 20 undefined on inp
-ut line 1011.
-
-<figuras/fig4_ttft_prompts.pdf, id=373, 656.00005pt x 318.65988pt>
+<figuras/fig4_ttft_prompts.pdf, id=628, 656.00005pt x 318.65988pt>
 File: figuras/fig4_ttft_prompts.pdf Graphic file (type pdf)
 <use figuras/fig4_ttft_prompts.pdf>
 Package luatex.def Info: figuras/fig4_ttft_prompts.pdf  used on input line 1015
 .
 (luatex.def)             Requested size: 409.71692pt x 199.03065pt.
-
-LaTeX Warning: Reference `LastPage' on page 20 undefined on input line 1018.
-
-[20<./figuras/fig3_expC_hardware_boxplot.pdf>]
-
-LaTeX Warning: Reference `sec:hallazgos' on page 21 undefined on input line 103
-7.
-
-
-LaTeX Warning: Reference `LastPage' on page 21 undefined on input line 1052.
-
-[21<./figuras/fig4_ttft_prompts.pdf>]
+[20<./figuras/fig3_expC_hardware_boxplot.pdf>] [21<./figuras/fig4_ttft_prompts.p
+df>]
 Underfull \hbox (badness 3068) in paragraph at lines 1055--1056
 []\TU/NotoSans(0)/b/n/10.95 Los re-sul-ta-dos ob-te-ni-dos me-dian-te las es-ta-
 dís-ti-cas de-ta-lla-das de Olla-ma son los
@@ -1926,21 +1772,14 @@ Underfull \hbox (badness 1221) in paragraph at lines 1090--1091
 n-di-mien-to de un mo-de-lo de len-gua-je
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 22 undefined on input line 1091.
-
 [22]
-<figuras/fig6_segunda_serie.pdf, id=595, 629.75589pt x 138.54196pt>
+<figuras/fig6_segunda_serie.pdf, id=853, 629.75589pt x 138.54196pt>
 File: figuras/fig6_segunda_serie.pdf Graphic file (type pdf)
 <use figuras/fig6_segunda_serie.pdf>
 Package luatex.def Info: figuras/fig6_segunda_serie.pdf  used on input line 113
 3.
 (luatex.def)             Requested size: 409.71124pt x 90.13364pt.
-
-
-LaTeX Warning: Reference `LastPage' on page 23 undefined on input line 1142.
-
-[23<./figuras/fig6_segunda_serie.pdf>]
+ [23<./figuras/fig6_segunda_serie.pdf>]
 Underfull \hbox (badness 6893) in paragraph at lines 1176--1177
 \TU/NotoSans(0)/b/n/10.95 no de-be in-ter-pre-tar-se au-to-má-ti-ca-men-te que to-das las con-di-cio-nes in-ter-nas de
  []
@@ -1951,15 +1790,7 @@ Underfull \hbox (badness 2443) in paragraph at lines 1178--1179
  prue-bas, se con-ser-va-rán los re-sul-ta-dos
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 24 undefined on input line 1189.
-
 [24]
-
-LaTeX Warning: Reference `tab:recursos_pca' on page 25 undefined on input line 
-1203.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 1219--1219
 []|\TU/lmtt/m/n/10 qwen2.5:3b
  []
@@ -1998,15 +1829,7 @@ er \TU/NotoSans(0)/b/n/10.95 (\TU/lmtt/m/n/10.95 llama-server \TU/NotoSans(0)/b
 r lo que la
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 25 undefined on input line 1229.
-
 [25]
-
-LaTeX Warning: Reference `tab:recursos_pcb' on page 26 undefined on input line 
-1232.
-
-
 Underfull \hbox (badness 3199) in paragraph at lines 1251--1251
 []|\TU/lmtt/m/n/8 qwen2.5:3b \TU/NotoSans(0)/b/n/8 Q4
  []
@@ -2047,15 +1870,12 @@ Underfull \hbox (badness 1337) in paragraph at lines 1258--1259
 /b/n/10.95 , las mé-tri-cas de uso de CPU des-de Python fi-gu-ran a ce-ro
  []
 
-<figuras/fig5_ancho_banda_gpu.pdf, id=663, 629.86128pt x 289.28966pt>
+<figuras/fig5_ancho_banda_gpu.pdf, id=923, 629.86128pt x 289.28966pt>
 File: figuras/fig5_ancho_banda_gpu.pdf Graphic file (type pdf)
 <use figuras/fig5_ancho_banda_gpu.pdf>
 Package luatex.def Info: figuras/fig5_ancho_banda_gpu.pdf  used on input line 1
 263.
 (luatex.def)             Requested size: 400.61703pt x 184.00146pt.
-
-LaTeX Warning: Reference `LastPage' on page 26 undefined on input line 1271.
-
 [26]
 Underfull \hbox (badness 1342) in paragraph at lines 1280--1281
 []\TU/NotoSans(0)/b/n/10.95 Mo-de-los com-pac-tos (3B) fren-te a mo-de-los me-di
@@ -2069,21 +1889,10 @@ U/NotoSans(0)/b/n/10.95 , eli-mi-nan-do la ne-ce-si-dad de re-nun-ciar a mo-de-l
 os
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 27 undefined on input line 1284.
-
 [27<./figuras/fig5_ancho_banda_gpu.pdf>]
-
-LaTeX Warning: Reference `eq:cota' on page 28 undefined on input line 1289.
-
-
 Underfull \hbox (badness 1983) in paragraph at lines 1289--1290
 [][]\TU/NotoSans(0)/b/n/10.95 Li-mi-ta-ción por an-cho de ban-da de me-mo-ria.[] Los da-tos ex-pe-ri-men-ta-les con-fir-man
  []
-
-
-LaTeX Warning: Reference `tab:desglose_prompts_pca' on page 28 undefined on inp
-ut line 1292.
 
 
 Underfull \hbox (badness 1270) in paragraph at lines 1292--1293
@@ -2099,15 +1908,6 @@ tin-to (\TU/lmtt/m/n/10.95 [Solicitud ...]\TU/NotoSans(0)/b/n/10.95 ) que in-va-
 li-da la
  []
 
-
-LaTeX Warning: Reference `eq:cota' on page 28 undefined on input line 1300.
-
-
-LaTeX Warning: Reference `fig:bw_gpu' on page 28 undefined on input line 1300.
-
-
-LaTeX Warning: Reference `LastPage' on page 28 undefined on input line 1301.
-
 [28]
 Underfull \hbox (badness 2903) in paragraph at lines 1321--1322
 \TU/NotoSans(0)/b/n/10.95 hard-wa-re (has-ta 13,65$\OMS/cmsy/m/n/10.95 $\TU/No
@@ -2115,9 +1915,6 @@ toSans(0)/b/n/10.95 ) $\OML/cmm/m/it/10.95 >$ \TU/NotoSans(0)/b/n/10.95 ta-ma-
 ño del mo-de-lo (has-ta 2,5$\OMS/cmsy/m/n/10.95 $\TU/NotoSans(0)/b/n/10.95 ) 
 $\OML/cmm/m/it/10.95 >$ \TU/NotoSans(0)/b/n/10.95 cuan-ti-za-ción
  []
-
-
-LaTeX Warning: Reference `LastPage' on page 29 undefined on input line 1329.
 
 [29]
 Underfull \hbox (badness 2197) in paragraph at lines 1329--1330
@@ -2138,9 +1935,6 @@ Underfull \hbox (badness 3942) in paragraph at lines 1353--1354
 ultados.py\TU/NotoSans(0)/b/n/10.95 ), el
  []
 
-
-LaTeX Warning: Reference `LastPage' on page 30 undefined on input line 1355.
-
 [30] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./informe.aux
@@ -2155,37 +1949,21 @@ L3 programming layer <2025-12-24>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `informe.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `informe.out':
-(rerunfilecheck)             Before: 3AABD8500B8A18903A028525B2A069E1;770
-(rerunfilecheck)             After:  1A11A1F816B1574640C77631B7C8D6D5;12101.
-
-Package lastpage Warning: Rerun to get the references right on input line 1355.
-
-
+Package rerunfilecheck Info: File `informe.out' has not changed.
+(rerunfilecheck)             Checksum: 1A11A1F816B1574640C77631B7C8D6D5;12101.
 )
 
 Here is how much of LuaTeX's memory you used:
- 40216 strings out of 476081
- 156259,1648299 words of node,token memory allocated
+ 40256 strings out of 476081
+ 156270,1648299 words of node,token memory allocated
  788 words of node memory still in use:
    7 hlist, 2 vlist, 2 rule, 4 glue, 4 kern, 1 glyph, 34 attribute, 90 glue_spec
 , 19 attribute_list, 2 write, 1 pdf_action nodes
-   avail lists: 1:1,2:7795,3:2032,4:142,5:332,6:355,7:11031,8:54,9:3024,10:23,11
-:1103
- 61617 multiletter control sequences out of 65536+600000
+   avail lists: 2:7795,3:2041,4:202,5:369,6:359,7:11133,8:54,9:3026,10:23,11:110
+9
+ 61657 multiletter control sequences out of 65536+600000
  66 fonts using 16900015 bytes
- 99i,14n,104p,943b,2865s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,14n,104p,943b,2863s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmonolt1
 0-bold.otf><c:/users/paula/appdata/local/programs/miktex/fonts/opentype/public/l
 m/lmmono8-regular.otf><c:/users/paula/appdata/local/programs/miktex/fonts/openty
@@ -2202,9 +1980,9 @@ amsfonts/cm/cmsy10.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/fonts/type1
 /public/amsfonts/cm/cmsy6.pfb><C:/Users/Paula/AppData/Local/Programs/MiKTeX/font
 s/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Paula/AppData/Local/Programs/MiKT
 eX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on informe.pdf (30 pages, 541395 bytes).
+Output written on informe.pdf (30 pages, 584884 bytes).
 
-PDF statistics: 874 PDF objects out of 1000 (max. 8388607)
+PDF statistics: 1134 PDF objects out of 1200 (max. 8388607)
  138 named destinations out of 1000 (max. 1048576)
- 40 words of extra memory for PDF output out of 10000 (max. 100000000)
+ 368 words of extra memory for PDF output out of 10000 (max. 100000000)
 
